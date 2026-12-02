@@ -1,0 +1,715 @@
+state,district,nfhs6_est_imr,nfhs6_imr_lower90,nfhs6_imr_upper90,nfhs5_est_imr,est_imr_change,risk_tier,data_reliability,small_sample_flag_ratio,boundary_change_single_round,missing_feature_count,top_risk_driver,ANC: 4+ visits (%),Institutional births (%),Children under 5 stunted (%),Children under 5 underweight (%),Women (15-49) with 10+ years schooling (%),Women 20-24 married before age 18 (%),Child received measles/MCV 1st dose (%)
+Uttar Pradesh,Kheri,62.83,43.5,75.58,62.27,0.56,Critical (>=35),High,0.075,False,1,C-section in public facility (%),56.4,79.0,36.6,37.6,25.8,17.6,84.2
+Uttar Pradesh,Sitapur,61.48,43.97,76.73,61.81,-0.33,Critical (>=35),High,0.075,False,0,"Prevalence of diarrhoea, last 2 weeks (%)",56.7,89.1,45.5,49.9,27.2,22.0,91.1
+Uttar Pradesh,Hardoi,61.08,40.94,75.25,58.32,2.76,Critical (>=35),High,0.065,False,0,C-section in public facility (%),45.0,81.2,39.0,42.2,28.7,17.0,92.0
+Uttar Pradesh,Balrampur,60.16,45.7,76.16,54.99,5.17,Critical (>=35),High,0.032,False,1,"Prevalence of diarrhoea, last 2 weeks (%)",48.1,70.7,36.5,43.2,22.0,21.4,86.0
+Rajasthan,Dholpur,59.62,43.4,74.01,49.31,10.32,Critical (>=35),High,0.086,False,0,C-section in public facility (%),44.0,95.4,45.0,43.6,29.6,23.2,93.1
+Uttar Pradesh,Shrawasti,59.59,45.47,77.18,64.9,-5.3,Critical (>=35),High,0.043,False,1,Population below age 15 years (%),74.2,76.2,42.7,40.4,15.4,45.4,82.3
+Uttar Pradesh,Bahraich,59.12,44.94,76.99,67.55,-8.43,Critical (>=35),High,0.032,False,0,"Prevalence of diarrhoea, last 2 weeks (%)",70.3,79.9,41.7,43.2,21.1,31.5,86.8
+Uttar Pradesh,Farrukhabad,57.12,39.55,70.07,53.19,3.93,Critical (>=35),High,0.032,False,0,C-section in public facility (%),49.6,70.2,34.8,31.5,34.7,13.7,84.4
+Haryana,Nuh,56.9,41.4,72.07,50.68,6.22,Critical (>=35),High,0.043,False,0,Population below age 15 years (%),47.3,87.1,46.0,49.1,20.7,29.4,61.2
+Bihar,Kishanganj,56.81,40.09,70.44,64.24,-7.43,Critical (>=35),High,0.065,False,1,Population below age 15 years (%),27.6,67.1,38.5,34.8,19.1,25.2,83.6
+Chhattisgarh,Kondagaon,56.4,36.05,77.89,70.25,-13.84,Critical (>=35),High,0.108,False,1,FP: Male sterilization (%),65.5,77.1,37.4,45.2,37.4,6.7,84.4
+Uttar Pradesh,Sambhal,55.62,41.43,69.66,58.22,-2.6,Critical (>=35),High,0.065,False,0,C-section in public facility (%),35.8,77.4,42.3,47.2,23.9,19.1,97.1
+Uttar Pradesh,Siddharth Nagar,55.54,41.18,69.95,48.13,7.41,Critical (>=35),High,0.043,False,1,C-section in public facility (%),60.7,77.5,35.4,44.5,27.6,19.2,91.8
+Uttar Pradesh,Budaun,55.35,40.72,69.6,61.72,-6.37,Critical (>=35),High,0.032,False,0,C-section in public facility (%),39.6,74.7,38.6,33.8,25.2,20.9,89.9
+Bihar,Madhubani,55.06,40.3,68.27,64.95,-9.9,Critical (>=35),High,0.065,False,1,C-section in public facility (%),35.4,76.0,40.1,41.0,29.8,34.4,93.1
+Jharkhand,Pakur,54.62,39.69,74.06,62.12,-7.51,Critical (>=35),High,0.054,False,0,C-section in public facility (%),40.3,60.2,41.4,50.2,19.9,45.9,86.1
+Bihar,Araria,54.6,41.12,70.55,64.3,-9.71,Critical (>=35),High,0.032,False,1,Population below age 15 years (%),32.7,77.9,37.7,41.5,17.8,50.3,87.4
+Madhya Pradesh,Bhind,54.44,35.58,67.55,46.01,8.44,Critical (>=35),High,0.108,False,1,C-section in public facility (%),71.7,94.0,33.6,36.0,32.1,21.9,82.6
+Uttar Pradesh,Bareilly,54.31,38.74,67.16,58.1,-3.79,Critical (>=35),High,0.086,False,0,C-section in public facility (%),52.8,78.0,32.4,36.7,30.0,10.8,97.0
+Rajasthan,Karauli,54.07,39.55,67.48,41.92,12.15,Critical (>=35),High,0.075,False,0,C-section in public facility (%),54.3,96.8,39.0,40.4,32.8,31.4,96.9
+Madhya Pradesh,Barwani,53.31,37.23,67.27,50.99,2.32,Critical (>=35),High,0.086,False,1,C-section in public facility (%),57.7,66.9,43.6,56.5,23.0,32.6,81.0
+Madhya Pradesh,Alirajpur,53.26,36.52,69.65,49.69,3.57,Critical (>=35),High,0.065,False,0,Female population age 6+ who ever attended school (%),50.5,73.1,44.2,59.4,17.6,33.5,65.7
+Bihar,Purnia,53.1,39.2,67.22,54.52,-1.41,Critical (>=35),High,0.065,False,1,C-section in public facility (%),24.4,78.6,40.2,41.2,19.9,39.8,87.3
+Odisha,Koraput,52.97,35.56,67.45,50.15,2.82,Critical (>=35),High,0.097,False,1,FP: Male sterilization (%),69.6,90.3,38.7,42.7,26.8,20.9,97.5
+Uttar Pradesh,Kasganj,52.93,37.68,67.14,51.74,1.19,Critical (>=35),High,0.043,False,0,C-section in public facility (%),30.1,85.9,38.8,32.0,35.4,19.2,84.4
+Madhya Pradesh,Jhabua,52.9,38.42,66.3,58.97,-6.07,Critical (>=35),High,0.065,False,1,Population below age 15 years (%),62.1,86.5,44.7,60.8,15.3,37.0,83.6
+Uttar Pradesh,Kushinagar,52.49,36.11,65.4,49.38,3.11,Critical (>=35),High,0.075,False,1,C-section in public facility (%),44.4,88.1,22.0,24.2,35.6,13.2,87.1
+Jharkhand,Pashchimi Singhbhum,52.46,36.84,65.18,63.65,-11.19,Critical (>=35),High,0.075,False,1,Children under 5 stunted (%),57.4,63.3,50.6,57.2,32.3,17.6,87.6
+Uttar Pradesh,Rampur,52.01,36.2,65.01,52.33,-0.33,Critical (>=35),High,0.086,False,1,C-section in public facility (%),36.5,90.2,28.0,34.6,31.8,9.0,98.4
+Telangana,Mulugu,52.0,28.87,101.19,,,Critical (>=35),Medium,0.237,True,1,FP: Male sterilization (%),71.1,96.3,35.8,39.0,47.3,19.9,83.6
+Uttar Pradesh,Gonda,51.77,37.91,67.38,62.04,-10.27,Critical (>=35),High,0.065,False,1,"Prevalence of diarrhoea, last 2 weeks (%)",53.9,86.3,27.7,35.4,36.3,22.0,89.2
+Rajasthan,Bharatpur,51.47,37.3,64.51,52.98,-1.51,Critical (>=35),High,0.075,False,1,"Prevalence of diarrhoea, last 2 weeks (%)",45.6,90.7,36.7,40.5,34.4,26.4,86.9
+Uttar Pradesh,Firozabad,51.43,34.99,64.07,50.98,0.46,Critical (>=35),High,0.075,False,1,C-section in public facility (%),51.0,84.7,38.8,27.8,47.5,15.5,98.1
+Madhya Pradesh,Singrauli,51.29,33.38,68.89,50.96,0.33,Critical (>=35),High,0.108,False,1,FP: Male sterilization (%),29.4,68.1,29.2,42.6,24.7,29.2,73.2
+Chhattisgarh,Uttar Bastar Kanker,51.27,32.78,68.86,37.13,14.14,Critical (>=35),Medium,0.226,False,0,FP: Male sterilization (%),78.1,82.3,29.0,36.9,45.1,8.7,94.0
+Uttar Pradesh,Kaushambi,51.25,36.75,65.14,56.8,-5.55,Critical (>=35),High,0.086,False,1,C-section in public facility (%),61.8,85.3,44.1,54.6,34.8,16.0,88.1
+Madhya Pradesh,Sheopur,51.18,36.18,64.96,50.43,0.75,Critical (>=35),High,0.065,False,0,Women (15-49) with 10+ years schooling (%),70.5,85.6,40.5,51.3,19.4,25.3,84.2
+Madhya Pradesh,Khargone (West Nimar),50.85,33.25,64.55,35.44,15.42,Critical (>=35),High,0.097,False,1,C-section in private facility (%),61.0,84.8,36.1,42.5,26.5,18.3,92.5
+Uttar Pradesh,Maharajganj,50.8,36.74,64.03,48.03,2.77,Critical (>=35),High,0.043,False,1,C-section in public facility (%),57.8,87.0,28.9,37.8,35.7,20.6,93.0
+Bihar,Darbhanga,50.78,36.98,64.11,57.69,-6.91,Critical (>=35),High,0.065,False,1,C-section in public facility (%),30.2,74.5,33.0,31.5,31.2,34.0,88.5
+Uttar Pradesh,Shamli,50.67,35.1,63.51,39.52,11.15,Critical (>=35),High,0.075,False,0,C-section in public facility (%),56.1,82.7,29.1,36.1,37.0,8.2,84.5
+Rajasthan,Baran,50.53,32.4,64.01,41.29,9.24,Critical (>=35),High,0.086,False,0,C-section in public facility (%),83.5,98.6,36.7,37.4,30.7,23.5,95.5
+Madhya Pradesh,Morena,50.52,34.37,64.13,44.29,6.23,Critical (>=35),High,0.086,False,1,"Prevalence of diarrhoea, last 2 weeks (%)",78.6,93.0,38.0,37.9,29.5,18.1,93.4
+Uttar Pradesh,Pilibhit,50.4,35.56,63.64,51.72,-1.32,Critical (>=35),High,0.086,False,1,C-section in public facility (%),52.3,83.8,29.8,39.8,34.3,18.4,91.3
+Madhya Pradesh,Guna,50.1,35.0,63.81,48.64,1.45,Critical (>=35),High,0.097,False,0,C-section in public facility (%),60.9,90.3,31.0,44.7,18.9,25.9,96.6
+Madhya Pradesh,Chhatarpur,49.97,34.97,63.32,52.94,-2.97,Critical (>=35),High,0.108,False,1,C-section in public facility (%),60.4,89.6,34.3,39.1,27.8,22.5,91.6
+Uttar Pradesh,Banda,49.96,32.51,64.64,56.73,-6.77,Critical (>=35),High,0.065,False,1,Households using iodized salt (%),50.5,89.0,37.7,39.7,31.4,17.9,91.8
+Jharkhand,Chatra,49.9,35.32,62.74,57.88,-7.98,Critical (>=35),High,0.043,False,1,C-section in public facility (%),39.4,78.1,37.4,38.5,37.7,26.1,86.1
+Uttar Pradesh,Mahoba,49.9,33.82,65.31,51.27,-1.37,Critical (>=35),High,0.108,False,0,"Prevalence of diarrhoea, last 2 weeks (%)",61.1,93.2,32.5,38.3,35.1,14.8,91.2
+Rajasthan,Pratapgarh,49.85,35.01,64.86,42.28,7.57,Critical (>=35),High,0.097,False,0,C-section in public facility (%),45.6,93.7,43.7,49.4,28.4,30.6,91.0
+Jharkhand,Dumka,49.82,35.41,67.95,52.61,-2.79,Critical (>=35),High,0.086,False,1,C-section in private facility (%),56.6,70.3,31.3,40.5,26.1,36.0,94.2
+Bihar,Sitamarhi,49.8,36.24,63.97,70.05,-20.24,Critical (>=35),High,0.032,False,1,Population below age 15 years (%),38.6,66.9,39.6,35.7,23.4,36.2,88.5
+Uttar Pradesh,Amroha,49.61,33.43,63.32,44.95,4.65,Critical (>=35),High,0.086,False,1,"Prevalence of diarrhoea, last 2 weeks (%)",49.4,91.4,26.0,38.9,41.4,8.7,98.9
+Jharkhand,Simdega,49.57,32.37,62.43,56.63,-7.06,Critical (>=35),High,0.086,False,1,C-section in public facility (%),56.8,68.5,32.5,42.3,32.8,14.6,94.3
+Uttar Pradesh,Kannauj,49.54,35.04,63.54,55.56,-6.02,Critical (>=35),High,0.065,False,1,Households using iodized salt (%),49.2,80.6,35.4,41.6,41.4,18.5,81.9
+Madhya Pradesh,Sidhi,49.46,33.88,63.64,52.49,-3.03,Critical (>=35),High,0.097,False,2,FP: Male sterilization (%),49.1,83.8,38.9,43.7,29.7,24.4,91.1
+Gujarat,Chhota Udaipur,49.36,33.78,64.14,51.2,-1.84,Critical (>=35),High,0.086,False,0,Children under 5 stunted (%),78.0,89.8,51.5,55.1,20.4,27.0,94.9
+Uttar Pradesh,Bulandshahr,49.28,34.5,62.5,52.87,-3.59,Critical (>=35),High,0.086,False,0,"Prevalence of diarrhoea, last 2 weeks (%)",45.1,89.2,29.2,35.7,40.0,10.2,96.3
+Bihar,Purbi Champaran,49.11,34.96,62.82,52.38,-3.27,Critical (>=35),High,0.065,False,1,Population below age 15 years (%),45.2,76.3,33.7,24.2,24.4,37.7,81.9
+Madhya Pradesh,Ashoknagar,49.07,32.22,62.97,50.54,-1.47,Critical (>=35),High,0.129,False,1,C-section in public facility (%),78.3,88.1,36.9,37.9,20.3,24.7,93.7
+Uttar Pradesh,Moradabad,49.06,32.14,61.69,42.16,6.9,Critical (>=35),High,0.086,False,1,FP: Female sterilization (%),59.1,88.5,25.9,29.0,40.0,6.4,90.3
+Jharkhand,Latehar,48.96,34.71,62.16,55.32,-6.36,Critical (>=35),High,0.086,False,1,C-section in public facility (%),39.8,72.0,40.4,38.9,33.1,31.7,96.9
+Jharkhand,Godda,48.84,35.13,61.65,49.34,-0.5,Critical (>=35),High,0.086,False,1,C-section in public facility (%),55.7,69.3,40.5,46.5,27.8,35.2,86.4
+Chhattisgarh,Bijapur,48.7,33.09,62.85,73.49,-24.79,Critical (>=35),High,0.097,False,1,FP: Male sterilization (%),60.7,77.2,31.6,39.2,30.3,16.8,83.7
+Uttar Pradesh,Fatehpur,48.64,32.91,63.71,59.39,-10.75,Critical (>=35),High,0.075,False,1,Households using iodized salt (%),41.8,83.9,40.6,41.7,38.1,12.6,96.0
+Uttar Pradesh,Shahjahanpur,48.62,34.63,61.54,54.87,-6.25,Critical (>=35),High,0.032,False,0,C-section in public facility (%),46.1,72.8,32.9,37.7,34.7,18.7,90.6
+Uttar Pradesh,Kanpur Dehat,48.51,34.1,61.41,50.18,-1.66,Critical (>=35),High,0.097,False,0,C-section in public facility (%),56.3,81.6,37.2,43.4,46.0,14.1,87.7
+Bihar,Jamui,48.5,31.73,62.05,47.68,0.82,Critical (>=35),High,0.065,False,1,C-section in public facility (%),36.4,75.5,41.2,34.5,28.8,35.0,83.9
+Bihar,Sheikhpura,48.29,34.15,61.63,52.41,-4.11,Critical (>=35),High,0.043,False,1,C-section in public facility (%),32.6,86.2,44.7,43.3,34.6,36.6,81.9
+Uttar Pradesh,Sonbhadra,48.26,34.79,62.54,39.02,9.25,Critical (>=35),High,0.075,False,0,"Prevalence of diarrhoea, last 2 weeks (%)",38.8,72.0,39.0,46.6,36.0,26.5,80.8
+Uttar Pradesh,Bhadohi,48.21,33.21,61.12,48.94,-0.74,Critical (>=35),High,0.086,False,1,"Prevalence of diarrhoea, last 2 weeks (%)",48.4,90.2,27.1,33.7,47.6,12.8,77.8
+Madhya Pradesh,Datia,48.16,33.13,61.02,41.51,6.65,Critical (>=35),High,0.129,False,1,"Prevalence of diarrhoea, last 2 weeks (%)",58.2,88.3,34.9,35.3,29.1,17.0,90.4
+Jharkhand,Giridih,48.09,34.68,61.0,42.94,5.15,Critical (>=35),High,0.065,False,1,C-section in public facility (%),60.7,79.7,33.5,37.7,34.6,44.4,82.9
+Jharkhand,Garhwa,48.09,34.02,61.19,55.73,-7.64,Critical (>=35),High,0.043,False,1,C-section in public facility (%),32.5,84.2,33.8,31.0,33.7,30.1,85.4
+Jharkhand,Sahibganj,48.05,34.38,61.9,58.45,-10.4,Critical (>=35),High,0.054,False,1,Population below age 15 years (%),50.6,57.7,41.2,47.6,26.2,40.6,79.0
+Rajasthan,Sawai Madhopur,48.02,33.95,61.61,38.29,9.73,Critical (>=35),High,0.054,False,1,C-section in public facility (%),57.6,98.4,35.3,41.0,33.1,24.1,85.3
+Uttar Pradesh,Barabanki,47.9,29.69,61.7,50.21,-2.32,Critical (>=35),High,0.075,False,1,C-section in public facility (%),53.8,90.9,34.3,25.5,34.3,19.3,92.4
+Uttar Pradesh,Hathras,47.86,34.05,60.74,46.68,1.18,Critical (>=35),High,0.065,False,1,C-section in public facility (%),27.1,84.1,40.3,29.0,35.9,26.0,95.1
+Rajasthan,Jalore,47.78,32.19,61.98,47.75,0.03,Critical (>=35),High,0.054,False,0,C-section in public facility (%),54.4,93.5,43.8,44.7,23.7,20.1,87.0
+Gujarat,Dahod,47.65,32.3,61.07,57.34,-9.69,Critical (>=35),High,0.086,False,1,C-section in public facility (%),59.3,95.0,50.0,57.2,29.6,22.7,83.2
+Madhya Pradesh,Harda,47.52,30.0,60.31,31.16,16.36,Critical (>=35),High,0.097,False,1,C-section in private facility (%),70.4,82.0,28.6,30.6,30.8,20.8,82.4
+Uttar Pradesh,Chitrakoot,47.44,32.69,61.08,52.77,-5.33,Critical (>=35),High,0.065,False,1,C-section in public facility (%),36.2,84.1,36.9,36.8,34.8,20.7,93.4
+Uttar Pradesh,Mirzapur,47.09,31.99,60.11,51.19,-4.1,Critical (>=35),High,0.086,False,0,"Prevalence of diarrhoea, last 2 weeks (%)",67.6,86.2,37.8,44.3,45.8,14.8,88.2
+Bihar,Katihar,47.09,33.45,62.86,51.22,-4.13,Critical (>=35),High,0.075,False,1,Population below age 15 years (%),30.7,67.0,38.2,44.0,19.9,49.8,94.7
+Bihar,Jehanabad,46.9,32.25,60.31,43.14,3.76,Critical (>=35),High,0.075,False,1,C-section in public facility (%),40.8,91.7,45.8,44.8,37.1,31.7,97.5
+Jharkhand,Palamu,46.85,32.18,59.61,48.98,-2.13,Critical (>=35),High,0.043,False,1,C-section in public facility (%),42.1,76.0,32.6,27.2,42.3,29.6,91.5
+Uttar Pradesh,Sultanpur,46.77,31.05,59.77,45.6,1.17,Critical (>=35),High,0.086,False,0,"Prevalence of diarrhoea, last 2 weeks (%)",44.5,91.5,31.1,34.5,46.9,4.8,90.4
+Gujarat,The Dangs,46.73,28.98,67.93,36.2,10.53,Critical (>=35),High,0.097,False,2,FP: Male sterilization (%),96.3,90.7,51.2,47.9,27.9,36.4,87.5
+Rajasthan,Banswara,46.69,30.6,61.27,43.42,3.27,Critical (>=35),High,0.086,False,1,C-section in public facility (%),54.8,97.2,44.4,51.4,32.1,23.0,89.8
+Odisha,Malkangiri,46.68,32.72,62.6,53.95,-7.26,Critical (>=35),High,0.097,False,2,Female population age 6+ who ever attended school (%),65.7,90.9,37.3,46.1,18.5,33.1,93.0
+Madhya Pradesh,Dindori,46.61,27.63,60.16,50.61,-4.0,Critical (>=35),High,0.086,False,2,C-section in public facility (%),55.4,79.7,33.4,42.3,30.4,19.4,92.0
+Madhya Pradesh,Shivpuri,46.58,33.07,61.57,44.51,2.07,Critical (>=35),High,0.097,False,1,"Prevalence of diarrhoea, last 2 weeks (%)",65.2,87.1,37.1,42.6,22.8,31.0,84.0
+Madhya Pradesh,Mandla,46.55,30.63,60.51,49.47,-2.92,Critical (>=35),High,0.097,False,1,FP: Male sterilization (%),85.3,82.5,31.8,35.4,33.0,17.4,94.2
+Bihar,Gaya,46.48,32.17,59.53,46.94,-0.46,Critical (>=35),High,0.032,False,1,C-section in public facility (%),36.4,76.3,43.3,47.3,39.4,27.1,90.9
+Madhya Pradesh,Vidisha,46.33,29.68,60.95,49.12,-2.78,Critical (>=35),High,0.097,False,0,"Prevalence of diarrhoea, last 2 weeks (%)",59.1,89.1,26.6,37.6,29.4,18.7,90.4
+Uttar Pradesh,Jalaun,46.26,31.93,59.63,45.4,0.86,Critical (>=35),High,0.097,False,1,C-section in public facility (%),55.8,90.0,33.5,43.3,42.2,17.7,92.0
+Uttar Pradesh,Hamirpur,46.23,31.1,60.17,50.46,-4.23,Critical (>=35),High,0.108,False,1,Households using iodized salt (%),57.5,94.1,36.8,44.5,37.8,15.3,92.1
+Uttar Pradesh,Sant Kabir Nagar,46.11,31.6,59.1,48.51,-2.4,Critical (>=35),High,0.075,False,1,C-section in public facility (%),42.0,90.0,28.8,38.6,42.1,7.6,93.0
+Uttar Pradesh,Amethi,46.09,30.68,59.28,50.67,-4.59,Critical (>=35),High,0.075,False,1,C-section in public facility (%),47.8,92.9,32.4,23.6,39.8,9.2,97.2
+Odisha,Nabarangpur,46.02,31.69,63.63,42.98,3.04,Critical (>=35),High,0.097,False,1,Female population age 6+ who ever attended school (%),61.0,81.9,32.1,38.9,23.0,27.1,95.2
+Rajasthan,Jaisalmer,45.96,30.96,62.73,38.08,7.88,Critical (>=35),High,0.086,False,1,C-section in public facility (%),30.4,90.7,28.7,28.7,20.2,36.6,70.5
+Uttar Pradesh,Rae Bareli,45.92,29.59,58.55,54.46,-8.54,Critical (>=35),High,0.097,False,1,Households using iodized salt (%),46.4,90.4,35.5,29.2,41.1,11.1,90.9
+Jharkhand,Gumla,45.84,29.53,59.2,45.33,0.51,Critical (>=35),High,0.097,False,2,C-section in public facility (%),59.5,69.7,42.2,49.5,31.7,19.2,98.3
+Chhattisgarh,Dantewada,45.81,29.0,60.55,61.04,-15.24,Critical (>=35),High,0.108,False,1,FP: Male sterilization (%),60.6,76.5,41.8,41.9,31.4,13.7,94.0
+Madhya Pradesh,Rewa,45.79,29.4,63.7,47.96,-2.17,Critical (>=35),Medium,0.204,False,1,FP: Male sterilization (%),49.2,91.9,31.5,42.8,33.5,14.9,91.7
+Rajasthan,Tonk,45.77,30.04,62.16,41.7,4.07,Critical (>=35),High,0.097,False,0,Female population age 6+ who ever attended school (%),63.5,98.1,31.7,32.2,36.1,29.3,98.9
+Uttar Pradesh,Bijnor,45.77,30.92,58.75,50.16,-4.39,Critical (>=35),High,0.086,False,1,C-section in public facility (%),62.2,85.8,23.4,32.3,40.8,8.4,87.5
+Jharkhand,Deoghar,45.7,31.89,59.37,53.88,-8.17,Critical (>=35),High,0.065,False,1,C-section in public facility (%),56.2,70.8,39.8,47.5,26.1,48.1,80.0
+Uttar Pradesh,Auraiya,45.65,32.15,62.3,40.47,5.18,Critical (>=35),High,0.097,False,0,Households using iodized salt (%),44.3,84.5,36.2,40.9,47.9,21.1,96.4
+Madhya Pradesh,Tikamgarh,45.64,31.53,59.22,38.01,7.63,Critical (>=35),Medium,0.247,False,1,C-section in public facility (%),45.0,88.7,33.0,39.1,28.0,29.8,96.7
+Uttar Pradesh,Aligarh,45.63,30.91,58.22,47.9,-2.27,Critical (>=35),High,0.075,False,0,C-section in public facility (%),39.5,84.6,34.6,23.9,41.6,18.5,99.0
+Uttar Pradesh,Basti,45.62,31.04,59.54,46.36,-0.75,Critical (>=35),High,0.075,False,0,"Prevalence of diarrhoea, last 2 weeks (%)",40.9,89.3,24.6,36.6,45.7,6.5,94.1
+Himachal Pradesh,Chamba,45.6,28.97,69.13,60.21,-14.61,Critical (>=35),Medium,0.215,False,0,FP: Male sterilization (%),75.0,65.8,23.2,7.8,53.9,7.5,100.0
+Nagaland,Mon,45.57,28.62,61.2,50.35,-4.78,Critical (>=35),Medium,0.097,False,3,C-section in public facility (%),15.7,42.9,29.0,13.7,21.5,12.0,75.0
+Chhattisgarh,Kabeerdham,45.57,30.6,58.98,46.7,-1.13,Critical (>=35),High,0.097,False,1,C-section in public facility (%),61.9,83.3,26.8,29.8,34.8,12.6,93.3
+Bihar,Sheohar,45.47,32.17,61.83,42.12,3.35,Critical (>=35),High,0.075,False,1,Population below age 15 years (%),37.2,80.1,30.4,32.0,24.7,38.4,88.3
+Uttar Pradesh,Agra,45.27,30.06,57.82,45.57,-0.3,Critical (>=35),High,0.043,False,0,C-section in public facility (%),50.0,93.1,33.8,29.3,40.3,15.4,94.4
+Chhattisgarh,Balrampur,45.24,28.59,59.37,42.4,2.84,Critical (>=35),High,0.086,False,1,C-section in public facility (%),28.9,74.2,30.8,36.4,31.1,28.3,73.9
+Uttar Pradesh,Ayodhya,45.22,29.96,59.38,46.95,-1.73,Critical (>=35),High,0.097,False,0,"Prevalence of diarrhoea, last 2 weeks (%)",37.5,86.5,29.0,40.0,49.1,6.1,90.1
+Gujarat,Panch Mahals,45.21,30.44,59.13,34.12,11.09,Critical (>=35),High,0.086,False,0,C-section in public facility (%),91.4,91.0,45.2,43.5,28.7,22.3,98.8
+Odisha,Rayagada,45.03,31.41,58.62,48.68,-3.65,Critical (>=35),High,0.097,False,2,Female population age 6+ who ever attended school (%),73.0,85.2,47.2,46.8,24.8,34.0,96.9
+Bihar,Arwal,45.02,32.09,58.45,47.11,-2.09,Critical (>=35),High,0.075,False,1,C-section in public facility (%),34.2,85.3,40.3,46.4,41.9,29.7,91.4
+Madhya Pradesh,Sehore,44.92,28.85,57.8,41.73,3.19,Critical (>=35),High,0.097,False,0,FP: Male sterilization (%),75.4,96.4,26.7,33.1,34.2,12.2,95.8
+Rajasthan,Bundi,44.9,30.56,60.2,44.41,0.49,Critical (>=35),High,0.086,False,0,"Prevalence of diarrhoea, last 2 weeks (%)",82.0,94.7,29.5,37.7,32.9,25.9,92.6
+Gujarat,Kachchh,44.73,28.88,57.33,39.11,5.63,Critical (>=35),High,0.086,False,1,Women (15-49) with 10+ years schooling (%),81.3,96.8,30.0,28.3,24.2,9.1,79.6
+Gujarat,Banas Kantha,44.71,29.15,57.47,48.1,-3.39,Critical (>=35),High,0.097,False,1,C-section in public facility (%),86.0,97.2,40.9,34.5,20.8,29.9,74.3
+Chhattisgarh,Gariyaband,44.59,26.56,57.79,40.56,4.03,Critical (>=35),High,0.097,False,1,C-section in public facility (%),87.0,94.0,29.5,35.5,37.0,5.6,98.3
+Chhattisgarh,Sukma,44.57,28.22,60.73,67.77,-23.2,Critical (>=35),High,0.108,False,2,Female population age 6+ who ever attended school (%),55.6,76.7,31.0,43.8,18.5,18.6,78.5
+Bihar,Nawada,44.44,29.34,58.05,45.95,-1.5,Critical (>=35),High,0.032,False,1,C-section in public facility (%),37.0,82.4,42.4,42.7,35.4,36.0,91.7
+Madhya Pradesh,Rajgarh,44.43,30.06,58.12,45.0,-0.58,Critical (>=35),High,0.108,False,0,"Prevalence of diarrhoea, last 2 weeks (%)",85.7,96.0,27.3,38.5,29.7,23.0,91.4
+Bihar,Aurangabad,44.39,29.82,58.22,38.13,6.26,Critical (>=35),High,0.065,False,1,C-section in public facility (%),45.6,81.6,36.3,41.4,45.0,22.3,92.9
+Chhattisgarh,Mungeli,44.29,29.17,58.83,49.28,-4.99,Critical (>=35),High,0.086,False,1,FP: Male sterilization (%),63.8,76.8,26.4,33.7,34.3,18.7,92.7
+Uttar Pradesh,Chandauli,44.26,30.52,57.24,44.37,-0.11,Critical (>=35),High,0.086,False,0,"Prevalence of diarrhoea, last 2 weeks (%)",49.5,86.0,27.9,33.4,51.1,16.6,87.6
+Uttar Pradesh,Etah,44.24,29.83,57.59,53.6,-9.36,Critical (>=35),High,0.032,False,0,C-section in public facility (%),42.5,81.4,34.9,28.6,42.3,16.6,90.1
+Madhya Pradesh,Khandwa (East Nimar),44.17,28.23,57.19,39.27,4.9,Critical (>=35),Medium,0.301,False,0,C-section in public facility (%),62.0,86.5,32.2,39.5,27.3,16.9,86.2
+Madhya Pradesh,Panna,44.17,29.02,58.39,50.82,-6.65,Critical (>=35),High,0.108,False,2,C-section in public facility (%),35.2,82.0,36.4,50.6,32.5,19.1,83.8
+Uttar Pradesh,Saharanpur,44.08,29.12,56.9,37.43,6.65,Critical (>=35),High,0.086,False,0,"Prevalence of diarrhoea, last 2 weeks (%)",73.0,82.9,22.9,31.8,37.6,4.3,94.6
+Madhya Pradesh,Dewas,44.07,29.26,57.92,45.37,-1.3,Critical (>=35),High,0.097,False,0,C-section in private facility (%),87.4,93.9,32.3,40.8,31.9,24.1,93.0
+Uttar Pradesh,Mainpuri,44.01,29.47,56.98,45.62,-1.6,Critical (>=35),High,0.075,False,1,C-section in public facility (%),51.3,82.1,31.7,27.1,45.7,15.5,100.0
+Madhya Pradesh,Anuppur,43.91,26.08,58.96,45.21,-1.3,Critical (>=35),High,0.108,False,0,FP: Male sterilization (%),56.0,87.9,22.9,42.2,38.2,12.6,91.8
+Telangana,Warangal Rural,43.87,22.54,86.71,37.27,6.6,Critical (>=35),Medium,0.247,False,5,FP: Male sterilization (%),82.7,100.0,28.6,43.4,52.9,7.2,
+Haryana,Karnal,43.82,29.04,56.81,39.71,4.11,Critical (>=35),Medium,0.194,False,1,FP: Male sterilization (%),78.7,97.6,28.9,31.1,48.8,8.2,97.7
+Madhya Pradesh,Balaghat,43.77,25.29,59.34,49.35,-5.58,Critical (>=35),Medium,0.226,False,1,FP: Male sterilization (%),85.3,92.1,29.7,34.8,39.6,7.2,98.2
+Uttar Pradesh,Ambedkar Nagar,43.75,29.09,57.63,43.47,0.28,Critical (>=35),High,0.097,False,1,"Prevalence of diarrhoea, last 2 weeks (%)",43.4,92.8,23.1,35.0,57.0,6.4,90.1
+Jharkhand,Lohardaga,43.64,27.99,56.23,43.66,-0.01,Critical (>=35),High,0.097,False,1,C-section in public facility (%),62.6,82.8,36.3,41.5,37.2,19.5,87.5
+Bihar,Madhepura,43.63,30.37,58.48,54.44,-10.81,Critical (>=35),High,0.075,False,1,C-section in public facility (%),24.2,82.6,34.8,40.8,25.0,50.5,83.9
+Uttar Pradesh,Unnao,43.59,29.38,56.33,60.21,-16.62,Critical (>=35),High,0.097,False,1,C-section in public facility (%),54.6,85.9,32.8,42.1,41.0,9.7,86.1
+Nagaland,Kiphire,43.48,25.92,57.5,43.13,0.36,Critical (>=35),High,0.097,False,2,C-section in public facility (%),19.6,53.8,33.1,9.4,22.8,10.7,75.7
+Madhya Pradesh,Umaria,43.44,28.51,57.86,47.53,-4.09,Critical (>=35),High,0.097,False,2,FP: Male sterilization (%),71.5,92.9,31.1,38.1,31.8,17.8,100.0
+Bihar,Kaimur (Bhabua),43.25,29.35,56.4,40.13,3.12,Critical (>=35),High,0.075,False,1,C-section in public facility (%),53.4,87.5,39.2,38.1,39.6,20.1,91.9
+Gujarat,Surendranagar,43.17,28.84,55.71,47.0,-3.83,Critical (>=35),High,0.097,False,1,Women (15-49) with 10+ years schooling (%),75.3,95.5,38.7,40.7,28.2,12.8,80.9
+Gujarat,Gir Somnath,43.09,26.17,55.86,50.28,-7.19,Critical (>=35),High,0.097,False,1,Children under 5 severely wasted (%),94.1,98.4,33.1,32.6,32.3,8.8,97.9
+Jharkhand,Saraikela-Kharsawan,43.05,28.83,56.14,34.3,8.75,Critical (>=35),High,0.097,False,1,C-section in public facility (%),80.3,83.7,36.4,46.9,41.3,26.8,93.7
+Uttar Pradesh,Gorakhpur,43.0,26.83,56.36,38.37,4.63,Critical (>=35),High,0.086,False,1,"Prevalence of diarrhoea, last 2 weeks (%)",70.9,93.2,20.5,29.4,52.5,6.3,91.1
+Rajasthan,Pali,42.86,27.86,56.0,40.36,2.49,Critical (>=35),High,0.086,False,1,Female population age 6+ who ever attended school (%),55.2,90.9,37.3,38.8,33.5,13.0,92.9
+Chhattisgarh,Baloda Bazar,42.85,26.52,56.15,48.88,-6.03,Critical (>=35),High,0.097,False,1,C-section in private facility (%),76.2,89.9,27.2,38.0,40.3,8.2,92.1
+Uttar Pradesh,Mau,42.84,26.62,55.35,34.14,8.7,Critical (>=35),High,0.086,False,1,C-section in public facility (%),35.5,91.9,24.0,22.6,58.5,7.0,82.2
+Chhattisgarh,Bastar,42.8,27.81,55.99,65.13,-22.33,Critical (>=35),High,0.086,False,2,C-section in public facility (%),64.1,71.5,38.9,42.3,31.7,16.3,79.1
+Bihar,Gopalganj,42.75,27.05,56.14,40.45,2.3,Critical (>=35),High,0.075,False,1,C-section in public facility (%),54.2,87.2,27.3,31.2,39.8,23.6,92.5
+Bihar,Saharsa,42.56,29.3,59.28,50.85,-8.29,Critical (>=35),High,0.043,False,1,Population below age 15 years (%),17.8,78.4,39.9,43.0,23.8,57.1,91.6
+Gujarat,Narmada,42.54,28.04,56.61,45.57,-3.02,Critical (>=35),High,0.129,False,1,Children under 5 stunted (%),89.3,92.1,49.1,44.8,28.8,21.1,94.5
+Rajasthan,Chittorgarh,42.46,29.06,57.48,40.92,1.55,Critical (>=35),Medium,0.215,False,1,Female population age 6+ who ever attended school (%),58.8,95.5,29.1,32.6,31.7,40.7,95.8
+Madhya Pradesh,Seoni,42.45,21.69,55.95,42.5,-0.05,Critical (>=35),High,0.097,False,0,C-section in private facility (%),68.5,95.2,27.9,34.5,40.2,11.3,94.8
+Bihar,Samastipur,42.35,29.47,56.0,51.27,-8.92,Critical (>=35),High,0.075,False,1,C-section in public facility (%),32.8,87.7,32.0,38.3,35.5,39.5,95.2
+Bihar,Supaul,42.32,29.3,58.19,65.15,-22.83,Critical (>=35),High,0.075,False,1,Population below age 15 years (%),25.1,79.5,33.0,38.0,23.1,46.7,86.3
+Telangana,Kumuram Bheem Asifabad,42.3,27.16,55.08,42.89,-0.59,Critical (>=35),High,0.108,False,1,C-section in private facility (%),82.1,96.2,38.9,44.0,34.2,19.6,96.3
+Bihar,Nalanda,42.25,28.92,55.3,46.6,-4.35,Critical (>=35),High,0.075,False,1,C-section in public facility (%),48.1,90.1,41.4,43.4,41.6,31.5,92.2
+Madhya Pradesh,Katni,42.21,25.29,57.11,43.45,-1.24,Critical (>=35),Medium,0.226,False,1,"Prevalence of diarrhoea, last 2 weeks (%)",75.2,94.1,28.1,39.5,41.3,12.6,100.0
+Bihar,Banka,42.16,28.59,57.91,40.36,1.8,Critical (>=35),High,0.032,False,1,C-section in public facility (%),33.7,79.9,38.9,37.6,28.9,43.5,89.1
+Uttar Pradesh,Mathura,42.13,27.46,54.9,48.34,-6.2,Critical (>=35),High,0.043,False,0,C-section in public facility (%),51.2,88.6,32.8,21.7,41.4,25.4,90.8
+Karnataka,Raichur,42.12,28.0,55.04,36.39,5.73,Critical (>=35),High,0.086,False,2,Children under 5 stunted (%),84.3,96.7,46.3,49.5,34.9,29.4,96.4
+Madhya Pradesh,Sagar,42.1,25.52,56.85,48.3,-6.2,Critical (>=35),High,0.086,False,1,"Prevalence of diarrhoea, last 2 weeks (%)",42.1,91.8,31.4,36.9,33.9,21.2,87.5
+Karnataka,Yadgir,42.09,27.76,54.8,51.56,-9.48,Critical (>=35),Medium,0.204,False,2,Children under 5 stunted (%),92.8,97.9,44.7,43.1,32.9,32.3,88.9
+Odisha,Kandhamal,42.06,26.92,54.84,33.31,8.75,Critical (>=35),High,0.097,False,2,C-section in public facility (%),64.5,84.3,34.8,33.8,35.5,19.8,94.1
+Bihar,Siwan,42.05,27.5,55.5,49.52,-7.47,Critical (>=35),High,0.075,False,1,C-section in public facility (%),53.7,91.2,21.6,26.5,44.6,13.9,95.8
+Gujarat,Sabar Kantha,42.01,24.94,54.72,35.52,6.49,Critical (>=35),High,0.086,False,1,Children under 5 stunted (%),85.8,95.4,47.7,48.7,38.3,14.9,94.2
+Bihar,Khagaria,42.01,28.92,57.18,48.33,-6.32,Critical (>=35),High,0.032,False,1,Population below age 15 years (%),29.6,85.1,31.0,35.6,29.0,48.1,87.8
+Uttar Pradesh,Lalitpur,41.97,28.44,60.74,45.7,-3.73,Critical (>=35),High,0.097,False,0,"Prevalence of diarrhoea, last 2 weeks (%)",38.4,91.2,29.8,35.2,31.6,40.2,94.9
+Madhya Pradesh,Shahdol,41.94,27.62,56.83,46.6,-4.66,Critical (>=35),High,0.108,False,2,FP: Male sterilization (%),73.2,90.9,26.2,43.4,34.5,22.6,97.6
+Gujarat,Tapi,41.93,27.66,60.21,38.17,3.76,Critical (>=35),Medium,0.237,False,1,FP: Male sterilization (%),77.6,97.5,33.9,43.9,36.8,19.2,98.2
+Gujarat,Morbi,41.85,26.55,54.37,35.0,6.85,Critical (>=35),High,0.118,False,2,C-section in public facility (%),81.5,96.9,33.0,36.4,37.6,13.2,88.2
+Uttarakhand,Haridwar,41.84,25.89,55.04,38.07,3.77,Critical (>=35),High,0.086,False,1,FP: Female sterilization (%),60.0,85.0,23.5,18.0,40.9,8.9,97.7
+Gujarat,Devbhumi Dwarka,41.76,27.24,54.69,36.77,4.99,Critical (>=35),High,0.086,False,0,Women (15-49) with 10+ years schooling (%),95.8,98.0,34.4,30.0,26.0,12.4,96.8
+Bihar,Pashchim Champaran,41.74,26.63,57.18,58.46,-16.71,Critical (>=35),High,0.032,False,1,Population below age 15 years (%),45.0,81.2,28.4,29.8,22.9,38.3,91.0
+Bihar,Muzaffarpur,41.58,25.99,54.84,49.09,-7.52,Critical (>=35),High,0.065,False,1,C-section in public facility (%),37.7,79.5,34.1,27.5,31.0,37.9,90.4
+Uttarakhand,Udham Singh Nagar,41.5,27.68,54.16,40.21,1.28,Critical (>=35),High,0.086,False,0,"Prevalence of diarrhoea, last 2 weeks (%)",66.6,93.0,21.5,27.7,50.3,9.6,95.2
+Uttar Pradesh,Etawah,41.44,26.64,54.16,43.98,-2.54,Critical (>=35),High,0.075,False,0,C-section in public facility (%),41.0,89.2,30.9,27.9,49.9,18.9,88.9
+Arunachal Pradesh,Shi yomi,41.34,26.94,54.34,,,Critical (>=35),Medium,0.247,True,3,Female population age 6+ who ever attended school (%),43.5,85.0,34.8,11.4,18.6,30.3,92.9
+Madhya Pradesh,Gwalior,41.28,26.04,55.68,42.1,-0.82,Critical (>=35),High,0.086,False,1,"Prevalence of diarrhoea, last 2 weeks (%)",76.4,94.1,31.7,34.1,40.1,10.7,85.7
+Uttar Pradesh,Ghazipur,41.24,26.17,54.05,42.6,-1.36,Critical (>=35),High,0.075,False,1,C-section in public facility (%),39.8,89.1,22.7,18.9,55.3,14.0,81.6
+Chhattisgarh,Bilaspur,41.05,25.15,54.58,,,Critical (>=35),High,0.097,True,1,C-section in private facility (%),69.3,79.9,30.2,32.1,41.9,11.5,90.2
+Uttar Pradesh,Jhansi,40.98,26.51,54.29,44.19,-3.21,Critical (>=35),Medium,0.204,False,1,Households using iodized salt (%),57.1,90.5,26.9,38.4,43.4,17.7,91.3
+Chhattisgarh,Jashpur,40.9,25.74,53.79,43.16,-2.26,Critical (>=35),High,0.086,False,0,C-section in public facility (%),52.1,87.4,28.9,32.3,37.1,18.0,93.9
+Chhattisgarh,Bemetara,40.84,24.75,54.26,48.47,-7.63,Critical (>=35),High,0.097,False,1,C-section in private facility (%),74.2,95.2,27.3,35.2,35.6,14.2,88.1
+Chhattisgarh,Narayanpur,40.81,25.15,56.15,64.55,-23.75,Critical (>=35),High,0.086,False,2,FP: Male sterilization (%),63.0,77.7,40.6,47.3,29.2,12.2,89.5
+Uttar Pradesh,Baghpat,40.78,27.36,53.78,40.37,0.41,Critical (>=35),High,0.086,False,0,C-section in public facility (%),63.8,85.8,25.3,32.9,50.2,8.6,97.3
+Madhya Pradesh,Satna,40.76,26.93,55.47,54.82,-14.05,Critical (>=35),Medium,0.226,False,0,FP: Male sterilization (%),60.0,90.2,34.9,47.9,32.7,18.4,97.7
+Uttar Pradesh,Jaunpur,40.72,26.13,53.52,43.88,-3.16,Critical (>=35),High,0.086,False,1,C-section in public facility (%),46.3,94.9,21.7,20.4,53.7,10.3,86.3
+Haryana,Palwal,40.67,26.85,53.61,41.01,-0.34,Critical (>=35),High,0.086,False,0,C-section in public facility (%),69.9,88.5,28.0,34.3,47.4,17.7,79.4
+Bihar,Buxar,40.56,27.56,53.57,39.38,1.18,Critical (>=35),High,0.075,False,0,C-section in public facility (%),36.4,89.6,32.8,38.4,40.0,24.9,87.3
+Uttar Pradesh,Deoria,40.55,26.02,53.18,42.07,-1.52,Critical (>=35),High,0.086,False,0,C-section in public facility (%),31.5,91.8,26.0,20.8,51.0,8.2,87.7
+Chhattisgarh,Korea,40.45,23.22,53.44,40.94,-0.49,Critical (>=35),High,0.108,False,1,C-section in private facility (%),51.9,84.3,25.5,37.6,41.0,12.4,93.4
+Odisha,Boudh,40.43,24.24,52.94,35.17,5.27,Critical (>=35),High,0.097,False,1,C-section in private facility (%),91.1,94.3,32.4,30.9,39.6,15.0,95.4
+Uttar Pradesh,Ballia,40.27,25.15,52.96,48.92,-8.65,Critical (>=35),High,0.075,False,0,C-section in public facility (%),31.8,90.0,25.9,21.2,55.6,9.7,91.3
+Odisha,Bhadrak,40.25,21.68,62.72,40.39,-0.14,Critical (>=35),High,0.075,False,1,"Prevalence of diarrhoea, last 2 weeks (%)",60.8,96.2,19.1,29.1,48.0,13.1,100.0
+Jharkhand,Bokaro,40.25,25.97,53.08,41.32,-1.06,Critical (>=35),High,0.075,False,0,FP: Male sterilization (%),64.3,84.7,29.4,40.6,48.5,17.3,87.8
+Uttar Pradesh,Pratapgarh,40.03,26.02,53.7,45.5,-5.47,Critical (>=35),High,0.086,False,0,"Prevalence of diarrhoea, last 2 weeks (%)",57.5,92.1,26.3,39.0,51.6,7.7,92.7
+Madhya Pradesh,Raisen,40.03,24.58,53.02,42.75,-2.73,Critical (>=35),Medium,0.312,False,0,Women (15-49) with 10+ years schooling (%),86.2,91.9,32.9,34.5,31.4,11.5,96.4
+Uttar Pradesh,Azamgarh,39.99,25.2,52.62,41.0,-1.01,Critical (>=35),High,0.086,False,1,C-section in public facility (%),36.8,96.3,20.3,23.7,55.9,4.7,85.1
+Gujarat,Botad,39.94,26.36,52.51,40.53,-0.58,Critical (>=35),Medium,0.215,False,1,Women (15-49) with 10+ years schooling (%),83.4,95.8,25.4,33.3,21.6,10.8,83.9
+Madhya Pradesh,Burhanpur,39.92,25.83,52.69,42.12,-2.2,Critical (>=35),High,0.086,False,1,C-section in public facility (%),75.6,82.4,32.2,40.6,26.4,21.4,90.4
+Rajasthan,Bhilwara,39.88,26.23,54.26,35.09,4.79,Critical (>=35),High,0.097,False,1,Female population age 6+ who ever attended school (%),60.0,94.1,26.3,31.5,32.8,45.2,94.9
+Chhattisgarh,Surajpur,39.85,26.01,53.0,45.76,-5.91,Critical (>=35),High,0.097,False,0,C-section in public facility (%),64.0,84.6,22.8,34.0,33.2,24.7,87.6
+Himachal Pradesh,Lahul and Spiti,39.81,24.96,62.38,40.31,-0.5,Critical (>=35),Medium,0.247,False,2,FP: Male sterilization (%),86.4,93.5,26.0,15.4,67.1,9.0,100.0
+Uttar Pradesh,Muzaffarnagar,39.81,25.84,53.0,37.97,1.85,Critical (>=35),High,0.086,False,0,FP: Female sterilization (%),46.3,88.6,24.0,30.8,40.3,8.4,90.9
+Maharashtra,Gadchiroli,39.77,25.36,70.57,42.02,-2.25,Critical (>=35),Medium,0.226,False,0,FP: Male sterilization (%),70.7,85.1,31.2,38.3,54.5,10.2,97.8
+Bihar,Saran,39.75,26.59,53.77,50.95,-11.2,Critical (>=35),High,0.065,False,1,C-section in public facility (%),42.3,83.5,25.4,32.3,40.7,20.9,98.4
+Bihar,Patna,39.75,24.7,53.64,39.3,0.45,Critical (>=35),High,0.086,False,0,C-section in public facility (%),44.7,89.9,42.7,29.8,41.6,28.0,86.8
+Rajasthan,Rajsamand,39.7,26.69,55.75,37.2,2.49,Critical (>=35),High,0.097,False,0,C-section in public facility (%),59.1,91.0,27.3,29.8,28.9,40.1,92.6
+Uttar Pradesh,Hapur,39.69,25.36,52.7,34.67,5.02,Critical (>=35),High,0.043,False,1,C-section in public facility (%),65.5,83.0,24.6,26.2,48.2,9.5,90.7
+Telangana,Jayashankar Bhupalapally,39.65,20.98,82.77,,,Critical (>=35),Medium,0.237,True,2,FP: Male sterilization (%),78.8,100.0,22.7,31.8,51.2,8.5,100.0
+Chhattisgarh,Rajnandgaon,39.49,23.21,55.5,45.24,-5.75,Critical (>=35),High,0.118,False,1,FP: Male sterilization (%),85.1,88.3,33.3,40.2,45.5,4.7,92.2
+Uttar Pradesh,Prayagraj,39.43,26.34,52.94,48.08,-8.65,Critical (>=35),High,0.086,False,1,"Prevalence of diarrhoea, last 2 weeks (%)",71.6,85.3,32.8,37.0,55.3,10.7,86.0
+Rajasthan,Dungarpur,39.42,24.61,53.9,44.21,-4.79,Critical (>=35),High,0.086,False,2,C-section in public facility (%),64.5,92.8,35.8,47.0,39.3,17.9,88.2
+Jharkhand,Khunti,39.42,24.73,52.27,46.92,-7.5,Critical (>=35),High,0.086,False,1,C-section in public facility (%),67.6,76.6,35.8,44.6,35.2,25.3,90.5
+Gujarat,Patan,39.29,24.27,52.33,43.15,-3.86,Critical (>=35),Medium,0.204,False,1,Women (15-49) with 10+ years schooling (%),75.3,98.9,38.0,35.0,27.4,24.8,96.9
+Madhya Pradesh,Dhar,39.27,24.57,52.13,38.19,1.08,Critical (>=35),Medium,0.237,False,1,C-section in public facility (%),83.7,90.5,38.6,53.2,29.7,27.4,96.6
+Bihar,Begusarai,39.11,25.96,52.87,39.87,-0.77,Critical (>=35),High,0.075,False,0,C-section in public facility (%),31.8,87.8,34.1,31.7,36.6,42.8,90.4
+Gujarat,Mahisagar,39.1,25.67,54.6,40.42,-1.31,Critical (>=35),High,0.086,False,0,C-section in public facility (%),68.8,97.1,34.7,40.3,36.4,31.7,95.1
+Jharkhand,Koderma,39.02,25.11,52.95,49.85,-10.83,Critical (>=35),High,0.075,False,1,C-section in private facility (%),64.1,93.5,26.9,32.8,40.8,34.8,92.1
+Chhattisgarh,Dhamtari,39.01,23.68,53.09,38.3,0.71,Critical (>=35),Medium,0.204,False,1,FP: Male sterilization (%),72.1,96.4,21.3,28.3,46.5,5.8,96.4
+Chhattisgarh,Mahasamund,39.0,24.1,52.22,46.9,-7.9,Critical (>=35),High,0.097,False,1,FP: Male sterilization (%),48.2,95.4,34.5,36.0,40.6,6.4,89.4
+Nagaland,Tuensang,38.97,23.41,56.1,40.25,-1.28,Critical (>=35),High,0.097,False,2,C-section in public facility (%),9.1,41.4,24.0,13.5,25.6,14.7,74.9
+Gujarat,Kheda,38.95,25.24,54.05,38.83,0.12,Critical (>=35),Medium,0.215,False,1,"Prevalence of diarrhoea, last 2 weeks (%)",78.4,99.2,43.3,44.3,29.3,39.8,87.2
+Rajasthan,Ganganagar,38.92,24.46,51.63,29.74,9.18,Critical (>=35),Medium,0.204,False,0,FP: Male sterilization (%),70.3,97.6,27.0,33.1,46.9,10.5,92.2
+Arunachal Pradesh,Kamle,38.89,25.23,52.96,,,Critical (>=35),Medium,0.226,True,3,C-section in public facility (%),34.2,79.9,39.8,15.1,32.9,33.2,80.4
+Madhya Pradesh,Ujjain,38.85,25.24,52.55,34.03,4.82,Critical (>=35),High,0.097,False,1,C-section in private facility (%),82.2,97.1,25.7,36.2,32.0,23.6,93.0
+Madhya Pradesh,Betul,38.73,22.35,51.89,38.77,-0.04,Critical (>=35),High,0.097,False,0,C-section in private facility (%),67.8,83.5,29.2,30.7,42.9,16.2,98.3
+Haryana,Kurukshetra,38.72,24.52,51.72,34.88,3.84,Critical (>=35),High,0.075,False,1,FP: Male sterilization (%),77.7,99.4,19.5,17.4,55.0,5.1,96.9
+Odisha,Balangir,38.45,22.59,51.28,27.12,11.33,Critical (>=35),Medium,0.226,False,1,C-section in private facility (%),80.7,96.4,36.4,36.0,40.0,14.8,93.7
+Madhya Pradesh,Shajapur,38.41,24.65,52.42,41.85,-3.45,Critical (>=35),High,0.086,False,0,C-section in private facility (%),91.0,99.7,19.4,27.8,35.7,21.4,95.8
+Chhattisgarh,Raigarh,38.38,22.33,51.63,43.59,-5.21,Critical (>=35),High,0.108,False,1,C-section in private facility (%),62.3,90.4,28.5,35.9,41.8,2.8,87.8
+Madhya Pradesh,Mandsaur,38.26,21.86,53.95,39.39,-1.13,Critical (>=35),High,0.118,False,0,FP: Male sterilization (%),89.7,99.2,26.6,37.9,30.1,29.7,93.6
+Madhya Pradesh,Agar Malwa,38.25,23.89,53.87,41.77,-3.52,Critical (>=35),Medium,0.247,False,1,C-section in public facility (%),66.7,97.7,23.9,29.1,25.8,49.4,97.4
+Haryana,Kaithal,38.24,24.1,51.19,37.22,1.01,Critical (>=35),Medium,0.204,False,0,FP: Male sterilization (%),81.7,99.4,26.0,24.4,46.8,6.5,100.0
+Uttarakhand,Tehri Garhwal,38.22,24.24,50.97,36.02,2.2,Critical (>=35),High,0.108,False,1,C-section in public facility (%),64.5,90.0,27.0,19.5,54.5,8.1,99.0
+Chhattisgarh,Korba,37.98,23.42,51.28,48.04,-10.05,Critical (>=35),Medium,0.215,False,1,C-section in private facility (%),77.9,83.3,24.3,31.2,44.5,10.8,90.4
+Chhattisgarh,Surguja,37.95,24.27,51.33,40.63,-2.68,Critical (>=35),High,0.108,False,1,C-section in public facility (%),51.8,81.7,32.5,33.9,38.5,17.2,85.7
+Bihar,Vaishali,37.86,25.02,52.41,48.49,-10.63,Critical (>=35),High,0.075,False,1,C-section in public facility (%),27.3,88.0,36.1,36.4,35.9,42.5,91.9
+Chhattisgarh,Balod,37.77,21.36,52.73,37.18,0.59,Critical (>=35),Medium,0.226,False,1,FP: Male sterilization (%),92.3,98.5,29.7,30.8,49.6,1.2,96.6
+Uttar Pradesh,Varanasi,37.73,23.73,50.84,30.71,7.02,Critical (>=35),High,0.086,False,0,"Prevalence of diarrhoea, last 2 weeks (%)",65.9,93.2,25.3,33.2,58.1,9.6,84.1
+Rajasthan,Udaipur,37.65,24.56,51.95,45.37,-7.72,Critical (>=35),High,0.097,False,2,C-section in public facility (%),61.9,81.2,35.6,48.1,34.6,33.2,87.4
+Haryana,Panipat,37.54,24.1,50.31,35.08,2.46,Critical (>=35),High,0.075,False,0,C-section in public facility (%),86.0,94.7,28.4,33.1,54.0,12.6,92.9
+Rajasthan,Churu,37.48,22.79,51.56,42.85,-5.37,Critical (>=35),High,0.086,False,2,C-section in public facility (%),73.2,90.7,23.5,22.4,42.5,20.8,84.5
+Madhya Pradesh,Neemuch,37.48,23.53,52.4,39.72,-2.24,Critical (>=35),High,0.097,False,1,"Prevalence of diarrhoea, last 2 weeks (%)",82.2,97.5,23.2,36.6,34.5,29.7,93.8
+Nagaland,Peren,37.43,21.78,50.57,40.17,-2.74,Critical (>=35),High,0.086,False,0,FP: Female sterilization (%),17.3,52.0,26.9,15.4,34.4,9.7,81.0
+Rajasthan,Jhalawar,37.33,23.16,55.3,33.91,3.42,Critical (>=35),High,0.097,False,0,C-section in public facility (%),77.4,98.7,32.1,39.2,29.4,35.2,95.3
+Rajasthan,Nagaur,37.33,23.4,51.3,40.95,-3.61,Critical (>=35),High,0.086,False,0,Female population age 6+ who ever attended school (%),68.7,96.4,19.6,22.6,38.1,20.8,92.5
+Maharashtra,Nandurbar,37.24,23.81,62.75,44.87,-7.63,Critical (>=35),High,0.086,False,1,FP: Male sterilization (%),65.8,71.8,36.6,57.1,29.8,27.8,83.2
+Assam,Charaideo,37.12,21.22,50.53,41.77,-4.66,Critical (>=35),Medium,0.226,False,2,C-section in private facility (%),70.3,89.4,31.5,22.4,31.1,17.6,89.4
+Karnataka,Kalaburagi,37.1,22.83,50.55,32.87,4.23,Critical (>=35),High,0.086,False,2,Children under 5 stunted (%),85.7,98.6,40.2,44.6,43.3,20.7,91.4
+Uttarakhand,Bageshwar,37.05,23.88,52.17,38.82,-1.77,Critical (>=35),Medium,0.215,False,2,FP: Male sterilization (%),75.7,88.0,15.4,12.9,55.6,14.3,90.9
+Jharkhand,Hazaribagh,37.05,23.15,49.73,42.12,-5.07,Critical (>=35),High,0.075,False,0,C-section in public facility (%),74.6,87.7,29.7,36.4,46.9,24.0,95.3
+Chhattisgarh,Gaurela-pendra-marwahi,36.96,21.49,50.23,,,Critical (>=35),High,0.097,True,1,C-section in public facility (%),66.9,87.2,21.3,30.8,37.8,15.6,86.4
+West Bengal,Purulia,36.87,23.51,49.83,40.3,-3.43,Critical (>=35),High,0.097,False,0,C-section in private facility (%),56.9,95.7,30.3,39.2,33.7,36.5,93.5
+Maharashtra,Gondia,36.86,21.44,59.62,29.08,7.78,Critical (>=35),Medium,0.226,False,1,FP: Male sterilization (%),93.4,98.9,26.4,29.9,63.4,3.3,100.0
+Bihar,Lakhisarai,36.84,24.08,50.59,43.74,-6.9,Critical (>=35),High,0.032,False,1,C-section in public facility (%),39.7,79.2,33.1,36.2,43.4,30.0,95.0
+Madhya Pradesh,Ratlam,36.81,22.68,51.11,43.03,-6.22,Critical (>=35),High,0.097,False,1,C-section in public facility (%),77.0,94.9,29.2,43.8,31.1,26.1,94.7
+Bihar,Bhagalpur,36.71,23.43,50.91,41.53,-4.82,Critical (>=35),High,0.065,False,0,C-section in public facility (%),50.9,84.3,39.7,33.6,36.4,36.0,87.2
+Uttar Pradesh,Lucknow,36.71,22.05,49.39,36.1,0.61,Critical (>=35),High,0.108,False,1,C-section in private facility (%),73.4,92.2,31.0,27.8,52.2,10.3,97.1
+Telangana,Narayanpet,36.7,21.52,49.79,,,Critical (>=35),High,0.086,True,1,Female population age 6+ who ever attended school (%),66.4,97.9,35.3,33.0,34.2,27.2,83.5
+Maharashtra,Palghar,36.62,21.21,49.73,27.53,9.09,Critical (>=35),Medium,0.247,False,2,C-section in public facility (%),89.2,98.6,42.0,49.0,41.1,11.1,98.1
+Madhya Pradesh,Chhindwara,36.58,21.52,50.51,41.08,-4.49,Critical (>=35),Medium,0.215,False,1,FP: Male sterilization (%),78.4,92.1,25.2,33.1,40.4,4.3,100.0
+Gujarat,Amreli,36.52,21.36,49.47,40.64,-4.12,Critical (>=35),Medium,0.215,False,2,C-section in public facility (%),77.6,96.6,30.4,30.6,32.0,7.6,95.5
+Assam,Nagaon,36.52,22.68,49.22,41.78,-5.26,Critical (>=35),High,0.086,False,1,C-section in private facility (%),53.7,94.4,32.6,29.6,32.3,31.1,89.8
+Arunachal Pradesh,East Kameng,36.36,21.61,50.2,,,Critical (>=35),Medium,0.247,True,3,Child received 3 doses polio (%),46.4,80.7,36.1,17.3,46.3,19.3,50.0
+Uttar Pradesh,Gautam Buddha Nagar,36.36,22.13,49.11,35.67,0.69,Critical (>=35),High,0.108,False,1,C-section in public facility (%),61.6,83.4,40.1,46.8,52.8,18.0,94.4
+Gujarat,Aravali,36.35,23.0,51.68,43.94,-7.59,Critical (>=35),High,0.086,False,0,"Prevalence of diarrhoea, last 2 weeks (%)",92.5,96.1,37.4,43.6,35.2,26.2,98.5
+Rajasthan,Hanumangarh,36.3,21.97,49.38,32.62,3.68,Critical (>=35),High,0.086,False,0,C-section in public facility (%),63.4,99.2,20.9,23.5,44.7,16.0,80.2
+Rajasthan,Bikaner,36.3,22.31,52.84,31.16,5.14,Critical (>=35),High,0.065,False,0,C-section in public facility (%),59.8,94.4,22.5,21.4,35.0,24.1,85.7
+Rajasthan,Sirohi,36.28,22.92,52.19,39.23,-2.96,Critical (>=35),High,0.086,False,0,Female population age 6+ who ever attended school (%),47.9,91.3,41.6,49.8,27.4,21.9,93.5
+Haryana,Sirsa,36.22,22.64,48.85,36.44,-0.22,Critical (>=35),Medium,0.301,False,0,"Prevalence of diarrhoea, last 2 weeks (%)",81.8,99.7,21.2,30.7,47.0,13.5,92.9
+Rajasthan,Alwar,36.11,23.45,50.73,39.98,-3.87,Critical (>=35),High,0.086,False,1,C-section in public facility (%),52.9,95.9,27.6,35.5,43.2,29.7,96.5
+Assam,Tinsukia,35.89,22.36,49.03,32.53,3.35,Critical (>=35),Medium,0.215,False,1,C-section in private facility (%),61.2,92.5,34.3,37.0,27.7,14.2,91.0
+Tripura,Dhalai,35.84,21.71,49.19,39.4,-3.57,Critical (>=35),Medium,0.226,False,1,Women who use any tobacco (%),31.0,76.9,24.2,31.2,23.5,33.5,68.4
+Uttar Pradesh,Kanpur Nagar,35.56,21.01,48.43,29.64,5.91,Critical (>=35),Medium,0.204,False,1,C-section in private facility (%),59.7,82.4,31.1,38.9,58.8,8.3,93.6
+Uttarakhand,Uttarkashi,35.5,21.63,51.88,35.21,0.29,Critical (>=35),High,0.097,False,1,FP: Male sterilization (%),66.9,84.4,30.8,18.1,54.6,13.8,98.0
+Jharkhand,Ranchi,35.41,21.49,48.39,26.95,8.46,Critical (>=35),High,0.097,False,1,C-section in public facility (%),81.4,89.7,30.7,38.7,56.4,14.4,94.6
+Uttarakhand,Almora,35.22,21.45,49.73,39.49,-4.27,Critical (>=35),Medium,0.237,False,1,FP: Male sterilization (%),75.4,90.5,14.8,9.9,57.5,4.9,94.7
+Telangana,Karimnagar,35.2,18.98,68.56,37.84,-2.64,Critical (>=35),Medium,0.226,False,2,FP: Male sterilization (%),92.0,100.0,25.2,24.0,58.9,10.8,97.5
+Meghalaya,West Khasi Hills,35.13,18.31,49.26,38.88,-3.76,Critical (>=35),High,0.043,False,1,Population below age 15 years (%),51.1,53.3,47.8,23.3,28.0,20.1,82.5
+Telangana,Adilabad,35.08,19.89,48.76,40.88,-5.8,Critical (>=35),High,0.108,False,1,C-section in private facility (%),73.0,94.8,30.2,28.8,46.1,15.7,89.0
+Maharashtra,Chandrapur,35.04,19.71,54.93,18.06,16.98,Critical (>=35),Medium,0.247,False,2,FP: Male sterilization (%),85.0,100.0,42.4,43.9,62.0,2.4,93.7
+Odisha,Kendrapara,35.04,17.75,52.92,35.64,-0.59,Critical (>=35),Medium,0.226,False,1,"Prevalence of diarrhoea, last 2 weeks (%)",77.0,99.2,22.8,20.0,48.4,11.6,97.2
+Jharkhand,Purbi Singhbum,35.0,20.45,47.71,26.33,8.67,High (25-35),High,0.097,False,1,C-section in public facility (%),80.3,94.6,36.1,47.6,51.5,19.1,97.5
+Telangana,Mahabubabad,34.96,20.5,53.92,32.89,2.07,High (25-35),Medium,0.237,False,2,FP: Male sterilization (%),84.7,98.2,32.0,23.5,45.2,15.8,93.9
+Rajasthan,Jhunjhunu,34.95,20.17,48.4,32.03,2.92,High (25-35),High,0.086,False,1,FP: Male sterilization (%),63.6,98.3,18.2,15.0,53.0,10.0,85.1
+Uttar Pradesh,Meerut,34.9,21.68,47.94,38.51,-3.61,High (25-35),High,0.086,False,0,"Prevalence of diarrhoea, last 2 weeks (%)",44.4,89.2,22.4,27.0,52.1,6.4,92.3
+Karnataka,Bidar,34.79,20.18,47.87,35.43,-0.63,High (25-35),High,0.097,False,1,C-section in private facility (%),89.9,100.0,33.2,31.7,51.7,15.7,96.4
+Odisha,Nuapada,34.76,20.62,48.56,45.1,-10.35,High (25-35),High,0.097,False,1,Female population age 6+ who ever attended school (%),85.0,91.4,27.5,32.5,40.5,12.5,97.7
+Rajasthan,Dausa,34.7,21.24,48.7,40.06,-5.36,High (25-35),High,0.075,False,0,C-section in public facility (%),66.9,98.4,28.6,30.5,44.8,27.1,93.6
+Madhya Pradesh,Damoh,34.69,21.15,49.48,48.3,-13.61,High (25-35),High,0.097,False,1,C-section in public facility (%),74.4,87.6,27.7,35.1,33.6,25.1,100.0
+Meghalaya,South West Khasi Hills,34.66,18.35,48.51,34.84,-0.17,High (25-35),High,0.086,False,1,Population below age 15 years (%),51.2,48.1,49.1,18.8,32.5,12.8,92.6
+Madhya Pradesh,Hoshangabad,34.6,20.54,47.72,37.63,-3.03,High (25-35),High,0.097,False,1,C-section in private facility (%),71.4,98.9,25.1,35.0,40.1,12.3,97.2
+Bihar,Rohtas,34.5,21.92,47.71,33.48,1.02,High (25-35),High,0.075,False,1,C-section in public facility (%),43.2,86.3,31.4,35.7,46.4,19.9,92.7
+West Bengal,Maldah,34.34,20.03,48.3,34.15,0.19,High (25-35),High,0.086,False,1,C-section in private facility (%),55.2,95.2,31.0,35.7,34.6,46.6,91.9
+Telangana,Jogulamba Gadwal,34.32,20.28,47.39,47.43,-13.11,High (25-35),High,0.086,False,2,C-section in private facility (%),73.0,98.3,39.2,33.7,33.1,28.4,98.4
+Odisha,Gajapati,34.26,21.05,47.74,42.2,-7.94,High (25-35),Medium,0.215,False,2,Female population age 6+ who ever attended school (%),71.7,86.3,35.3,42.5,36.4,18.7,91.7
+Punjab,Fazilka,34.13,20.53,46.74,38.37,-4.23,High (25-35),Medium,0.215,False,0,Prevalence of ARI symptoms (%),84.4,96.8,25.0,27.6,51.8,11.1,87.3
+Gujarat,Jamnagar,34.09,20.16,46.72,29.68,4.41,High (25-35),Medium,0.226,False,1,Unmet need for spacing (%),85.0,99.0,23.8,27.5,33.7,10.2,100.0
+Assam,Baksa,34.02,19.06,46.82,44.21,-10.2,High (25-35),Medium,0.226,False,2,C-section in private facility (%),41.9,96.1,31.3,32.1,39.8,24.9,94.9
+Assam,West Karbi Anglong,33.94,18.83,47.52,42.56,-8.62,High (25-35),Medium,0.118,False,3,FP: Female sterilization (%),28.6,58.1,27.2,17.1,30.2,25.6,58.5
+Madhya Pradesh,Narsimhapur,33.83,19.35,48.5,38.65,-4.83,High (25-35),High,0.097,False,1,C-section in private facility (%),69.2,93.7,24.4,26.3,34.7,21.9,98.5
+Assam,Marigaon,33.77,19.8,47.85,35.84,-2.08,High (25-35),High,0.086,False,1,C-section in private facility (%),61.2,88.0,33.1,33.1,31.4,38.1,96.4
+Haryana,Hisar,33.69,20.05,46.59,33.02,0.67,High (25-35),Medium,0.204,False,0,Women 20-24 married before age 18 (%),75.4,99.7,27.6,28.8,51.5,5.8,98.1
+Gujarat,Anand,33.64,20.36,46.82,38.14,-4.5,High (25-35),Medium,0.215,False,2,Children under 5 stunted (%),81.1,99.6,39.0,41.3,39.9,22.2,96.1
+Haryana,Charkhi Dadri,33.62,19.34,47.23,28.3,5.32,High (25-35),Medium,0.204,False,1,C-section in public facility (%),92.3,99.6,19.2,20.6,63.3,6.7,96.5
+Rajasthan,Barmer,33.6,20.47,50.56,47.51,-13.91,High (25-35),High,0.065,False,0,C-section in public facility (%),48.9,90.4,30.7,40.2,34.4,30.6,78.7
+Jharkhand,Jamtara,33.49,20.76,48.4,49.78,-16.3,High (25-35),High,0.065,False,1,C-section in public facility (%),54.7,72.4,29.3,45.4,29.2,44.2,83.2
+Meghalaya,Ribhoi,33.39,17.61,46.35,30.81,2.58,High (25-35),High,0.075,False,1,Population below age 15 years (%),64.5,64.8,41.2,18.5,27.9,17.0,77.4
+Uttarakhand,Nainital,33.33,19.09,46.2,32.05,1.28,High (25-35),Medium,0.226,False,1,FP: Male sterilization (%),75.7,90.5,15.4,14.3,64.2,7.4,93.3
+Uttar Pradesh,Ghaziabad,33.31,19.24,45.92,36.17,-2.86,High (25-35),High,0.129,False,1,FP: Female sterilization (%),60.7,87.5,24.8,31.8,56.8,7.4,83.1
+Haryana,Ambala,33.27,18.62,45.84,27.98,5.29,High (25-35),High,0.086,False,1,"Prevalence of diarrhoea, last 2 weeks (%)",69.7,98.4,22.2,17.3,59.5,5.7,93.0
+Odisha,Ganjam,33.2,18.85,46.22,33.42,-0.21,High (25-35),High,0.14,False,1,C-section in private facility (%),74.0,97.5,20.2,16.3,37.9,18.0,88.9
+Bihar,Munger,33.16,19.83,46.63,40.63,-7.47,High (25-35),High,0.075,False,1,C-section in public facility (%),51.5,88.0,33.4,32.2,47.0,30.1,96.3
+Maharashtra,Hingoli,33.14,19.19,47.48,28.55,4.59,High (25-35),High,0.086,False,1,Children under 5 stunted (%),74.6,95.2,43.1,36.4,36.7,32.9,86.3
+Meghalaya,East Jaintia Hills,33.14,17.72,46.76,36.42,-3.28,High (25-35),High,0.032,False,1,Population below age 15 years (%),42.6,68.2,37.5,19.5,29.5,19.3,93.6
+Assam,South Salmara Mancachar,32.95,20.02,49.5,40.14,-7.19,High (25-35),High,0.086,False,2,C-section in public facility (%),25.8,75.5,36.9,41.0,22.6,38.2,84.2
+Maharashtra,Nanded,32.83,19.14,45.84,35.69,-2.86,High (25-35),High,0.108,False,0,"Prevalence of diarrhoea, last 2 weeks (%)",75.7,97.9,33.5,31.5,43.0,27.2,82.0
+Odisha,Deogarh,32.81,18.03,45.71,32.61,0.2,High (25-35),Medium,0.226,False,1,FP: Female sterilization (%),81.4,96.1,31.8,32.6,43.3,14.3,94.5
+Rajasthan,Jodhpur,32.76,18.63,48.72,39.43,-6.66,High (25-35),High,0.086,False,0,C-section in private facility (%),67.7,92.3,20.1,21.5,33.3,25.9,95.1
+Odisha,Kendujhar,32.75,19.1,47.24,46.58,-13.83,High (25-35),High,0.118,False,1,C-section in private facility (%),79.1,88.9,35.2,45.2,41.2,22.6,96.4
+Nagaland,Longleng,32.75,17.27,45.49,38.1,-5.36,High (25-35),Medium,0.108,False,3,C-section in public facility (%),38.4,69.1,27.3,14.1,31.8,11.6,92.9
+Assam,Dibrugarh,32.7,17.58,45.94,30.41,2.29,High (25-35),Medium,0.226,False,1,C-section in private facility (%),66.5,91.2,34.6,30.0,35.9,15.9,98.2
+Andaman and Nicobar Islands,North and Middle Andaman,32.7,17.39,45.42,31.17,1.53,High (25-35),Low,0.28,False,6,Women who use any tobacco (%),90.1,97.9,43.6,33.8,46.5,8.6,
+Arunachal Pradesh,Kurung Kumey,32.68,19.32,46.4,29.35,3.33,High (25-35),Medium,0.247,False,3,C-section in public facility (%),40.4,84.3,36.0,29.9,40.3,16.8,84.3
+NCT of Delhi,Shahdara,32.66,19.23,45.2,23.78,8.88,High (25-35),Medium,0.215,False,2,FP: Female sterilization (%),91.7,87.7,32.0,30.0,60.8,9.4,87.7
+Haryana,Faridabad,32.55,18.73,45.2,32.91,-0.37,High (25-35),High,0.086,False,1,"Prevalence of diarrhoea, last 2 weeks (%)",89.7,95.8,24.8,28.5,60.3,14.8,94.4
+Himachal Pradesh,Kullu,32.53,18.89,51.93,42.16,-9.63,High (25-35),Medium,0.237,False,1,FP: Male sterilization (%),79.0,93.7,14.4,9.1,66.3,15.5,80.7
+Nagaland,Phek,32.42,17.08,45.95,35.15,-2.73,High (25-35),Medium,0.118,False,3,FP: Female sterilization (%),19.8,49.5,21.2,5.7,38.4,12.5,73.0
+Haryana,Bhiwani,32.34,19.04,46.39,35.25,-2.91,High (25-35),High,0.086,False,0,"Prevalence of diarrhoea, last 2 weeks (%)",78.7,98.6,31.6,38.5,56.7,11.2,95.7
+Rajasthan,Jaipur,32.33,17.09,45.67,30.19,2.14,High (25-35),High,0.097,False,0,Children under 5 severely wasted (%),73.1,97.5,24.5,19.8,54.2,14.4,98.5
+Meghalaya,West Jaintia Hills,32.15,17.47,45.95,37.53,-5.38,High (25-35),High,0.065,False,0,Population below age 15 years (%),46.3,62.0,34.5,22.4,26.8,21.4,92.3
+Meghalaya,North Garo Hills,32.09,17.93,45.32,32.7,-0.61,High (25-35),Medium,0.194,False,1,C-section in public facility (%),41.8,59.6,30.7,28.6,34.3,10.2,70.2
+Nagaland,Zunheboto,32.03,17.13,45.19,31.18,0.85,High (25-35),Medium,0.226,False,3,C-section in public facility (%),24.1,71.5,24.1,8.9,42.4,5.6,86.7
+Assam,Dhubri,32.03,18.87,47.07,40.87,-8.84,High (25-35),High,0.075,False,1,FP: Female sterilization (%),35.1,70.8,34.3,42.5,29.2,37.2,89.1
+Haryana,Fatehabad,31.97,18.58,45.04,38.03,-6.06,High (25-35),High,0.086,False,1,"Prevalence of diarrhoea, last 2 weeks (%)",81.4,99.4,19.2,23.9,49.1,14.0,96.2
+Uttarakhand,Pithoragarh,31.91,18.25,45.87,21.48,10.44,High (25-35),High,0.118,False,1,"Prevalence of diarrhoea, last 2 weeks (%)",66.5,81.4,12.8,13.8,56.2,16.3,90.8
+Uttarakhand,Champawat,31.81,18.5,44.88,31.42,0.4,High (25-35),High,0.097,False,1,C-section in public facility (%),68.4,84.2,19.4,19.3,56.6,17.7,91.7
+Maharashtra,Yavatmal,31.78,17.77,45.57,27.68,4.1,High (25-35),High,0.108,False,0,C-section in public facility (%),85.1,95.4,35.8,34.1,46.2,16.9,91.9
+Bihar,Bhojpur,31.76,19.02,47.95,45.82,-14.07,High (25-35),High,0.075,False,0,C-section in public facility (%),39.2,87.0,27.6,34.9,43.8,23.4,89.1
+Assam,Goalpara,31.7,17.44,45.35,31.03,0.67,High (25-35),High,0.086,False,1,C-section in private facility (%),38.7,90.1,33.3,36.5,27.7,36.5,88.1
+Assam,Karimganj,31.7,16.51,44.6,25.62,6.08,High (25-35),Medium,0.237,False,3,C-section in public facility (%),40.3,91.5,36.4,35.9,41.6,21.9,94.8
+Jharkhand,Ramgarh,31.66,16.89,44.95,44.75,-13.09,High (25-35),High,0.075,False,1,C-section in public facility (%),67.8,87.2,27.6,37.5,51.9,15.4,93.5
+Arunachal Pradesh,Namsai,31.66,18.72,44.84,36.59,-4.93,High (25-35),High,0.086,False,1,ANC visit in first trimester (%),49.8,79.3,31.6,25.7,33.5,25.4,92.8
+Arunachal Pradesh,Tirap,31.61,17.53,50.19,27.27,4.34,High (25-35),Low,0.28,False,6,Female population age 6+ who ever attended school (%),46.8,72.7,17.5,15.7,53.2,5.5,
+Karnataka,Ballari,31.59,18.19,44.9,34.32,-2.72,High (25-35),Medium,0.215,False,1,C-section in private facility (%),86.0,98.3,37.8,42.7,41.4,24.5,98.0
+Assam,Sonitpur,31.56,17.16,44.86,44.54,-12.97,High (25-35),High,0.14,False,2,C-section in private facility (%),53.6,92.9,28.9,29.7,34.5,19.5,95.6
+West Bengal,Uttar Dinajpur,31.51,17.22,46.62,40.23,-8.72,High (25-35),High,0.065,False,1,C-section in private facility (%),58.3,83.8,28.3,30.0,35.2,34.9,93.7
+Gujarat,Rajkot,31.51,17.39,44.12,33.19,-1.68,High (25-35),Medium,0.226,False,2,Women overweight/obese (%),79.7,98.0,28.5,23.1,45.1,11.8,97.6
+Karnataka,Vijayapura,31.48,16.62,44.74,36.89,-5.41,High (25-35),Medium,0.204,False,1,C-section in private facility (%),69.6,95.1,41.5,45.3,46.3,29.8,83.4
+Odisha,Baleshwar,31.44,16.68,47.34,35.7,-4.26,High (25-35),Medium,0.215,False,1,"Prevalence of diarrhoea, last 2 weeks (%)",85.6,95.7,26.0,33.7,50.5,23.0,94.8
+Gujarat,Bhavnagar,31.41,17.25,44.16,40.48,-9.07,High (25-35),High,0.118,False,2,Women 20-24 married before age 18 (%),92.1,99.4,25.0,25.3,33.6,7.3,86.4
+Tripura,Unakoti,31.38,17.52,45.41,45.72,-14.34,High (25-35),High,0.129,False,1,Women who use any tobacco (%),47.0,82.9,23.9,27.9,30.4,31.3,77.5
+Madhya Pradesh,Jabalpur,31.37,17.0,44.29,,,High (25-35),Low,0.495,False,1,C-section in private facility (%),89.0,91.2,25.7,29.6,46.8,11.9,94.8
+Telangana,Mancherial,31.29,17.8,47.51,32.38,-1.09,High (25-35),Medium,0.237,False,2,FP: Male sterilization (%),78.7,97.6,24.1,26.8,51.2,17.4,97.6
+Assam,Hojai,31.28,17.07,43.93,39.93,-8.65,High (25-35),High,0.097,False,1,FP: Female sterilization (%),44.2,89.5,32.0,34.6,29.4,24.6,89.3
+Rajasthan,Ajmer,31.27,17.11,46.8,28.49,2.78,High (25-35),High,0.108,False,2,C-section in public facility (%),61.5,95.6,21.6,26.5,41.7,36.4,89.0
+Telangana,Jagitial,31.22,16.5,56.04,29.61,1.61,High (25-35),Medium,0.226,False,1,FP: Male sterilization (%),96.6,100.0,24.3,25.6,50.1,7.8,96.3
+Odisha,Bargarh,31.19,16.96,44.44,29.6,1.59,High (25-35),Medium,0.226,False,1,C-section in private facility (%),82.6,98.0,34.6,37.4,40.1,14.9,97.8
+Haryana,Jind,31.15,17.68,44.59,41.02,-9.86,High (25-35),High,0.097,False,1,C-section in public facility (%),86.1,99.1,13.9,26.1,57.7,10.3,89.3
+Chhattisgarh,Janjgir-Champa,31.14,17.87,44.64,39.66,-8.52,High (25-35),High,0.097,False,1,Women 20-24 married before age 18 (%),65.1,92.6,11.7,32.2,46.9,3.5,89.7
+Dadra & Nagar Haveli and Daman & Diu,Dadra & Nagar Haveli and Daman & Diu (District 1),31.13,16.63,44.7,40.68,-9.54,High (25-35),High,0.086,False,2,Children under 5 stunted (%),81.4,97.1,39.7,46.2,42.2,16.5,98.4
+Rajasthan,Kota,31.12,16.88,44.91,29.34,1.78,High (25-35),Medium,0.215,False,0,FP: Male sterilization (%),85.2,96.7,27.2,33.2,48.8,9.6,97.8
+Telangana,Mahabubnagar,31.03,16.28,44.15,,,High (25-35),Medium,0.215,True,2,C-section in private facility (%),66.5,98.2,33.3,27.2,49.8,23.8,93.9
+Himachal Pradesh,Sirmaur,30.98,16.81,44.19,27.7,3.28,High (25-35),High,0.086,False,2,Children under 5 severely wasted (%),85.1,84.9,24.2,18.0,55.8,9.3,96.5
+Karnataka,Koppal,30.97,18.01,44.55,46.23,-15.26,High (25-35),High,0.097,False,1,C-section in private facility (%),72.1,94.8,36.1,44.1,36.1,22.3,98.3
+Madhya Pradesh,Bhopal,30.94,16.6,43.96,26.74,4.2,High (25-35),Medium,0.312,False,1,C-section in private facility (%),76.1,93.9,26.4,28.9,50.7,12.3,90.7
+Haryana,Rewari,30.81,17.94,44.41,29.39,1.43,High (25-35),High,0.108,False,1,FP: Male sterilization (%),83.7,98.2,24.1,22.3,66.6,8.8,90.6
+Odisha,Sundargarh,30.8,16.66,44.16,34.3,-3.5,High (25-35),Medium,0.226,False,1,C-section in private facility (%),61.9,95.4,27.6,32.3,50.3,12.8,93.2
+Maharashtra,Bhandara,30.8,16.18,49.06,21.53,9.27,High (25-35),Medium,0.237,False,1,FP: Male sterilization (%),93.2,98.8,29.3,31.6,64.2,4.7,90.5
+Gujarat,Junagadh,30.7,16.65,43.52,35.77,-5.07,High (25-35),Medium,0.215,False,1,Women overweight/obese (%),94.7,98.6,24.4,24.0,38.4,10.5,87.6
+Odisha,Mayurbhanj,30.59,17.38,43.91,43.89,-13.29,High (25-35),High,0.108,False,2,"Prevalence of diarrhoea, last 2 weeks (%)",55.4,93.4,26.5,44.3,42.3,26.9,95.9
+Uttarakhand,Rudra Prayag,30.56,16.92,43.67,27.28,3.28,High (25-35),High,0.097,False,2,Children under 5 wasted (%),69.6,92.5,16.5,11.0,63.2,8.1,98.3
+Haryana,Mahendragarh,30.48,17.0,44.16,28.9,1.58,High (25-35),High,0.118,False,1,FP: Male sterilization (%),90.1,98.8,26.7,23.5,60.0,12.3,94.7
+Gujarat,Porbandar,30.44,16.75,43.84,25.09,5.36,High (25-35),Medium,0.215,False,2,Women (15-49) with 10+ years schooling (%),87.7,98.9,24.4,21.0,32.7,14.2,91.8
+Haryana,Yamunanagar,30.37,16.8,43.47,30.29,0.08,High (25-35),High,0.075,False,1,FP: Female sterilization (%),76.5,95.9,21.8,19.8,58.6,7.8,94.6
+Jammu and Kashmir,Kupwara,30.36,15.58,43.01,19.99,10.37,High (25-35),High,0.097,False,0,C-section in private facility (%),85.0,98.9,27.8,11.8,41.4,5.7,92.4
+NCT of Delhi,West,30.36,16.76,43.01,33.86,-3.5,High (25-35),Medium,0.226,False,1,FP: Female sterilization (%),90.4,92.2,30.9,34.0,61.5,14.3,78.4
+NCT of Delhi,North East,30.32,16.54,43.21,32.47,-2.15,High (25-35),High,0.118,False,1,"Prevalence of diarrhoea, last 2 weeks (%)",66.4,90.4,26.8,26.1,62.3,5.1,82.5
+Odisha,Kalahandi,30.31,17.0,44.58,37.91,-7.61,High (25-35),Medium,0.215,False,1,Female population age 6+ who ever attended school (%),74.8,90.8,26.9,35.9,42.3,13.6,94.5
+Uttarakhand,Chamoli,30.28,17.05,44.17,30.5,-0.22,High (25-35),Medium,0.226,False,2,FP: Male sterilization (%),62.2,75.3,17.4,15.3,61.5,5.6,97.6
+Punjab,Bathinda,30.25,17.17,43.64,33.58,-3.33,High (25-35),Medium,0.226,False,2,FP: Male sterilization (%),75.8,98.5,20.5,25.2,56.5,13.5,97.3
+Jharkhand,Dhanbad,30.15,17.44,44.69,42.98,-12.83,High (25-35),High,0.086,False,1,C-section in public facility (%),61.6,81.0,24.9,37.5,48.8,18.2,94.9
+Odisha,Jagatsinghapur,30.1,14.27,46.03,21.63,8.46,High (25-35),Medium,0.226,False,1,"Prevalence of diarrhoea, last 2 weeks (%)",70.8,98.7,14.7,17.3,52.8,12.5,97.5
+Himachal Pradesh,Kinnaur,30.07,15.93,59.86,37.04,-6.98,High (25-35),Medium,0.258,False,3,FP: Male sterilization (%),77.2,92.1,15.7,12.0,66.1,18.5,91.3
+Punjab,Tarn Taran,29.87,16.77,42.96,32.93,-3.06,High (25-35),High,0.108,False,0,Women overweight/obese (%),85.4,95.5,15.9,23.8,52.0,16.3,93.1
+Assam,Nalbari,29.85,15.14,42.64,29.18,0.67,High (25-35),Medium,0.215,False,1,C-section in private facility (%),65.7,96.3,27.6,21.8,49.2,16.2,95.2
+Jammu and Kashmir,Ramban,29.85,15.55,42.84,34.27,-4.41,High (25-35),High,0.108,False,1,C-section in private facility (%),87.0,83.9,21.9,18.7,42.0,7.4,92.3
+Haryana,Gurugram,29.79,15.74,42.54,26.57,3.22,High (25-35),Medium,0.215,False,1,Women overweight/obese (%),82.5,94.3,21.6,25.7,63.4,14.0,86.9
+Punjab,Sri Muktsar Sahib,29.73,16.0,42.56,36.77,-7.04,High (25-35),Medium,0.226,False,2,FP: Male sterilization (%),81.4,100.0,27.6,30.7,54.4,10.7,91.2
+Maharashtra,Dhule,29.65,16.7,44.12,29.25,0.39,High (25-35),High,0.097,False,1,"Prevalence of diarrhoea, last 2 weeks (%)",63.5,86.5,34.8,40.1,44.5,26.0,90.3
+Karnataka,Gadag,29.63,15.65,42.5,34.51,-4.89,High (25-35),Medium,0.215,False,1,"Prevalence of diarrhoea, last 2 weeks (%)",69.8,98.7,36.5,46.5,44.2,16.8,98.1
+Gujarat,Mahesana,29.57,16.59,42.57,34.1,-4.53,High (25-35),Medium,0.226,False,0,Prevalence of ARI symptoms (%),89.6,99.2,32.4,35.2,35.6,24.6,92.9
+Arunachal Pradesh,Upper Subansiri,29.48,15.91,42.56,,,High (25-35),Medium,0.237,True,3,C-section in public facility (%),50.8,90.9,28.5,16.8,50.8,20.3,72.5
+Gujarat,Gandhinagar,29.33,16.38,43.46,29.95,-0.62,High (25-35),Medium,0.215,False,0,"Prevalence of diarrhoea, last 2 weeks (%)",84.9,98.6,28.6,31.7,39.8,31.5,94.6
+West Bengal,Birbhum,29.28,16.21,42.9,33.82,-4.55,High (25-35),Medium,0.215,False,1,C-section in private facility (%),57.2,93.3,31.5,35.4,31.2,42.8,97.4
+Gujarat,Valsad,29.23,14.48,42.59,29.15,0.08,High (25-35),Medium,0.215,False,1,Prevalence of ARI symptoms (%),67.4,94.3,34.4,37.2,52.0,14.6,88.2
+Arunachal Pradesh,Upper Siang,29.15,15.17,44.07,35.9,-6.75,High (25-35),Low,0.269,False,6,Female population age 6+ who ever attended school (%),40.9,90.0,31.8,21.4,49.7,17.3,
+Uttarakhand,Pauri Garhwal,29.0,15.76,42.12,36.45,-7.45,High (25-35),Medium,0.247,False,2,Women 20-24 married before age 18 (%),78.9,85.9,17.7,22.0,67.1,4.7,97.8
+Mizoram,Lawngtlai,28.96,14.43,42.59,28.55,0.41,High (25-35),Medium,0.204,False,3,Women who use any tobacco (%),64.2,68.3,32.0,15.6,38.8,4.8,91.5
+Assam,Bongaigaon,28.94,15.46,41.99,38.99,-10.04,High (25-35),High,0.097,False,1,C-section in private facility (%),45.5,88.9,32.7,32.5,31.1,32.6,86.6
+Punjab,Faridkot,28.85,15.37,41.8,32.43,-3.59,High (25-35),Medium,0.215,False,2,Child breastfed within 1 hour of birth (%),75.4,93.0,21.9,25.5,53.5,13.9,82.8
+Rajasthan,Sikar,28.74,15.09,43.19,36.48,-7.74,High (25-35),High,0.086,False,0,Female population age 6+ who ever attended school (%),50.7,99.1,18.3,22.4,49.9,16.7,79.8
+Odisha,Jajapur,28.71,14.22,42.04,38.37,-9.65,High (25-35),Medium,0.204,False,0,C-section in private facility (%),75.2,95.9,20.4,23.4,53.4,11.0,91.2
+Assam,Barpeta,28.64,14.84,42.99,31.34,-2.7,High (25-35),High,0.097,False,0,C-section in private facility (%),38.7,85.9,34.1,35.5,34.2,45.3,95.2
+Arunachal Pradesh,Pakke kessang,28.64,14.78,42.21,,,High (25-35),Medium,0.247,True,3,Female population age 6+ who ever attended school (%),38.7,87.4,39.4,29.5,50.3,14.4,83.5
+Punjab,Ludhiana,28.37,13.56,40.93,28.56,-0.19,High (25-35),Medium,0.226,False,2,C-section in private facility (%),65.6,91.5,25.3,25.7,64.1,7.8,91.0
+Haryana,Jhajjar,28.35,14.53,41.08,26.94,1.4,High (25-35),High,0.097,False,0,Women overweight/obese (%),83.9,97.9,23.6,25.4,63.0,13.0,95.7
+Chhattisgarh,Raipur,28.28,14.16,41.34,31.4,-3.12,High (25-35),Medium,0.215,False,1,C-section in private facility (%),94.3,97.0,25.0,29.9,54.8,4.1,89.8
+Assam,Cachar,28.24,14.86,43.07,33.39,-5.16,High (25-35),Medium,0.226,False,3,FP: Female sterilization (%),41.9,79.6,28.3,32.9,30.1,11.3,88.9
+Haryana,Sonipat,28.22,14.9,41.17,30.59,-2.37,High (25-35),Medium,0.204,False,0,Women overweight/obese (%),84.2,100.0,18.8,24.6,60.0,8.9,95.9
+NCT of Delhi,East,28.21,14.26,42.12,30.09,-1.89,High (25-35),Medium,0.226,False,1,"Prevalence of diarrhoea, last 2 weeks (%)",73.8,89.7,23.0,23.4,69.2,9.9,86.8
+Chhattisgarh,Durg,27.99,14.0,41.92,32.66,-4.67,High (25-35),Medium,0.204,False,1,C-section in private facility (%),87.0,97.8,24.0,32.0,52.7,6.3,100.0
+Mizoram,Mamit,27.97,13.79,40.84,24.76,3.21,High (25-35),Medium,0.226,False,2,Women who use any tobacco (%),50.6,85.6,41.2,40.2,41.5,10.9,90.8
+Jammu and Kashmir,Bandipora,27.96,14.75,41.47,27.67,0.29,High (25-35),High,0.108,False,0,C-section in private facility (%),79.9,95.7,17.5,12.1,34.6,3.6,100.0
+Arunachal Pradesh,Lohit,27.91,14.9,41.5,29.7,-1.79,High (25-35),Medium,0.226,False,2,FP: Female sterilization (%),44.3,93.8,19.2,20.8,44.7,13.2,84.6
+Meghalaya,East Garo Hills,27.81,14.07,43.69,35.88,-8.07,High (25-35),High,0.118,False,1,C-section in public facility (%),47.4,47.6,26.4,29.8,27.1,15.5,71.6
+Tripura,North Tripura,27.76,13.73,42.15,22.21,5.55,High (25-35),High,0.097,False,1,Women who use any tobacco (%),33.7,84.1,23.4,23.8,31.4,32.3,69.0
+Assam,Udalguri,27.64,14.64,40.91,37.71,-10.07,High (25-35),Medium,0.226,False,3,FP: Female sterilization (%),73.6,95.6,26.7,24.4,36.0,19.4,97.8
+Karnataka,Bagalkote,27.62,13.56,40.95,40.98,-13.36,High (25-35),High,0.086,False,0,C-section in private facility (%),90.1,98.3,36.7,38.4,50.2,26.8,96.6
+Odisha,Sambalpur,27.59,14.33,40.68,33.55,-5.95,High (25-35),Medium,0.226,False,1,C-section in private facility (%),85.5,98.8,24.3,32.7,42.3,10.4,100.0
+Arunachal Pradesh,Anjaw,27.57,14.46,42.5,29.56,-1.99,High (25-35),Low,0.247,False,6,Female population age 6+ who ever attended school (%),42.2,87.6,24.0,15.1,38.1,14.9,
+West Bengal,Jalpaiguri,27.55,13.91,44.04,,,High (25-35),Medium,0.204,True,1,FP: Male sterilization (%),61.0,98.2,16.0,18.9,43.8,20.6,100.0
+Arunachal Pradesh,Changlang,27.51,13.75,41.23,29.59,-2.08,High (25-35),Low,0.258,False,6,C-section in public facility (%),62.7,94.0,20.6,23.9,50.1,3.7,
+Arunachal Pradesh,Dibang Valley,27.5,13.81,41.01,26.73,0.77,High (25-35),Medium,0.247,False,3,Female population age 6+ who ever attended school (%),38.0,90.2,21.7,12.7,47.3,13.4,93.6
+Gujarat,Surat,27.44,12.63,40.66,24.08,3.37,High (25-35),Medium,0.226,False,2,Children under 5 severely wasted (%),73.5,98.2,30.4,32.2,50.2,16.8,85.5
+West Bengal,Kalimpong,27.44,13.77,42.16,,,High (25-35),Medium,0.247,True,1,C-section in private facility (%),66.5,98.4,14.8,7.1,47.1,25.9,92.0
+Telangana,Wanaparthy,27.28,13.74,40.5,37.6,-10.33,High (25-35),Medium,0.226,False,2,Female population age 6+ who ever attended school (%),85.5,99.6,34.0,23.5,48.5,20.9,89.8
+Odisha,Anugul,27.22,14.23,40.85,34.45,-7.24,High (25-35),Medium,0.215,False,1,"Prevalence of diarrhoea, last 2 weeks (%)",83.2,94.6,27.0,28.9,46.3,30.2,100.0
+Punjab,Mansa,27.21,13.42,41.04,33.48,-6.27,High (25-35),Medium,0.215,False,1,Children under 5 severely wasted (%),82.6,100.0,18.8,27.3,50.5,12.0,91.5
+Gujarat,Vadodara,27.2,13.37,40.95,31.29,-4.08,High (25-35),Medium,0.215,False,0,Prevalence of ARI symptoms (%),91.9,99.3,35.5,34.7,49.0,18.3,95.1
+Assam,Majuli,27.2,12.67,39.86,28.94,-1.74,High (25-35),Medium,0.215,False,1,C-section in private facility (%),58.2,98.3,26.8,18.0,51.6,16.7,96.8
+Assam,Golaghat,27.12,13.2,40.95,34.21,-7.09,High (25-35),Medium,0.226,False,0,C-section in private facility (%),65.3,89.5,26.3,23.4,34.6,20.3,93.3
+Tripura,Gomati,27.11,13.32,41.5,25.91,1.2,High (25-35),Medium,0.226,False,2,Women who use any tobacco (%),46.7,92.9,19.5,22.9,32.2,32.0,84.4
+Assam,Sivasagar,27.05,13.3,40.17,25.75,1.31,High (25-35),Medium,0.226,False,2,C-section in private facility (%),74.7,93.9,31.6,26.7,52.1,18.5,94.9
+Odisha,Dhenkanal,27.03,12.15,42.79,31.81,-4.78,High (25-35),Medium,0.204,False,1,"Prevalence of diarrhoea, last 2 weeks (%)",69.0,94.2,22.8,30.3,48.4,24.0,98.3
+Andhra Pradesh,Vizianagaram,27.01,13.61,40.01,30.51,-3.5,High (25-35),Medium,0.237,False,2,FP: Male sterilization (%),82.5,94.8,29.6,39.1,47.0,27.0,78.7
+Uttarakhand,Dehradun,27.01,13.13,39.83,23.24,3.77,High (25-35),Medium,0.226,False,1,Children under 5 severely wasted (%),76.4,95.7,15.6,21.6,67.6,4.6,90.5
+Arunachal Pradesh,Siang,26.97,13.93,41.54,30.1,-3.14,High (25-35),Medium,0.237,False,3,Women who use any tobacco (%),42.4,86.1,18.6,16.2,45.5,19.4,85.0
+Jammu and Kashmir,Baramulla,26.9,13.29,40.63,27.66,-0.75,High (25-35),High,0.086,False,1,C-section in private facility (%),83.8,97.3,17.0,11.1,42.1,3.3,93.2
+Mizoram,Kolasib,26.77,12.32,39.6,22.18,4.58,High (25-35),High,0.097,False,1,Women who use any tobacco (%),65.7,95.2,23.5,12.9,48.0,6.0,84.4
+Jammu and Kashmir,Budgam,26.76,13.01,40.99,19.49,7.28,High (25-35),Medium,0.215,False,0,C-section in private facility (%),93.4,99.0,17.2,10.5,41.9,0.5,96.2
+Odisha,Nayagarh,26.73,13.41,40.0,32.8,-6.07,High (25-35),Medium,0.215,False,1,C-section in private facility (%),89.7,96.1,16.6,17.4,40.6,25.0,97.6
+Gujarat,Bharuch,26.69,13.78,39.62,41.96,-15.27,High (25-35),Medium,0.204,False,2,Prevalence of ARI symptoms (%),92.6,95.1,30.4,44.9,44.0,24.3,85.7
+NCT of Delhi,South East,26.67,12.89,39.31,20.64,6.03,High (25-35),Medium,0.226,False,2,FP: Female sterilization (%),91.5,95.8,23.5,25.4,63.9,7.7,83.7
+NCT of Delhi,North,26.64,13.38,39.61,29.79,-3.15,High (25-35),Medium,0.215,False,1,FP: Female sterilization (%),74.5,91.1,32.4,31.0,58.8,15.0,78.4
+Jammu and Kashmir,Rajouri,26.45,11.96,39.76,21.95,4.5,High (25-35),High,0.097,False,1,FP: Female sterilization (%),84.2,79.9,27.8,18.8,49.9,11.0,73.6
+Odisha,Sonepur,26.41,12.57,39.31,27.81,-1.4,High (25-35),Medium,0.226,False,0,C-section in private facility (%),83.7,97.2,28.5,30.5,46.5,12.3,100.0
+Nagaland,Mokokchung,26.33,11.79,39.16,28.61,-2.28,High (25-35),Medium,0.237,False,2,C-section in private facility (%),43.7,78.0,21.3,9.1,54.9,6.4,94.6
+Andhra Pradesh,Srikakulam,26.28,13.12,41.63,25.74,0.54,High (25-35),Medium,0.226,False,2,C-section in private facility (%),86.0,98.8,17.4,14.0,48.1,15.1,100.0
+Telangana,Rajanna Sircilla,26.28,13.0,47.73,29.96,-3.69,High (25-35),Medium,0.226,False,2,FP: Male sterilization (%),78.2,99.6,24.4,29.0,58.3,12.2,97.1
+Karnataka,Dharwad,26.27,12.13,39.9,24.95,1.32,High (25-35),Medium,0.226,False,2,Women 20-24 married before age 18 (%),82.5,98.0,33.0,24.6,54.7,5.0,92.1
+Jammu and Kashmir,Kathua,26.21,10.98,39.05,12.68,13.53,High (25-35),Medium,0.247,False,1,C-section in private facility (%),92.5,91.6,31.5,22.6,56.3,7.3,100.0
+Haryana,Rohtak,26.12,12.43,39.1,30.03,-3.91,High (25-35),Medium,0.215,False,2,Women overweight/obese (%),83.5,99.3,22.3,24.3,63.4,10.3,94.3
+Telangana,Kamareddy,26.12,12.87,39.82,26.35,-0.22,High (25-35),Medium,0.215,False,2,C-section in private facility (%),81.1,99.2,27.4,35.9,46.9,20.5,92.3
+Assam,Hailakandi,26.1,13.06,39.32,47.98,-21.88,High (25-35),Medium,0.108,False,3,FP: Female sterilization (%),50.3,92.4,31.5,34.3,37.3,21.4,88.5
+Odisha,Jharsuguda,26.05,12.45,39.39,30.41,-4.36,High (25-35),Medium,0.226,False,1,C-section in private facility (%),84.7,99.0,24.0,35.0,54.1,9.7,96.3
+Madhya Pradesh,Indore,25.99,12.89,39.29,33.83,-7.84,High (25-35),Medium,0.215,False,1,"Prevalence of diarrhoea, last 2 weeks (%)",90.8,99.0,22.8,30.8,52.4,10.6,100.0
+Assam,Biswanath,25.97,12.72,39.75,41.02,-15.05,High (25-35),High,0.14,False,2,FP: Female sterilization (%),54.1,95.6,29.6,27.0,38.8,24.1,87.4
+Jammu and Kashmir,Kishtwar,25.96,11.85,39.61,19.68,6.28,High (25-35),Medium,0.237,False,2,Women 20-24 married before age 18 (%),80.1,82.0,22.1,12.4,50.9,3.7,95.5
+Assam,Kamrup,25.93,11.88,38.88,25.64,0.29,High (25-35),Medium,0.215,False,1,C-section in private facility (%),61.0,89.3,28.0,26.4,43.4,18.6,88.3
+Andhra Pradesh,Visakhapatnam,25.92,12.85,39.19,28.2,-2.28,High (25-35),Medium,0.226,False,2,FP: Male sterilization (%),84.2,95.0,25.7,24.0,53.3,18.5,93.6
+West Bengal,Alipurduar,25.85,12.71,41.09,,,High (25-35),Medium,0.204,True,1,C-section in private facility (%),51.0,98.3,22.1,19.1,39.5,22.7,97.3
+Assam,Kokrajhar,25.75,12.37,39.23,32.66,-6.91,High (25-35),Medium,0.129,False,3,FP: Female sterilization (%),54.9,78.1,25.3,27.6,35.2,25.3,85.2
+Maharashtra,Buldhana,25.71,12.36,40.1,24.52,1.19,High (25-35),Medium,0.215,False,1,Mother received MCP card (%),78.2,97.7,32.9,28.2,45.8,26.3,95.2
+Gujarat,Ahmedabad,25.67,11.96,38.75,29.31,-3.63,High (25-35),Medium,0.226,False,2,Women overweight/obese (%),80.4,96.4,32.2,25.2,51.1,12.9,86.2
+Telangana,Siddipet,25.62,12.6,43.06,28.64,-3.03,High (25-35),Medium,0.226,False,2,FP: Male sterilization (%),82.2,98.9,18.5,26.0,57.6,16.1,96.3
+Jammu and Kashmir,Anantnag,25.62,11.67,38.75,14.53,11.09,High (25-35),Medium,0.226,False,1,C-section in private facility (%),97.3,99.1,20.4,11.7,38.5,4.2,100.0
+Assam,Chirang,25.6,11.88,39.77,44.84,-19.24,High (25-35),High,0.108,False,1,C-section in private facility (%),61.7,83.4,26.5,27.4,32.9,25.6,92.5
+Assam,Darrang,25.47,11.64,39.77,33.07,-7.6,High (25-35),High,0.097,False,2,FP: Female sterilization (%),61.1,93.0,25.9,29.5,33.8,34.3,94.6
+West Bengal,Cooch Behar,25.37,12.05,40.86,29.45,-4.08,High (25-35),High,0.097,False,1,C-section in private facility (%),59.1,93.6,15.8,22.6,34.9,40.5,100.0
+Andhra Pradesh,Kurnool,25.29,12.06,38.32,41.0,-15.71,High (25-35),Medium,0.204,False,1,C-section in private facility (%),82.0,99.3,36.4,32.7,41.1,36.2,98.4
+Punjab,Fatehgarh Sahib,25.21,11.57,38.12,21.56,3.65,High (25-35),Medium,0.226,False,1,Women overweight/obese (%),60.9,97.4,14.2,17.6,61.7,12.0,92.4
+West Bengal,Bankura,25.19,12.07,39.46,31.08,-5.88,High (25-35),Medium,0.226,False,2,Women (15-49) with 10+ years schooling (%),53.9,95.0,26.4,42.9,31.2,32.4,100.0
+Maharashtra,Amravati,25.07,11.73,39.34,23.98,1.09,High (25-35),Medium,0.215,False,1,FP: Male sterilization (%),78.5,97.0,30.7,35.2,63.7,7.0,89.3
+Jammu and Kashmir,Udhampur,25.06,10.6,37.88,24.57,0.5,High (25-35),Medium,0.129,False,3,Women 20-24 married before age 18 (%),87.7,90.3,29.6,17.9,54.1,2.8,98.5
+Punjab,Amritsar,25.05,11.85,38.68,22.03,3.02,High (25-35),Medium,0.237,False,1,C-section in private facility (%),82.8,93.2,23.7,31.7,59.7,12.0,91.6
+Gujarat,Navsari,25.04,11.6,38.69,29.99,-4.95,High (25-35),Medium,0.226,False,2,Women overweight/obese (%),96.0,100.0,28.9,23.8,52.4,11.3,92.9
+Haryana,Panchkula,25.04,11.8,37.78,18.31,6.73,High (25-35),Medium,0.237,False,1,FP: Male sterilization (%),80.8,97.5,27.0,23.4,64.4,10.3,100.0
+NCT of Delhi,North West,24.99,11.16,37.65,24.37,0.63,Moderate (15-25),Medium,0.226,False,1,FP: Female sterilization (%),95.3,94.3,25.6,25.5,66.6,10.7,88.5
+Telangana,Ranga Reddy,24.97,11.98,38.07,24.77,0.2,Moderate (15-25),Medium,0.215,False,2,C-section in private facility (%),83.8,99.9,20.2,18.3,57.8,20.4,94.7
+Maharashtra,Akola,24.87,11.88,38.48,19.08,5.8,Moderate (15-25),High,0.075,False,1,FP: Male sterilization (%),64.7,98.8,33.7,34.0,58.2,17.2,97.2
+Punjab,Firozpur,24.81,11.2,38.24,31.96,-7.15,Moderate (15-25),Medium,0.204,False,1,Women overweight/obese (%),74.8,95.8,23.4,25.9,48.9,14.0,90.4
+Telangana,Medak,24.71,10.94,38.66,42.8,-18.1,Moderate (15-25),Medium,0.226,False,2,C-section in private facility (%),95.5,99.7,26.7,31.6,48.0,16.7,98.1
+Himachal Pradesh,Solan,24.7,10.53,38.11,20.3,4.4,Moderate (15-25),Medium,0.237,False,1,FP: Male sterilization (%),88.2,91.6,24.3,22.3,57.3,13.8,94.4
+Nagaland,Dimapur,24.48,10.19,37.52,20.97,3.51,Moderate (15-25),Medium,0.226,False,1,FP: Female sterilization (%),60.8,81.4,25.6,14.1,61.1,12.8,69.9
+Tamil Nadu,Kallakurichi,24.44,10.83,37.49,,,Moderate (15-25),Medium,0.226,True,1,C-section in private facility (%),96.9,100.0,30.1,31.1,56.5,11.5,94.4
+Dadra & Nagar Haveli and Daman & Diu,Dadra & Nagar Haveli and Daman & Diu (District 2),24.39,10.6,38.63,26.97,-2.57,Moderate (15-25),Medium,0.226,False,0,Prevalence of ARI symptoms (%),89.3,93.2,31.7,30.5,47.8,18.6,100.0
+West Bengal,Dakshin Dinajpur,24.34,10.75,39.64,23.67,0.66,Moderate (15-25),Medium,0.226,False,1,C-section in private facility (%),59.6,96.6,23.1,27.1,38.2,40.9,100.0
+Arunachal Pradesh,West Kameng,24.31,10.55,37.98,27.49,-3.18,Moderate (15-25),Low,0.269,False,6,Women overweight/obese (%),38.2,97.4,25.7,12.4,55.7,9.7,
+Jammu and Kashmir,Reasi,24.3,10.78,38.35,23.28,1.02,Moderate (15-25),High,0.097,False,2,FP: Male sterilization (%),89.4,69.0,28.4,22.5,51.2,9.0,96.4
+Telangana,Nirmal,24.29,11.02,40.81,32.12,-7.83,Moderate (15-25),Medium,0.215,False,1,C-section in private facility (%),83.2,100.0,34.4,36.6,44.2,15.6,96.0
+Telangana,Vikarabad,24.18,10.18,37.69,34.89,-10.71,Moderate (15-25),Medium,0.215,False,2,C-section in private facility (%),72.9,98.7,24.2,21.6,42.6,26.1,92.0
+Meghalaya,West Garo Hills,24.17,10.49,38.9,34.64,-10.47,Moderate (15-25),Medium,0.215,False,2,C-section in public facility (%),59.6,67.8,36.4,31.9,33.6,17.5,90.2
+Mizoram,Champhai,24.15,9.65,37.29,21.17,2.99,Moderate (15-25),Medium,0.226,False,1,Women who use any tobacco (%),75.6,94.9,26.0,14.0,49.1,7.4,93.3
+Odisha,Cuttack,24.14,10.54,37.83,29.25,-5.11,Moderate (15-25),Medium,0.226,False,1,C-section in private facility (%),76.8,97.3,17.6,20.6,54.4,12.7,88.0
+Arunachal Pradesh,Longding,24.07,11.04,42.91,33.14,-9.07,Moderate (15-25),Medium,0.226,False,3,C-section in public facility (%),24.1,73.9,12.8,12.1,50.2,10.4,89.2
+Karnataka,Davanagere,24.05,10.76,36.8,31.18,-7.13,Moderate (15-25),Medium,0.237,False,2,C-section in private facility (%),88.3,98.7,28.5,33.5,49.9,15.3,100.0
+Maharashtra,Jalgaon,24.0,11.36,37.43,27.85,-3.86,Moderate (15-25),Medium,0.204,False,1,C-section in public facility (%),73.3,94.3,29.8,37.8,42.5,25.1,95.8
+Telangana,Sangareddy,23.93,10.81,36.75,35.57,-11.64,Moderate (15-25),Medium,0.226,False,2,C-section in private facility (%),82.0,97.9,20.7,20.0,51.9,21.0,85.9
+Meghalaya,South West Garo Hills,23.83,9.86,37.77,32.75,-8.92,Moderate (15-25),Medium,0.237,False,3,C-section in public facility (%),69.5,85.5,38.3,29.6,34.7,10.3,100.0
+Telangana,Jangoan,23.78,10.66,39.53,21.13,2.65,Moderate (15-25),Medium,0.247,False,2,FP: Male sterilization (%),84.6,100.0,29.2,24.0,54.9,13.9,96.6
+Nagaland,Kohima,23.75,8.86,36.71,15.53,8.22,Moderate (15-25),Medium,0.247,False,3,Children under 5 wasted (%),33.7,79.9,20.7,9.8,59.4,1.7,89.6
+Karnataka,Belagavi,23.75,10.06,38.07,23.14,0.61,Moderate (15-25),High,0.108,False,2,C-section in private facility (%),93.6,100.0,31.6,22.8,57.2,17.3,98.0
+Tripura,Sepahijala,23.62,9.9,38.17,26.95,-3.33,Moderate (15-25),Medium,0.215,False,1,C-section in private facility (%),63.4,94.7,27.9,26.5,30.7,36.2,95.7
+Himachal Pradesh,Mandi,23.58,9.81,36.84,22.19,1.38,Moderate (15-25),Medium,0.237,False,1,FP: Male sterilization (%),60.4,94.0,22.1,18.8,79.0,8.0,92.1
+Telangana,Nagarkurnool,23.51,9.65,37.61,32.32,-8.81,Moderate (15-25),Medium,0.226,False,2,C-section in private facility (%),73.8,99.6,37.0,34.3,43.7,22.8,92.5
+Maharashtra,Washim,23.47,10.58,37.05,24.0,-0.53,Moderate (15-25),High,0.097,False,0,Mother received MCP card (%),62.5,95.0,31.2,37.1,47.1,24.9,98.8
+Punjab,Shahid Bhagat Singh Nagar,23.37,9.87,37.58,18.64,4.74,Moderate (15-25),Medium,0.226,False,1,C-section in private facility (%),77.9,97.5,12.9,17.4,69.3,2.8,97.5
+Assam,Karbi Anglong,23.33,9.72,38.92,31.17,-7.84,Moderate (15-25),Medium,0.204,False,1,FP: Female sterilization (%),46.9,66.9,10.9,15.0,36.6,20.1,65.3
+Punjab,Jalandhar,23.29,10.23,36.86,18.92,4.37,Moderate (15-25),Medium,0.237,False,1,C-section in private facility (%),72.2,92.8,20.2,22.7,61.4,8.9,88.4
+NCT of Delhi,South,23.24,9.42,36.28,31.7,-8.46,Moderate (15-25),Medium,0.226,False,2,FP: Female sterilization (%),93.7,95.4,23.8,25.0,66.3,17.4,80.3
+NCT of Delhi,New Delhi,23.22,10.02,36.32,26.75,-3.53,Moderate (15-25),Medium,0.226,False,2,FP: Female sterilization (%),92.2,94.5,25.0,25.9,61.1,11.0,92.0
+Arunachal Pradesh,East Siang,23.21,10.49,37.85,,,Moderate (15-25),Medium,0.237,True,1,FP: Female sterilization (%),40.8,88.5,20.4,17.7,61.6,14.2,97.6
+Punjab,Sahibzada Ajit Singh Nagar,23.05,9.58,35.99,19.32,3.74,Moderate (15-25),Medium,0.237,False,1,Women overweight/obese (%),52.5,96.2,20.8,20.8,62.8,10.5,88.6
+Telangana,Nalgonda,22.92,9.76,36.22,21.05,1.86,Moderate (15-25),Medium,0.237,False,2,C-section in private facility (%),74.9,98.3,26.2,29.0,47.7,25.2,91.2
+Maharashtra,Jalna,22.87,10.22,37.27,39.19,-16.32,Moderate (15-25),High,0.097,False,0,C-section in public facility (%),57.4,93.7,33.0,32.6,38.5,46.6,95.6
+West Bengal,Paschim Bardhaman,22.87,9.72,36.12,31.03,-8.16,Moderate (15-25),Medium,0.215,False,2,C-section in private facility (%),73.0,97.6,23.9,33.8,46.5,20.0,89.7
+Arunachal Pradesh,Lower Subansiri,22.73,9.28,36.07,,,Moderate (15-25),Medium,0.247,True,3,Child breastfed within 1 hour of birth (%),64.7,96.8,18.5,9.9,59.4,8.6,83.9
+Karnataka,Mandya,22.61,9.44,36.44,20.87,1.74,Moderate (15-25),Medium,0.247,False,4,C-section in private facility (%),63.9,98.6,19.0,24.5,60.1,8.8,
+Maharashtra,Parbhani,22.6,9.45,37.42,37.39,-14.8,Moderate (15-25),High,0.086,False,0,"Prevalence of diarrhoea, last 2 weeks (%)",59.6,95.3,30.5,29.6,43.1,31.3,98.2
+West Bengal,Murshidabad,22.59,8.91,39.03,34.1,-11.52,Moderate (15-25),High,0.097,False,1,C-section in private facility (%),73.5,95.1,23.3,30.9,34.8,55.1,95.9
+Assam,Lakhimpur,22.55,9.07,35.87,25.65,-3.1,Moderate (15-25),Medium,0.226,False,2,FP: Female sterilization (%),61.1,95.0,29.3,20.0,51.8,22.8,91.0
+Maharashtra,Solapur,22.54,9.4,36.4,28.21,-5.67,Moderate (15-25),High,0.097,False,0,Women overweight/obese (%),82.3,97.2,35.2,29.6,47.1,33.4,97.2
+Andaman and Nicobar Islands,Nicobar,22.42,8.35,35.58,26.69,-4.28,Moderate (15-25),Medium,0.247,False,2,Women who use any tobacco (%),40.0,99.3,38.6,23.1,59.0,8.3,81.1
+Punjab,Sangrur,22.41,8.6,36.49,21.8,0.61,Moderate (15-25),Medium,0.226,False,1,Children under 5 severely wasted (%),54.8,98.6,16.6,13.4,56.7,14.7,95.0
+Karnataka,Chamarajanagar,22.41,9.45,35.8,27.65,-5.25,Moderate (15-25),Medium,0.247,False,2,C-section in private facility (%),77.7,99.4,28.0,29.9,44.3,16.9,95.7
+Tripura,South Tripura,22.36,8.72,40.23,37.38,-15.01,Moderate (15-25),Medium,0.226,False,1,C-section in private facility (%),43.1,96.3,17.9,26.2,31.4,48.3,88.2
+Karnataka,Chikkaballapura,22.32,8.78,38.02,24.76,-2.43,Moderate (15-25),Medium,0.237,False,2,"Prevalence of diarrhoea, last 2 weeks (%)",90.0,100.0,28.4,28.8,53.9,19.3,100.0
+Ladakh,Kargil,22.28,8.04,35.25,20.58,1.7,Moderate (15-25),Medium,0.215,False,2,FP: Female sterilization (%),92.0,97.5,27.1,15.1,54.8,5.3,97.0
+Telangana,Hanumakonda,22.22,8.9,42.37,33.5,-11.28,Moderate (15-25),Medium,0.226,False,2,FP: Male sterilization (%),93.4,100.0,19.8,19.6,67.8,9.9,92.3
+Maharashtra,Aurangabad,22.15,9.43,36.19,24.82,-2.67,Moderate (15-25),High,0.086,False,0,"Prevalence of diarrhoea, last 2 weeks (%)",67.3,97.4,28.0,29.7,57.5,34.8,86.7
+West Bengal,South Twenty Four Parganas,22.15,8.46,36.56,23.47,-1.32,Moderate (15-25),High,0.118,False,1,C-section in private facility (%),52.1,89.7,25.9,30.9,38.7,46.9,94.9
+Himachal Pradesh,Hamirpur,22.14,8.39,35.47,27.79,-5.65,Moderate (15-25),Medium,0.247,False,2,Women 20-24 married before age 18 (%),87.7,98.0,22.1,26.4,83.0,1.7,100.0
+Karnataka,Haveri,22.05,9.14,35.95,34.76,-12.71,Moderate (15-25),High,0.097,False,1,C-section in private facility (%),78.6,99.2,24.3,33.6,48.9,9.0,95.1
+Tripura,Khowai,21.98,8.83,36.65,37.67,-15.69,Moderate (15-25),Medium,0.226,False,2,Women who use any tobacco (%),36.2,92.6,18.8,17.9,29.7,34.1,85.3
+Punjab,Moga,21.96,8.34,35.71,29.24,-7.28,Moderate (15-25),Medium,0.215,False,1,Women overweight/obese (%),67.6,99.0,23.3,24.0,58.4,9.4,95.4
+Maharashtra,Ratnagiri,21.88,8.51,35.32,23.45,-1.57,Moderate (15-25),Medium,0.247,False,5,Women 20-24 married before age 18 (%),87.0,98.6,19.4,30.0,47.9,5.5,
+Jammu and Kashmir,Kulgam,21.81,7.86,35.26,20.12,1.7,Moderate (15-25),High,0.108,False,0,C-section in private facility (%),96.2,95.6,16.2,10.5,41.3,1.0,100.0
+Himachal Pradesh,Bilaspur,21.76,8.85,36.6,26.86,-5.11,Moderate (15-25),Medium,0.237,False,1,FP: Male sterilization (%),78.3,96.1,22.7,23.0,73.6,7.6,100.0
+Andhra Pradesh,Y.S.R.,21.65,8.01,34.92,29.99,-8.34,Moderate (15-25),High,0.097,False,1,Women overweight/obese (%),84.7,99.0,17.9,20.4,45.7,23.3,93.5
+Odisha,Puri,21.52,7.9,35.72,26.49,-4.96,Moderate (15-25),Medium,0.226,False,1,C-section in private facility (%),71.6,98.4,9.3,15.2,49.2,12.1,83.1
+West Bengal,Paschim Medinipur,21.44,8.13,36.36,,,Moderate (15-25),Medium,0.204,True,1,C-section in private facility (%),60.2,96.3,24.5,33.0,37.7,42.2,100.0
+West Bengal,Purba Bardhaman,21.43,8.48,36.71,27.35,-5.91,Moderate (15-25),Medium,0.226,False,2,C-section in private facility (%),59.2,99.0,16.6,28.0,33.0,42.3,100.0
+NCT of Delhi,South West,21.37,8.05,34.27,24.78,-3.42,Moderate (15-25),Medium,0.226,False,2,C-section in private facility (%),94.6,96.4,21.4,27.8,65.0,7.2,86.7
+West Bengal,Jhargram,21.37,8.81,36.22,,,Moderate (15-25),Medium,0.226,True,3,Households using iodized salt (%),69.8,97.7,25.2,43.8,34.2,40.3,100.0
+West Bengal,Nadia,21.37,7.57,35.52,19.83,1.54,Moderate (15-25),Medium,0.215,False,1,C-section in private facility (%),58.0,99.0,22.3,20.3,40.5,39.3,100.0
+Assam,Jorhat,21.36,7.87,35.17,29.97,-8.62,Moderate (15-25),High,0.129,False,0,C-section in private facility (%),48.8,92.0,22.8,23.7,53.8,11.9,93.0
+Sikkim,North District,21.32,7.81,34.74,30.21,-8.89,Moderate (15-25),Medium,0.237,False,1,C-section in private facility (%),78.2,96.5,19.0,11.0,47.4,13.4,100.0
+Chandigarh,Chandigarh,21.23,7.74,34.45,20.87,0.37,Moderate (15-25),Medium,0.238,False,1,C-section in private facility (%),55.8,95.8,19.0,31.6,70.1,5.2,90.7
+Maharashtra,Latur,21.23,8.34,35.46,32.34,-11.11,Moderate (15-25),High,0.108,False,0,"Prevalence of diarrhoea, last 2 weeks (%)",78.8,98.6,27.7,28.7,53.5,29.1,98.2
+Punjab,Patiala,21.18,8.0,34.59,20.9,0.28,Moderate (15-25),Medium,0.226,False,1,Women overweight/obese (%),53.7,97.3,18.9,18.7,56.9,9.7,95.6
+Arunachal Pradesh,Papum Pare,21.16,7.1,35.48,23.93,-2.77,Moderate (15-25),Medium,0.247,False,3,FP: Female sterilization (%),46.6,96.1,22.7,17.3,60.1,24.0,71.3
+Maharashtra,Beed,21.16,8.46,36.82,28.4,-7.24,Moderate (15-25),High,0.097,False,1,Unmet need for spacing (%),52.9,96.6,24.8,32.3,44.5,41.3,100.0
+Telangana,Peddapalli,21.15,8.09,42.51,25.08,-3.93,Moderate (15-25),Medium,0.237,False,1,FP: Male sterilization (%),71.2,96.4,19.8,24.7,60.5,10.4,89.9
+Mizoram,Lunglei,21.0,7.07,34.81,23.28,-2.27,Moderate (15-25),Medium,0.237,False,2,Women who use any tobacco (%),68.5,91.6,24.5,16.6,56.8,3.3,94.9
+West Bengal,Darjeeling,20.93,8.17,34.03,,,Moderate (15-25),Medium,0.215,True,1,C-section in private facility (%),77.1,97.1,14.5,30.5,47.4,22.0,100.0
+Tamil Nadu,Kanchipuram,20.89,7.69,33.88,,,Moderate (15-25),Medium,0.215,True,2,C-section in private facility (%),80.9,100.0,26.8,19.8,69.9,4.7,94.0
+Mizoram,Saiha,20.73,6.43,34.95,33.64,-12.91,Moderate (15-25),High,0.086,False,2,Women who use any tobacco (%),58.0,75.9,25.2,14.8,57.2,10.7,91.5
+Maharashtra,Ahmednagar,20.7,7.48,34.5,25.57,-4.87,Moderate (15-25),Medium,0.215,False,1,Last birth protected vs neonatal tetanus (%),67.1,99.1,27.8,25.7,52.2,28.6,93.4
+Maharashtra,Wardha,20.69,6.45,35.86,18.52,2.17,Moderate (15-25),Medium,0.226,False,1,Women 20-24 married before age 18 (%),80.7,99.4,33.9,35.7,62.2,1.7,100.0
+Arunachal Pradesh,Lower Dibang Valley,20.49,7.91,36.31,25.91,-5.42,Moderate (15-25),Medium,0.237,False,1,FP: Female sterilization (%),39.3,78.1,20.6,18.5,48.4,26.7,90.9
+West Bengal,Howrah,20.48,6.75,33.84,18.81,1.67,Moderate (15-25),Medium,0.237,False,2,C-section in private facility (%),83.1,89.2,13.0,16.9,44.1,24.3,100.0
+Maharashtra,Thane,20.44,5.78,33.59,24.07,-3.63,Moderate (15-25),Medium,0.237,False,5,Women 20-24 married before age 18 (%),93.0,97.4,29.0,28.7,67.1,5.3,
+Goa,South Goa,20.39,5.65,33.42,16.5,3.89,Moderate (15-25),Medium,0.237,False,2,C-section in private facility (%),87.9,99.2,25.3,22.5,67.9,3.5,96.8
+Telangana,Yadadri Bhuvanagiri,20.38,7.54,35.62,26.92,-6.54,Moderate (15-25),Medium,0.237,False,2,C-section in private facility (%),82.9,97.9,23.6,31.0,55.7,11.3,91.9
+Tamil Nadu,Virudhunagar,20.37,7.64,33.88,20.73,-0.36,Moderate (15-25),Medium,0.237,False,2,C-section in private facility (%),95.1,100.0,23.8,25.9,53.8,17.6,96.7
+Tamil Nadu,Dindigul,20.32,7.05,34.63,18.76,1.55,Moderate (15-25),Medium,0.237,False,2,Last birth protected vs neonatal tetanus (%),77.2,99.5,19.6,27.8,58.2,15.9,91.8
+Tamil Nadu,Krishnagiri,20.23,6.65,35.05,20.43,-0.2,Moderate (15-25),High,0.108,False,2,Children under 5 severely wasted (%),97.1,99.0,25.1,20.2,61.2,20.4,93.7
+Andhra Pradesh,East Godavari,20.22,6.79,35.66,27.96,-7.73,Moderate (15-25),Medium,0.226,False,2,FP: Male sterilization (%),75.3,98.4,16.4,18.1,49.7,24.2,93.0
+Punjab,Hoshiarpur,20.22,6.54,33.27,17.86,2.36,Moderate (15-25),Medium,0.226,False,1,C-section in private facility (%),88.3,98.7,14.5,24.1,73.7,5.0,98.0
+Assam,Kamrup Metropolitan,20.21,5.69,33.12,22.54,-2.33,Moderate (15-25),Medium,0.258,False,5,C-section in private facility (%),51.6,96.3,22.3,22.1,59.6,9.1,
+NCT of Delhi,Central,20.12,6.41,33.13,27.56,-7.43,Moderate (15-25),Medium,0.237,False,2,FP: Female sterilization (%),83.0,97.9,17.4,19.9,66.0,12.9,85.2
+Tamil Nadu,Erode,20.07,7.27,34.02,13.15,6.92,Moderate (15-25),Medium,0.237,False,2,C-section in private facility (%),96.3,99.6,24.3,27.4,58.8,13.1,97.9
+Jammu and Kashmir,Shopian,20.02,6.8,34.17,15.93,4.1,Moderate (15-25),Medium,0.226,False,0,C-section in private facility (%),95.2,97.9,13.0,12.2,43.8,3.1,96.1
+Karnataka,Kolar,20.0,6.69,34.57,21.34,-1.35,Moderate (15-25),Medium,0.226,False,1,C-section in private facility (%),75.2,99.7,20.9,21.1,60.5,23.8,96.2
+Tamil Nadu,Thanjavur,19.99,6.53,33.26,21.66,-1.67,Moderate (15-25),Medium,0.226,False,2,C-section in private facility (%),87.9,100.0,20.3,21.1,67.9,8.3,88.7
+Meghalaya,East Khasi Hills,19.97,6.29,34.0,26.22,-6.25,Moderate (15-25),High,0.086,False,1,FP: Female sterilization (%),50.2,79.2,30.0,26.4,53.1,8.5,77.3
+Dadra & Nagar Haveli and Daman & Diu,Dadra & Nagar Haveli and Daman & Diu (District 3),19.93,5.82,33.8,31.12,-11.19,Moderate (15-25),Medium,0.237,False,1,Women 20-24 married before age 18 (%),77.0,100.0,25.2,24.5,57.9,1.2,100.0
+Arunachal Pradesh,Lower siang,19.84,6.99,35.22,,,Moderate (15-25),High,0.14,True,1,FP: Female sterilization (%),36.8,90.9,17.1,12.0,56.3,21.9,88.6
+Arunachal Pradesh,Lepa Rada,19.83,6.38,33.93,,,Moderate (15-25),Medium,0.226,True,2,Children under 5 wasted (%),67.8,94.3,23.8,13.8,45.3,27.5,95.4
+Tamil Nadu,Pudukkottai,19.75,6.98,33.14,27.9,-8.15,Moderate (15-25),Medium,0.226,False,1,C-section in private facility (%),92.5,99.8,19.0,25.3,62.0,9.8,100.0
+Telangana,Khammam,19.66,6.13,35.03,14.48,5.18,Moderate (15-25),Medium,0.237,False,2,C-section in private facility (%),81.1,99.1,24.1,21.6,45.4,19.5,93.6
+West Bengal,North Twenty Four Parganas,19.66,4.91,33.43,19.9,-0.25,Moderate (15-25),Medium,0.237,False,2,C-section in private facility (%),76.7,98.9,17.4,19.4,49.7,23.2,78.2
+Odisha,Khordha,19.65,6.38,33.02,25.23,-5.57,Moderate (15-25),Medium,0.237,False,1,C-section in private facility (%),69.2,98.1,13.9,16.5,56.3,13.2,77.1
+Tamil Nadu,Tiruvannamalai,19.62,6.63,32.75,26.12,-6.5,Moderate (15-25),Medium,0.237,False,2,Women overweight/obese (%),95.0,99.2,21.0,19.1,56.4,15.4,91.0
+Karnataka,Ramanagara,19.6,6.47,33.4,18.68,0.92,Moderate (15-25),Medium,0.237,False,2,Prevalence of ARI symptoms (%),63.2,99.2,17.4,22.7,49.9,12.3,100.0
+Andhra Pradesh,Anantapur,19.55,6.24,34.36,33.01,-13.46,Moderate (15-25),Medium,0.215,False,1,Children under 5 severely wasted (%),93.0,98.5,32.6,29.7,42.6,40.3,97.7
+Punjab,Kapurthala,19.48,6.64,34.47,19.54,-0.07,Moderate (15-25),Medium,0.226,False,2,C-section in private facility (%),81.0,96.0,21.8,23.4,62.4,12.2,93.8
+Himachal Pradesh,Una,19.41,5.73,32.75,26.03,-6.62,Moderate (15-25),Medium,0.226,False,1,C-section in private facility (%),95.3,98.0,19.7,18.4,75.6,2.5,91.1
+Karnataka,Uttara Kannada,19.37,6.11,33.09,17.32,2.05,Moderate (15-25),Medium,0.237,False,2,Women 20-24 married before age 18 (%),89.1,98.7,26.2,25.8,55.0,4.6,96.9
+Jammu and Kashmir,Doda,19.31,5.69,32.94,28.23,-8.92,Moderate (15-25),Medium,0.129,False,3,FP: Female sterilization (%),95.8,92.8,21.3,15.0,52.8,6.0,92.2
+Assam,Dima Hasao,19.29,6.09,32.83,25.55,-6.26,Moderate (15-25),Low,0.247,False,6,FP: Female sterilization (%),59.3,93.3,27.2,26.3,57.6,11.6,
+Telangana,Hyderabad,19.28,6.05,32.94,20.36,-1.08,Moderate (15-25),Medium,0.237,False,2,C-section in private facility (%),87.0,100.0,20.8,26.4,67.3,13.7,92.2
+Himachal Pradesh,Shimla,19.14,5.47,32.56,23.96,-4.82,Moderate (15-25),Medium,0.247,False,2,Unmet need for spacing (%),92.5,91.0,18.3,15.7,78.3,10.0,96.0
+Punjab,Barnala,19.09,5.7,32.97,30.2,-11.11,Moderate (15-25),Medium,0.226,False,2,Women overweight/obese (%),91.3,98.5,19.8,18.2,61.6,10.7,91.9
+Maharashtra,Nashik,19.06,6.39,32.94,34.84,-15.78,Moderate (15-25),High,0.108,False,0,FP: Male sterilization (%),82.7,95.1,38.0,38.5,50.6,21.9,96.3
+Tamil Nadu,Villupuram,18.94,6.19,32.17,,,Moderate (15-25),Medium,0.237,True,3,Women 20-24 married before age 18 (%),83.4,100.0,21.2,26.1,62.1,5.9,100.0
+Telangana,Bhadradri Kothagudem,18.94,6.23,34.66,24.29,-5.36,Moderate (15-25),Medium,0.237,False,2,C-section in private facility (%),70.0,98.4,18.5,26.0,49.0,29.8,94.1
+Arunachal Pradesh,West Siang,18.83,5.73,32.88,,,Moderate (15-25),High,0.108,True,2,Prevalence of ARI symptoms (%),59.2,94.7,21.9,11.1,49.7,24.7,86.4
+Telangana,Suryapet,18.78,5.88,33.06,21.34,-2.57,Moderate (15-25),Medium,0.247,False,5,C-section in private facility (%),80.8,100.0,29.2,25.9,48.1,17.2,
+Karnataka,Shivamogga,18.75,5.31,32.21,19.76,-1.01,Moderate (15-25),Medium,0.226,False,1,Women 20-24 married before age 18 (%),79.0,100.0,24.9,24.5,57.3,4.8,89.9
+Tamil Nadu,Sivaganga,18.68,5.73,32.55,11.94,6.74,Moderate (15-25),Medium,0.237,False,2,Last birth protected vs neonatal tetanus (%),66.6,99.4,25.2,26.4,63.3,10.5,93.8
+Punjab,Rupnagar,18.67,5.19,32.83,21.24,-2.57,Moderate (15-25),Medium,0.226,False,2,Women overweight/obese (%),57.4,98.6,16.0,20.6,69.8,2.8,97.6
+Andhra Pradesh,Guntur,18.64,5.44,32.26,20.49,-1.85,Moderate (15-25),Medium,0.237,False,5,Women overweight/obese (%),81.8,100.0,23.1,22.1,49.1,22.0,
+Himachal Pradesh,Kangra,18.61,4.64,32.16,25.49,-6.87,Moderate (15-25),Medium,0.237,False,2,C-section in private facility (%),92.1,97.9,16.5,12.6,78.1,5.2,100.0
+Ladakh,Leh Ladakh,18.6,4.83,31.78,22.79,-4.19,Moderate (15-25),Medium,0.237,False,3,FP: Female sterilization (%),98.8,98.9,23.9,13.5,62.4,1.1,100.0
+Meghalaya,South Garo Hills,18.6,4.59,33.08,26.57,-7.97,Moderate (15-25),Medium,0.215,False,3,C-section in public facility (%),72.0,64.2,35.9,36.9,35.8,8.1,89.0
+Sikkim,South District,18.41,5.68,31.89,29.32,-10.92,Moderate (15-25),Medium,0.247,False,2,FP: Male sterilization (%),74.6,97.9,15.4,9.7,51.2,13.7,90.2
+Arunachal Pradesh,Kra Daadi,18.38,5.11,41.12,32.44,-14.06,Moderate (15-25),Medium,0.247,False,3,Female population age 6+ who ever attended school (%),25.2,87.0,19.8,23.5,41.6,18.5,92.8
+Goa,North Goa,18.37,4.7,31.39,12.82,5.55,Moderate (15-25),Medium,0.247,False,2,C-section in private facility (%),88.0,100.0,14.8,18.0,65.5,9.5,100.0
+Karnataka,Hassan,18.34,5.47,31.68,23.9,-5.57,Moderate (15-25),Medium,0.237,False,2,C-section in private facility (%),88.7,98.8,17.2,22.0,59.7,10.7,93.2
+Andhra Pradesh,Sri Potti Sriramulu Nellore,18.33,4.91,31.78,32.57,-14.24,Moderate (15-25),Medium,0.215,False,1,C-section in private facility (%),93.2,99.6,22.4,24.5,43.5,18.1,100.0
+Maharashtra,Satara,18.3,5.4,31.86,28.61,-10.31,Moderate (15-25),Medium,0.237,False,2,C-section in private facility (%),91.8,100.0,22.7,25.5,60.9,13.3,96.3
+Maharashtra,Sindhudurg,18.23,4.59,31.22,16.91,1.31,Moderate (15-25),Medium,0.258,False,5,Women 20-24 married before age 18 (%),89.2,100.0,22.9,26.3,52.9,5.6,
+Karnataka,Chikkamagaluru,18.21,5.15,31.3,18.95,-0.73,Moderate (15-25),Medium,0.237,False,2,C-section in private facility (%),84.0,98.9,17.6,19.5,61.0,11.7,97.6
+Telangana,Nizamabad,18.19,4.83,33.33,38.68,-20.49,Moderate (15-25),High,0.097,False,2,C-section in private facility (%),83.3,98.2,30.4,34.3,56.6,12.5,97.5
+Tamil Nadu,Namakkal,18.17,5.21,31.4,17.56,0.62,Moderate (15-25),Medium,0.237,False,5,C-section in private facility (%),94.4,100.0,16.5,15.6,59.4,16.6,
+Telangana,Medchal Malkajgiri,18.09,4.32,32.21,24.38,-6.29,Moderate (15-25),Medium,0.237,False,2,C-section in private facility (%),66.1,99.6,26.7,24.8,68.3,14.2,87.6
+Nagaland,Wokha,18.01,4.81,33.4,29.24,-11.24,Moderate (15-25),Medium,0.237,False,2,C-section in public facility (%),49.2,71.8,21.0,22.0,56.4,8.9,98.8
+Maharashtra,Osmanabad,18.01,4.98,32.01,26.02,-8.01,Moderate (15-25),Medium,0.215,False,0,Women overweight/obese (%),76.8,97.8,29.0,29.9,50.1,32.4,97.0
+Jammu and Kashmir,Ganderbal,17.9,4.34,32.37,18.09,-0.19,Moderate (15-25),High,0.097,False,2,Women 20-24 married before age 18 (%),92.7,97.7,16.0,9.5,39.8,2.3,100.0
+Karnataka,Udupi,17.73,4.17,31.54,20.93,-3.2,Moderate (15-25),Medium,0.226,False,2,Women 20-24 married before age 18 (%),92.8,99.5,18.3,18.7,66.7,2.0,100.0
+Andhra Pradesh,Prakasam,17.63,4.49,31.35,27.03,-9.41,Moderate (15-25),Medium,0.237,False,2,Women overweight/obese (%),88.4,98.7,19.3,19.0,47.3,33.7,100.0
+Maharashtra,Mumbai Suburban,17.6,4.02,30.59,18.26,-0.67,Moderate (15-25),Medium,0.258,False,2,Women overweight/obese (%),80.6,96.2,31.3,32.7,59.8,10.3,92.2
+Maharashtra,Sangli,17.44,4.07,31.7,20.2,-2.76,Moderate (15-25),Medium,0.226,False,1,Women overweight/obese (%),78.2,100.0,17.6,21.8,57.3,32.3,92.5
+Jammu and Kashmir,Samba,17.36,3.12,30.91,14.87,2.49,Moderate (15-25),High,0.108,False,2,C-section in private facility (%),87.4,97.2,21.5,11.7,65.9,4.6,100.0
+Maharashtra,Raigad,17.32,3.7,31.07,27.64,-10.33,Moderate (15-25),Medium,0.226,False,2,Children under 5 wasted (%),80.5,98.7,19.2,20.0,60.3,8.3,93.3
+Tamil Nadu,Salem,17.22,4.05,30.85,14.55,2.67,Moderate (15-25),Medium,0.237,False,1,Women overweight/obese (%),98.4,100.0,16.3,27.6,59.4,16.4,97.4
+Tamil Nadu,Tirupathur,17.13,3.67,30.97,,,Moderate (15-25),Medium,0.237,True,2,Women overweight/obese (%),98.8,100.0,21.1,16.9,58.3,17.3,86.8
+Arunachal Pradesh,Tawang,16.86,3.92,34.18,37.51,-20.65,Moderate (15-25),Medium,0.258,False,3,FP: Female sterilization (%),38.6,89.9,17.9,20.6,56.5,17.3,100.0
+Puducherry,Yanam,16.82,4.23,31.92,22.72,-5.9,Moderate (15-25),Medium,0.215,False,2,FP: Male sterilization (%),96.8,99.6,29.2,39.6,58.3,21.0,98.0
+Tamil Nadu,Karur,16.72,3.87,30.04,24.49,-7.77,Moderate (15-25),Medium,0.226,False,2,Women overweight/obese (%),81.3,100.0,25.0,23.7,57.7,13.8,100.0
+Tamil Nadu,Tirunelveli,16.69,3.8,30.52,,,Moderate (15-25),Medium,0.237,True,1,C-section in private facility (%),98.0,98.4,21.3,22.8,66.2,5.8,97.4
+Jammu and Kashmir,Poonch,16.5,3.27,30.95,21.64,-5.13,Moderate (15-25),High,0.097,False,1,Population below age 15 years (%),96.9,92.5,19.4,16.1,50.2,11.4,95.1
+Punjab,Pathankot,16.47,3.32,31.42,20.58,-4.11,Moderate (15-25),Medium,0.226,False,1,C-section in private facility (%),74.0,97.0,16.7,20.4,73.9,4.9,90.6
+Maharashtra,Pune,16.32,3.16,29.9,16.0,0.31,Moderate (15-25),Medium,0.237,False,1,C-section in private facility (%),84.0,99.4,16.9,16.6,67.6,17.0,97.9
+Tamil Nadu,Ariyalur,16.32,3.33,30.71,18.78,-2.46,Moderate (15-25),Medium,0.226,False,1,C-section in private facility (%),85.8,100.0,29.3,26.3,59.3,14.2,100.0
+Punjab,Gurdaspur,16.27,3.46,31.31,20.12,-3.85,Moderate (15-25),High,0.14,False,2,C-section in private facility (%),79.3,99.4,16.8,23.3,66.7,9.0,89.4
+Assam,Dhemaji,16.21,3.09,31.61,24.6,-8.39,Moderate (15-25),Medium,0.226,False,3,FP: Female sterilization (%),55.9,97.5,19.9,18.6,60.9,21.6,85.8
+Tamil Nadu,Cuddalore,16.2,3.34,29.3,17.53,-1.32,Moderate (15-25),Medium,0.226,False,1,C-section in private facility (%),87.8,100.0,16.9,25.5,58.7,12.9,92.1
+Maharashtra,Kolhapur,16.03,3.1,29.84,26.55,-10.52,Moderate (15-25),Medium,0.215,False,1,C-section in private facility (%),77.3,99.4,26.3,26.5,60.8,14.5,95.2
+Jammu and Kashmir,Pulwama,15.98,2.81,30.62,16.62,-0.65,Moderate (15-25),Medium,0.215,False,0,C-section in private facility (%),92.1,97.9,19.8,12.5,46.9,4.0,98.3
+Karnataka,Kodagu,15.97,3.11,29.66,17.97,-2.0,Moderate (15-25),Medium,0.237,False,1,"Prevalence of diarrhoea, last 2 weeks (%)",71.4,100.0,16.4,20.3,65.1,9.3,95.7
+Karnataka,Chitradurga,15.87,2.86,30.66,22.62,-6.75,Moderate (15-25),Medium,0.237,False,1,C-section in private facility (%),65.7,99.1,33.3,35.3,58.6,14.5,95.1
+West Bengal,Hooghly,15.74,2.91,29.46,20.95,-5.21,Moderate (15-25),Medium,0.237,False,2,C-section in private facility (%),81.8,98.1,15.7,19.2,44.7,26.9,100.0
+Tripura,West Tripura,15.74,2.69,29.47,25.76,-10.02,Moderate (15-25),Medium,0.247,False,2,C-section in private facility (%),79.1,93.1,17.5,26.2,43.7,26.8,94.1
+Mizoram,Serchhip,15.74,2.15,29.39,24.61,-8.87,Moderate (15-25),High,0.108,False,1,Women who use any tobacco (%),67.5,99.4,22.0,13.7,52.6,7.7,90.2
+Karnataka,Dakshina Kannada,15.68,2.31,29.33,12.31,3.37,Moderate (15-25),Medium,0.215,False,1,Women 20-24 married before age 18 (%),87.7,98.4,19.2,22.6,67.2,2.6,98.3
+Tamil Nadu,Tiruchirappalli,15.59,1.98,29.38,20.03,-4.44,Moderate (15-25),Medium,0.226,False,2,C-section in private facility (%),79.5,100.0,20.7,22.8,68.4,10.9,96.2
+Tamil Nadu,Tiruppur,15.53,2.68,29.65,13.5,2.03,Moderate (15-25),Medium,0.237,False,1,Women overweight/obese (%),83.6,100.0,15.6,16.8,61.7,9.2,91.3
+Tamil Nadu,Dharmapuri,15.33,2.4,29.34,22.3,-6.97,Moderate (15-25),Medium,0.226,False,1,C-section in private facility (%),96.9,99.6,17.4,19.8,66.5,11.0,97.3
+Tamil Nadu,Perambalur,15.12,2.32,28.39,23.36,-8.24,Moderate (15-25),Medium,0.226,False,2,C-section in private facility (%),98.9,100.0,16.4,25.1,62.8,14.2,93.4
+Tamil Nadu,The Nilgiris,15.1,2.15,28.97,13.09,2.01,Moderate (15-25),Medium,0.247,False,2,Women overweight/obese (%),96.7,100.0,27.6,24.8,72.5,11.5,96.2
+West Bengal,Purba Medinipur,15.04,2.21,29.55,22.24,-7.2,Moderate (15-25),Medium,0.215,False,1,C-section in private facility (%),71.7,94.6,14.1,26.7,39.7,39.7,100.0
+Mizoram,Aizawl,15.0,1.88,28.52,21.12,-6.12,Low (<15),Medium,0.215,False,1,Women who use any tobacco (%),84.9,98.3,23.1,8.2,66.5,5.2,86.1
+Tamil Nadu,Madurai,14.99,2.33,30.58,20.16,-5.16,Low (<15),Medium,0.226,False,2,Last birth protected vs neonatal tetanus (%),51.1,99.4,18.0,30.8,63.6,11.4,89.3
+Kerala,Wayanad,14.72,1.29,28.93,16.98,-2.26,Low (<15),Medium,0.215,False,1,Children under 5 severely wasted (%),98.4,100.0,28.4,27.4,74.2,9.5,98.2
+Tamil Nadu,Tenkasi,14.67,1.98,28.99,,,Low (<15),Medium,0.226,True,2,Children under 5 severely wasted (%),98.9,100.0,22.4,22.1,54.6,8.5,97.8
+West Bengal,Kolkata,14.52,1.4,28.48,16.1,-1.58,Low (<15),Medium,0.269,False,5,C-section in private facility (%),75.6,98.7,17.5,20.7,57.0,13.8,
+Tamil Nadu,Vellore,14.5,1.57,27.85,,,Low (<15),Medium,0.215,True,2,Women overweight/obese (%),97.9,98.3,18.5,25.9,58.8,13.7,96.9
+Jammu and Kashmir,Jammu,14.47,1.12,28.06,12.36,2.12,Low (<15),Medium,0.237,False,1,C-section in private facility (%),91.8,96.5,23.1,21.3,67.0,6.4,95.3
+Lakshadweep,Lakshadweep,14.42,0.54,27.51,11.94,2.49,Low (<15),Medium,0.198,False,1,C-section in private facility (%),89.0,100.0,34.1,25.9,78.1,2.9,93.7
+Tamil Nadu,Thiruvallur,14.38,1.65,27.74,15.77,-1.38,Low (<15),Medium,0.237,False,2,Women overweight/obese (%),92.1,100.0,15.3,19.4,71.1,10.1,79.5
+Sikkim,East District,14.38,1.29,28.15,20.91,-6.52,Low (<15),Medium,0.247,False,5,FP: Male sterilization (%),77.5,98.1,21.4,11.5,64.1,8.1,
+Tamil Nadu,Theni,14.22,1.59,29.73,12.97,1.25,Low (<15),Medium,0.247,False,2,Last birth protected vs neonatal tetanus (%),57.1,97.6,21.0,25.1,56.2,15.6,84.4
+Maharashtra,Nagpur,14.09,0.93,28.6,9.48,4.62,Low (<15),Medium,0.215,False,1,C-section in private facility (%),74.1,99.5,20.2,29.4,71.2,4.0,100.0
+Karnataka,Mysuru,13.87,1.09,29.26,22.09,-8.23,Low (<15),Medium,0.226,False,2,Women overweight/obese (%),67.7,98.5,14.8,21.4,58.3,14.6,100.0
+Andhra Pradesh,West Godavari,13.75,0.69,29.01,23.7,-9.95,Low (<15),Medium,0.237,False,2,Women overweight/obese (%),79.2,98.7,28.2,18.0,50.0,25.2,100.0
+Tamil Nadu,Chengalpattu,13.48,0.73,26.69,,,Low (<15),Medium,0.226,True,2,C-section in private facility (%),84.4,98.9,20.1,17.9,73.4,3.4,92.9
+Andhra Pradesh,Chittoor,13.37,0.58,28.07,32.02,-18.66,Low (<15),Medium,0.226,False,2,Women overweight/obese (%),88.7,98.1,24.1,18.8,56.7,21.7,96.2
+Andaman and Nicobar Islands,South Andaman,13.16,0.0,27.91,21.15,-7.99,Low (<15),Low,0.258,False,6,Women overweight/obese (%),34.0,100.0,20.1,14.8,72.9,8.9,
+Tamil Nadu,Mayiladuthurai,13.09,0.29,26.96,,,Low (<15),Medium,0.237,True,2,C-section in private facility (%),94.6,100.0,26.6,28.2,59.5,10.7,100.0
+Tamil Nadu,Thiruvarur,12.94,0.3,27.1,15.03,-2.09,Low (<15),Medium,0.237,False,2,C-section in private facility (%),86.9,100.0,18.2,25.3,65.6,4.8,100.0
+Sikkim,West District,12.88,0.0,27.02,20.0,-7.12,Low (<15),Low,0.247,False,6,FP: Male sterilization (%),63.4,97.1,24.3,12.7,57.1,4.1,
+Andhra Pradesh,Krishna,12.54,0.0,27.64,23.13,-10.59,Low (<15),Medium,0.237,False,1,Women overweight/obese (%),93.1,98.8,18.4,20.5,49.5,23.4,93.9
+Karnataka,Bengaluru Urban,12.3,0.0,26.22,16.86,-4.56,Low (<15),Medium,0.226,False,2,Women overweight/obese (%),91.6,99.2,15.6,15.5,70.8,10.0,95.2
+Karnataka,Bengaluru Rural,11.85,0.0,26.21,17.15,-5.3,Low (<15),Medium,0.226,False,1,C-section in private facility (%),77.6,96.8,20.3,18.7,66.2,10.6,100.0
+Karnataka,Tumakuru,11.61,0.0,26.44,21.52,-9.91,Low (<15),Medium,0.237,False,2,C-section in private facility (%),92.4,99.5,19.2,18.5,66.3,14.1,98.6
+Tamil Nadu,Kanniyakumari,11.53,0.0,24.86,9.26,2.27,Low (<15),Medium,0.237,False,2,C-section in private facility (%),98.5,99.3,28.6,16.7,79.4,0.0,100.0
+Maharashtra,Mumbai,11.43,0.0,24.95,15.22,-3.79,Low (<15),Low,0.376,False,5,Women overweight/obese (%),81.0,98.4,25.0,28.6,65.4,8.5,
+Puducherry,Karaikal,11.4,0.0,25.22,13.7,-2.3,Low (<15),Medium,0.226,False,2,C-section in private facility (%),96.0,99.1,24.1,23.9,73.6,4.3,98.3
+Tamil Nadu,Ramanathapuram,11.31,0.0,25.88,16.39,-5.08,Low (<15),Medium,0.226,False,2,Women overweight/obese (%),91.2,99.6,16.7,18.5,61.6,6.4,100.0
+Kerala,Kasaragod,11.24,0.0,25.75,9.88,1.35,Low (<15),High,0.097,False,1,Women 20-24 married before age 18 (%),88.1,99.6,23.1,14.9,74.2,1.0,91.5
+Tamil Nadu,Ranipet,10.71,0.0,25.19,,,Low (<15),Medium,0.204,True,2,Women overweight/obese (%),98.5,100.0,17.9,20.4,62.4,12.8,92.3
+Tamil Nadu,Nagapattinam,10.68,0.0,24.55,,,Low (<15),Medium,0.247,True,2,C-section in private facility (%),97.4,100.0,17.0,29.4,64.0,7.2,100.0
+Jammu and Kashmir,Srinagar,10.46,0.0,25.52,16.85,-6.39,Low (<15),Medium,0.226,False,1,C-section in private facility (%),96.9,99.7,8.8,4.4,63.8,0.8,96.3
+Tamil Nadu,Coimbatore,10.36,0.0,24.39,14.38,-4.02,Low (<15),Medium,0.237,False,2,Last birth protected vs neonatal tetanus (%),70.8,99.3,28.0,25.0,68.4,8.7,97.5
+Kerala,Kollam,10.25,0.0,24.82,8.12,2.14,Low (<15),Medium,0.237,False,1,C-section in private facility (%),80.6,99.5,15.7,15.9,87.0,0.0,95.6
+Tamil Nadu,Chennai,10.1,0.0,23.69,8.26,1.85,Low (<15),Medium,0.237,False,2,C-section in private facility (%),98.3,100.0,17.5,20.8,76.5,7.0,98.3
+Tamil Nadu,Thoothukkudi,9.62,0.0,23.14,15.64,-6.02,Low (<15),Medium,0.226,False,2,Women overweight/obese (%),95.9,100.0,18.8,21.9,65.3,5.1,100.0
+Kerala,Palakkad,9.57,0.0,23.89,12.77,-3.2,Low (<15),Medium,0.226,False,1,Women overweight/obese (%),90.8,100.0,19.9,17.8,78.4,8.1,92.5
+Kerala,Malappuram,9.54,0.0,24.21,12.27,-2.73,Low (<15),High,0.086,False,1,Women overweight/obese (%),90.3,99.6,29.8,23.5,84.8,4.8,86.0
+Kerala,Idukki,9.29,0.0,23.42,8.65,0.64,Low (<15),Medium,0.237,False,1,Women overweight/obese (%),76.0,98.5,24.9,22.0,80.8,7.6,96.5
+Kerala,Pathanamthitta,8.85,0.0,22.2,8.26,0.59,Low (<15),Medium,0.247,False,4,C-section in private facility (%),80.0,99.3,20.6,13.8,93.2,1.7,
+Kerala,Kozhikode,7.6,0.0,21.42,5.64,1.96,Low (<15),Medium,0.215,False,1,Women overweight/obese (%),89.4,99.6,17.9,14.4,86.9,2.8,91.6
+Kerala,Thrissur,7.59,0.0,21.27,7.84,-0.25,Low (<15),Medium,0.247,False,1,Women 20-24 married before age 18 (%),88.2,99.3,18.4,18.4,90.3,1.5,97.8
+Kerala,Thiruvananthapuram,7.01,0.0,21.11,10.2,-3.19,Low (<15),Medium,0.237,False,1,Women overweight/obese (%),81.0,100.0,11.7,11.1,87.8,0.0,100.0
+Kerala,Kottayam,6.22,0.0,20.35,11.49,-5.27,Low (<15),Medium,0.226,False,1,Women 20-24 married before age 18 (%),83.2,100.0,19.3,19.6,91.8,0.6,96.9
+Kerala,Kannur,6.17,0.0,20.56,7.41,-1.24,Low (<15),Medium,0.226,False,1,Children under 5 wasted (%),97.8,100.0,17.0,12.1,88.5,3.6,82.4
+Kerala,Ernakulam,4.89,0.0,18.51,4.13,0.76,Low (<15),Medium,0.247,False,4,Women 20-24 married before age 18 (%),92.7,100.0,15.8,20.3,92.4,2.1,
+Puducherry,Mahe,4.71,0.0,18.11,14.06,-9.36,Low (<15),Medium,0.237,False,1,Women 20-24 married before age 18 (%),97.3,100.0,18.0,21.3,91.8,0.0,100.0
+Kerala,Alappuzha,4.38,0.0,19.08,10.92,-6.55,Low (<15),Medium,0.237,False,1,Women 20-24 married before age 18 (%),96.2,100.0,20.9,20.7,93.4,0.0,91.5
