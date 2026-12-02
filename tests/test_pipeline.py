@@ -1,4 +1,4 @@
-"""Tests for data pipeline, schema integrity, district parsing, and GeoJSON state alignment."""
+"""Tests for data pipeline, schema integrity, district parsing, GeoJSON alignment, and unified panels."""
 
 from __future__ import annotations
 
@@ -8,11 +8,12 @@ import numpy as np
 import pandas as pd
 
 from imr_predictor.config import (
+    ALL_INDIA_STATES_36,
     DISTRICT_MODEL_FEATURES,
     PROCESSED_DISTRICT_NFHS5_CSV,
     PROCESSED_DISTRICT_NFHS6_CSV,
-    PROCESSED_FUSION_CSV,
     PROCESSED_STATE_CSV,
+    PROCESSED_UNIFIED_PANEL_CSV,
     RAW_GEOJSON,
     STATE_MODEL_FEATURES,
     TARGET_IMR,
@@ -39,7 +40,7 @@ def test_processed_state_panel_integrity() -> None:
         assert feat in df.columns, f"Missing state feature: {feat}"
 
     n6 = df[df["round"] == "NFHS-6"]
-    assert len(n6) == 108  # 36 states (India + 35 states/UTs) * 3 areas
+    assert len(n6) == 108  # India + 35 states/UTs * 3 areas
     assert n6[TARGET_IMR].isna().all()
     assert n6[TARGET_U5MR].isna().all()
 
@@ -51,7 +52,7 @@ def test_processed_state_panel_integrity() -> None:
 def test_processed_district_datasets_integrity() -> None:
     d6 = pd.read_csv(PROCESSED_DISTRICT_NFHS6_CSV)
     d5 = pd.read_csv(PROCESSED_DISTRICT_NFHS5_CSV)
-    assert len(d6) >= 650
+    assert len(d6) == 714
     assert len(d6) == len(d5)
     assert d6[["state", "district"]].drop_duplicates().shape[0] == len(d6)
     for feat in DISTRICT_MODEL_FEATURES:
@@ -59,12 +60,10 @@ def test_processed_district_datasets_integrity() -> None:
     assert d6["missing_feature_count"].max() <= 7
 
 
-def test_geojson_matches_all_nfhs6_states() -> None:
-    df = pd.read_csv(PROCESSED_STATE_CSV)
+def test_geojson_matches_all_36_states() -> None:
     gj = json.loads(RAW_GEOJSON.read_text(encoding="utf-8"))
     gj_states = {f["properties"]["state"] for f in gj["features"]}
-    n6_states = set(df[(df["round"] == "NFHS-6") & (df["state"] != "India")]["state"])
-    assert n6_states.issubset(gj_states), f"Unmatched GeoJSON states: {n6_states - gj_states}"
+    assert set(ALL_INDIA_STATES_36).issubset(gj_states), f"Unmatched GeoJSON states: {set(ALL_INDIA_STATES_36) - gj_states}"
 
 
 def test_engineered_features_consistency() -> None:
@@ -104,15 +103,19 @@ def test_engineered_features_consistency() -> None:
     assert out["is_urban"].iloc[0] == 0.0
 
 
-def test_fusion_panel_causal_alignment() -> None:
-    fdf = pd.read_csv(PROCESSED_FUSION_CSV)
-    labeled = fdf[fdf["year"] <= 2024]
+def test_unified_panel_causal_alignment() -> None:
+    udf = pd.read_csv(PROCESSED_UNIFIED_PANEL_CSV)
+    labeled = udf[udf["year"] <= 2024]
     assert len(labeled) == 213
     assert set(labeled[labeled["year"] == 2018]["nfhs_round"].unique()) == {"NFHS-4"}
     assert set(labeled[(labeled["year"] >= 2019) & (labeled["year"] <= 2022)]["nfhs_round"].unique()) == {"NFHS-5"}
     assert set(labeled[labeled["year"] >= 2023]["nfhs_round"].unique()) == {"NFHS-6"}
-    f25 = fdf[fdf["year"] == 2025]
+
+    f25 = udf[udf["year"] == 2025]
+    f26 = udf[udf["year"] == 2026]
     assert len(f25) == 34
+    assert len(f26) == 34
     assert f25["target_imr"].isna().all()
+    assert f26["target_imr"].isna().all()
     assert f25["imr_lag1"].notna().all()
-    assert f25["imr_ts5_log"].notna().all()
+    assert f26["imr_ts5_log"].notna().all()

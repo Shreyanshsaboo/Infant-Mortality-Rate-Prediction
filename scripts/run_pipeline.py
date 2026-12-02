@@ -1,4 +1,4 @@
-"""End-to-end orchestrator for NFHS-6 IMR data processing, Track 1 & 2 modeling, inference, and figures."""
+"""End-to-end orchestrator for the Single Unified Indian IMR Prediction Platform (2015-2026)."""
 
 from __future__ import annotations
 
@@ -10,111 +10,68 @@ os.environ.setdefault("MPLCONFIGDIR", "/tmp/mplconfig")
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 
-from imr_predictor.data_pipeline import (
-    build_district_datasets,
-    build_multisource_fusion_panel,
-    build_state_panel,
-    load_srs_reference,
-)
+from imr_predictor.data_pipeline import build_district_datasets, build_state_panel
 from imr_predictor.inference import (
-    generate_district_estimates,
-    generate_fusion_forecasts,
-    generate_state_predictions,
-    save_metrics_and_reports,
+    generate_unified_district_estimates,
+    generate_unified_state_predictions,
+    save_unified_metrics_and_reports,
 )
-from imr_predictor.modeling import (
-    evaluate_nfhs5_imr_test,
-    train_all_production_models,
-    train_fusion_forecaster,
-)
-from imr_predictor.reporting import generate_all_figures
+from imr_predictor.reporting import generate_unified_figures
+from imr_predictor.unified_model import train_unified_imr_model
 
 
 def main() -> int:
-    print("1/6 Building harmonized state panel (NFHS-3 to NFHS-6)...")
+    print("1/4 Building harmonized NFHS-3..6 state panel & 714-district datasets...")
     panel_df = build_state_panel(save_outputs=True)
-    print(f"    State panel shape: {panel_df.shape}")
-
-    print("2/6 Building NFHS-6 and NFHS-5 district datasets...")
     district_n6, district_n5 = build_district_datasets(save_outputs=True)
-    print(f"    Districts parsed: {len(district_n6)}")
+    print(f"    State panel: {panel_df.shape} | Districts parsed: {len(district_n6)}")
 
-    print("3/6 Building causal Multi-Source NFHS + SRS Fusion panel (2018-2025)...")
-    fusion_df, forecast_2025_df = build_multisource_fusion_panel(panel_df, save_outputs=True)
-    print(f"    Fusion panel: {fusion_df.shape}, 2025 forecast inputs: {forecast_2025_df.shape}")
+    print("2/4 Training & strictly validating ONE UnifiedIMRModel (canonical SRS-harmonized IMR scale, 2015-2026)...")
+    artifacts = train_unified_imr_model(panel_df, district_n6, district_n5, save_models=True)
+    h1_m = artifacts["h1_oot_2024_major22"]
+    all34_m = artifacts["oot_2024_all34_combined"]
+    h2_m = artifacts["h2_oot_2024_major22"]
+    st_m = artifacts["struct_oot_2024_row"]
 
-    print("4/6 Training Track 1 Multi-Source Fusion Forecaster (strict out-of-time 2024 + LOSO CV)...")
-    fusion_artifacts = train_fusion_forecaster(fusion_df, forecast_2025_df, save_models=True)
-    fb = fusion_artifacts["fusion_bundle"]
-    oot = fb["oot_2024_metrics"]
     print(
-        f"    Track 1 Winner: {fb['model_name']} | "
-        f"Unseen 2024 Unwt R2={oot['unwt_r2_pct']:.2f}% WAPE={oot['unwt_wape_acc_pct']:.2f}% MAE={oot['unwt_mae']:.2f} | "
-        f"PopWt R2={oot['popwt_r2_pct']:.2f}% WAPE={oot['popwt_wape_acc_pct']:.2f}% MAE={oot['popwt_mae']:.2f} | "
-        f"Within +-3={oot['within_3_pct']:.1f}% +-5={oot['within_5_pct']:.1f}% | 90% PI Cov={fb['oot_2024_pi_coverage_90']:.1%}"
+        f"    [h=1 Unseen 2024 Maj-22 ({artifacts['h1_winner_name']})] "
+        f"Unwt R2={h1_m['unwt_r2_pct']:.2f}% WAPE={h1_m['unwt_wape_acc_pct']:.2f}% MAE={h1_m['unwt_mae']:.2f} | "
+        f"PopWt R2={h1_m['popwt_r2_pct']:.2f}% WAPE={h1_m['popwt_wape_acc_pct']:.2f}% | Within +-3={h1_m['within_3_pct']:.1f}%"
     )
-
-    print("5/6 Running Track 2 Pure-NFHS dual-validation benchmark & training state/district models...")
-    artifacts = train_all_production_models(panel_df, save_models=True)
-    win = artifacts["state_comparison_df"].iloc[0]
     print(
-        f"    Track 2 Pure-NFHS Winner: {win['model']} (include_year={win['include_year']}) | "
-        f"NFHS-5 All-35 WAPE={win['temporal_total_wape_pct']:.2f}% R2={win['temporal_total_r2_pct']:.2f}% | "
-        f"Maj-22 WAPE={win['temporal_maj22_wape_pct']:.2f}% R2={win['temporal_maj22_r2_pct']:.2f}% | "
-        f"PopWt WAPE={win['temporal_popwt_wape_pct']:.2f}% R2={win['temporal_popwt_r2_pct']:.2f}%"
+        f"    [Unified ALL-34 Unseen 2024] "
+        f"Unwt R2={all34_m['unwt_r2_pct']:.2f}% WAPE={all34_m['unwt_wape_acc_pct']:.2f}% MAE={all34_m['unwt_mae']:.2f} | "
+        f"PopWt R2={all34_m['popwt_r2_pct']:.2f}% WAPE={all34_m['popwt_wape_acc_pct']:.2f}%"
     )
-
-    nfhs5_test_artifacts = evaluate_nfhs5_imr_test(
-        panel_df, artifacts["temporal_backtest_df"], winning_pure_model=str(win["model"])
-    )
-    n5s = nfhs5_test_artifacts["nfhs5_test_summary"]
-    n5m = n5s["multisource_major22"]
     print(
-        f"    NFHS-5 Dataset IMR Test ({n5s['multisource_winner_name']}, Major-22): "
-        f"Unwt WAPE={n5m['unwt_wape_acc_pct']:.2f}% R2={n5m['unwt_r2_pct']:.2f}% MAE={n5m['unwt_mae']:.2f} | "
-        f"PopWt WAPE={n5m['popwt_wape_acc_pct']:.2f}% R2={n5m['popwt_r2_pct']:.2f}%"
+        f"    [h=2 Unseen 2024 Maj-22 ({artifacts['h2_winner_name']}, validates 2026)] "
+        f"Unwt R2={h2_m['unwt_r2_pct']:.2f}% WAPE={h2_m['unwt_wape_acc_pct']:.2f}% MAE={h2_m['unwt_mae']:.2f} | "
+        f"All-34 R2={h2_m['all34_unwt_r2_pct']:.2f}%"
+    )
+    print(
+        f"    [h=0 Zero-Lag Structural Core ({artifacts['struct_winner_name']})] "
+        f"Maj-22 R2={st_m['oot2024_maj22_r2_pct']:.2f}% WAPE={st_m['oot2024_maj22_wape_pct']:.2f}% "
+        f"PopWt R2={st_m['oot2024_maj22_popwt_r2_pct']:.2f}% | All-34 WAPE={st_m['oot2024_all34_wape_pct']:.2f}%"
     )
 
-    print("6/6 Generating NFHS-6 forecasts, state/district predictions, reports & 7 figures...")
-    srs_df = load_srs_reference()
-    fusion_forecasts = generate_fusion_forecasts(fusion_artifacts)
-    state_preds = generate_state_predictions(
-        panel_df,
-        artifacts["state_imr_bundle"],
-        artifacts["state_u5mr_bundle"],
-        srs_df,
-    )
-    district_preds = generate_district_estimates(
-        district_n6,
-        district_n5,
-        artifacts["district_imr_bundle"],
-        artifacts["importance_df"],
-    )
-    report = save_metrics_and_reports(
-        artifacts,
-        state_preds,
-        district_preds,
-        fusion_artifacts=fusion_artifacts,
-        fusion_forecasts=fusion_forecasts,
-        nfhs5_test_artifacts=nfhs5_test_artifacts,
+    print("3/4 Generating unified 2015-2026 state trajectories, reconciled 714-district tables & evaluation report...")
+    model = artifacts["unified_model"]
+    traj_df, state_summary_df = generate_unified_state_predictions(model)
+    district_df = generate_unified_district_estimates(model)
+    report = save_unified_metrics_and_reports(artifacts, state_summary_df, district_df)
+    print(
+        f"    Saved {len(traj_df)} state-area-year rows (2015-2026) | "
+        f"{len(state_summary_df)} 2024-2026 summary rows | {len(district_df)} reconciled districts"
     )
 
-    figures = generate_all_figures(
-        artifacts["state_comparison_df"],
-        artifacts["temporal_backtest_df"],
-        state_preds,
-        artifacts["importance_df"],
-        district_preds,
-        winning_model_name=str(win["model"]),
-        fusion_comp_df=fusion_artifacts["fusion_comparison_df"],
-        backtest_2024_df=fusion_artifacts["backtest_2024_df"],
-    )
+    print("4/4 Generating 6 publication-grade figures...")
+    figures = generate_unified_figures(artifacts, state_summary_df, district_df)
     print(f"    Generated {len(figures)} figures.")
 
-    print("\n=== TRACK 1 (MULTI-SOURCE FUSION) ACCURACY SUMMARY ===")
-    print(json.dumps(report["track1_fusion_forecaster"], indent=2))
-    print("\n=== TRACK 2 (PURE-NFHS) INDIA SUMMARY ===")
-    print(json.dumps(report["nfhs6_india_summary"], indent=2))
+    print("\n=== UNIFIED INDIA HEADLINE SUMMARY (ONE CANONICAL SCALE, 2015-2026) ===")
+    print(json.dumps(report["india_unified_summary"], indent=2))
+    print("\n=== UNIFIED MODEL COMPONENTS & RECONCILIATION CHECK ===")
+    print(json.dumps(report["unified_model_overview"], indent=2))
     return 0
 
 

@@ -1,4 +1,4 @@
-"""Universal CLI for predicting IMR (and evaluating accuracy) on any NFHS-style or tabular health CSV."""
+"""Universal CLI for the Single Unified Indian IMR Model (any state, district, area, year < 2027, or custom CSV)."""
 
 from __future__ import annotations
 
@@ -7,7 +7,6 @@ import json
 import sys
 from pathlib import Path
 
-import joblib
 import numpy as np
 import pandas as pd
 from scipy.stats import spearmanr
@@ -19,21 +18,14 @@ if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
 from imr_predictor.config import (  # noqa: E402
-    MODELS_DIR,
-    ROUND_YEAR_MAP,
     SRS_PANEL_CSV,
-    STATE_BASE_FEATURES,
     STATE_POP_MILLIONS,
     TARGET_IMR,
-    assign_risk_tier,
+    UNIFIED_MODEL_PATH,
     canonicalize_state_name,
 )
-from imr_predictor.data_pipeline import (  # noqa: E402
-    _match_district_indicator,
-    add_engineered_features,
-    parse_numeric,
-)
-from imr_predictor.modeling import predict_with_intervals  # noqa: E402
+from imr_predictor.data_pipeline import _match_district_indicator, parse_numeric  # noqa: E402
+from imr_predictor.unified_model import load_unified_model  # noqa: E402
 
 
 def _reshape_long_to_wide(
@@ -50,7 +42,6 @@ def _reshape_long_to_wide(
     if area_filter and area_filter.lower() != "all" and "area" in df.columns:
         df = df[df["area"] == area_filter].copy()
 
-    # Select indicator column and numeric value column
     if "harmonized_indicator" in df.columns:
         df["_ind"] = df["harmonized_indicator"].astype(str)
     elif "indicator" in df.columns:
@@ -68,7 +59,7 @@ def _reshape_long_to_wide(
         val_series = df["value_raw"].map(parse_numeric)
     df["_val"] = pd.to_numeric(val_series, errors="coerce")
 
-    id_cols = [c for c in ("state", "district", "region", "round", "area") if c in df.columns]
+    id_cols = [c for c in ("state", "district", "region", "round", "area", "year") if c in df.columns]
     if not id_cols:
         df["_row_id"] = 0
         id_cols = ["_row_id"]
@@ -101,31 +92,13 @@ def load_and_prepare_dataset(
             df = df[df["area"] == area_filter].copy()
         df = df.reset_index(drop=True)
 
-    # Exclude national aggregate rows when predicting state/district panels alongside India
     if "state" in df.columns and (df["state"] != "India").any():
         df = df[df["state"] != "India"].copy().reset_index(drop=True)
-
     return df
 
 
-def _choose_bundle(df: pd.DataFrame, model_type: str) -> tuple[dict, str]:
-    """Select the appropriate Pure-NFHS bundle without requiring any SRS or lag features."""
-    if model_type == "state":
-        return joblib.load(MODELS_DIR / "state_imr_model.joblib"), "state"
-    if model_type == "district":
-        return joblib.load(MODELS_DIR / "district_imr_model.joblib"), "district"
-    if model_type == "nfhs4_temporal":
-        return joblib.load(MODELS_DIR / "state_imr_nfhs4_temporal_model.joblib"), "nfhs4_temporal"
-
-    # Auto mode: use state bundle if >=60% of STATE_BASE_FEATURES exist; otherwise district bundle
-    present_ratio = sum(1 for c in STATE_BASE_FEATURES if c in df.columns) / max(len(STATE_BASE_FEATURES), 1)
-    if present_ratio >= 0.60 and ("Total fertility rate (children per woman)" in df.columns or present_ratio >= 0.75):
-        return joblib.load(MODELS_DIR / "state_imr_model.joblib"), "state"
-    return joblib.load(MODELS_DIR / "district_imr_model.joblib"), "district"
-
-
 def _compute_metrics_summary(df_eval: pd.DataFrame, target_col: str) -> dict[str, object]:
-    """Compute unweighted, Major-22, and population-weighted evaluation metrics when ground truth is present."""
+    """Compute unweighted, Major-22, and population-weighted evaluation metrics when ground truth exists."""
     y_true = df_eval[target_col].to_numpy(dtype=float)
     y_pred = df_eval["pred_imr"].to_numpy(dtype=float)
     err = np.abs(y_true - y_pred)
@@ -169,42 +142,25 @@ def run_prediction(
     round_filter: str | None = None,
     area_filter: str | None = "Total",
     target_col: str = TARGET_IMR,
-    model_type: str = "auto",
+    year: int = 2024,
+    use_state_history: bool = False,
+    model_path: Path = UNIFIED_MODEL_PATH,
 ) -> tuple[pd.DataFrame, dict[str, object] | None]:
-    """Predict IMR on any dataset CSV cleanly and evaluate if ground truth is available."""
+    """Predict canonical IMR on any dataset CSV through the ONE UnifiedIMRModel."""
+    model = load_unified_model(model_path)
     df = load_and_prepare_dataset(input_path, round_filter=round_filter, area_filter=area_filter)
-    bundle, resolved_type = _choose_bundle(df, model_type)
-
     if "area" not in df.columns:
         df["area"] = area_filter if area_filter and area_filter.lower() != "all" else "Total"
-    if "survey_year" not in df.columns:
-        if "round" in df.columns:
-            df["survey_year"] = df["round"].map(ROUND_YEAR_MAP).fillna(2023.5)
-        else:
-            df["survey_year"] = 2023.5
 
-    df_feat = add_engineered_features(df, include_tfr=bool(bundle.get("include_tfr", True)))
-    for col in bundle["feature_names"]:
-        if col not in df_feat.columns:
-            df_feat[col] = np.nan
-
-    preds, lower90, upper90 = predict_with_intervals(bundle, df_feat)
-
-    id_cols = [c for c in ("state", "district", "region", "round", "area") if c in df.columns]
-    out = df[id_cols].copy()
+    out = model.predict_dataframe(df, year=year, use_state_history=use_state_history)
     if target_col in df.columns:
-        out[target_col] = pd.to_numeric(df[target_col], errors="coerce")
-    out["pred_imr"] = np.round(preds, 2)
-    out["imr_lower90"] = np.round(lower90, 2)
-    out["imr_upper90"] = np.round(upper90, 2)
-    out["risk_tier"] = [assign_risk_tier(v) for v in preds]
-    out["model_bundle"] = f"{resolved_type}:{bundle['model_name']}"
+        out[target_col] = pd.to_numeric(df[target_col], errors="coerce").to_numpy()
 
     metrics: dict[str, object] | None = None
     if target_col in out.columns and out[target_col].notna().sum() >= 2:
         eval_df = out[out[target_col].notna()].copy()
         metrics = _compute_metrics_summary(eval_df, target_col)
-        metrics["model_bundle"] = f"{resolved_type}:{bundle['model_name']}"
+        metrics["model_artifact"] = str(model_path.name)
 
     if output_path is not None:
         output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -213,35 +169,69 @@ def run_prediction(
     return out, metrics
 
 
+def _parse_years_range(spec: str) -> list[int]:
+    if "-" in spec:
+        a, b = spec.split("-", 1)
+        return list(range(int(a.strip()), int(b.strip()) + 1))
+    return [int(x.strip()) for x in spec.split(",") if x.strip()]
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Predict IMR on any NFHS-style dataset CSV (zero SRS lags needed).")
-    parser.add_argument("--input", required=True, type=Path, help="Input CSV file (long or wide NFHS-style table)")
-    parser.add_argument("--output", required=False, type=Path, default=None, help="Optional output CSV path")
-    parser.add_argument("--round", dest="round_filter", default=None, help="Optional round filter (e.g., NFHS-5)")
-    parser.add_argument("--area", dest="area_filter", default="Total", help="Area filter: Total, Rural, Urban, or all")
-    parser.add_argument("--target-col", default=TARGET_IMR, help="Optional ground-truth IMR column for evaluation")
+    parser = argparse.ArgumentParser(
+        description="Single Unified Indian IMR Predictor CLI — query any state, district, area, year (<2027), or custom CSV."
+    )
+    parser.add_argument("--state", default=None, help="Indian State/UT name or 'India' (direct query mode)")
+    parser.add_argument("--district", default=None, help="Indian District name (direct query mode)")
+    parser.add_argument("--year", type=int, default=2024, help="Prediction year (2015-2026, strictly < 2027)")
+    parser.add_argument("--years", default=None, help="Year range for trajectory query (e.g., 2018-2026)")
+    parser.add_argument("--area", dest="area_filter", default="Total", help="Area stratum: Total, Rural, Urban, or all (CSV mode)")
+    parser.add_argument("--input", type=Path, default=None, help="Optional external CSV file (long or wide health table)")
+    parser.add_argument("--output", type=Path, default=None, help="Optional output CSV path")
+    parser.add_argument("--round", dest="round_filter", default=None, help="Optional round filter for NFHS CSVs")
+    parser.add_argument("--target-col", default=TARGET_IMR, help="Optional ground-truth IMR column in CSV for evaluation")
     parser.add_argument(
-        "--model-type",
-        choices=["auto", "state", "district", "nfhs4_temporal"],
-        default="auto",
-        help="Model bundle selector (use 'nfhs4_temporal' for strict out-of-sample testing on NFHS-5)",
+        "--use-history",
+        action="store_true",
+        help="In CSV mode, fuse known Indian state rows with pre-target SRS history for maximum accuracy",
     )
     args = parser.parse_args()
 
-    out, metrics = run_prediction(
-        input_path=args.input,
-        output_path=args.output,
-        round_filter=args.round_filter,
-        area_filter=args.area_filter,
-        target_col=args.target_col,
-        model_type=args.model_type,
-    )
-    print(f"Predicted IMR for {len(out)} rows using {out['model_bundle'].iloc[0]}")
-    if metrics is not None:
-        print("=== Ground-Truth Evaluation Metrics ===")
-        print(json.dumps(metrics, indent=2))
-    else:
-        print(out.head(10).to_string(index=False))
+    if args.input is not None:
+        out, metrics = run_prediction(
+            input_path=args.input,
+            output_path=args.output,
+            round_filter=args.round_filter,
+            area_filter=args.area_filter,
+            target_col=args.target_col,
+            year=args.year,
+            use_state_history=args.use_history,
+        )
+        print(f"Predicted canonical IMR for {len(out)} rows via unified_imr_model.joblib ({out['mode_used'].iloc[0]})")
+        if metrics is not None:
+            print("=== Ground-Truth Evaluation Metrics ===")
+            print(json.dumps(metrics, indent=2))
+        else:
+            print(out.head(15).to_string(index=False))
+        return 0
+
+    if args.state is None and args.district is None:
+        parser.error("Provide either --state / --district (direct query) OR --input <file.csv>.")
+
+    model = load_unified_model(UNIFIED_MODEL_PATH)
+    if args.years is not None and args.district is None:
+        yr_list = _parse_years_range(args.years)
+        traj = model.predict_state_trajectory(args.state or "India", years=yr_list, area=args.area_filter)
+        if args.output is not None:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            traj.to_csv(args.output, index=False)
+        print(traj[["state", "area", "year", "pred_imr", "lower_90", "upper_90", "official_srs_imr", "risk_tier", "mode_used"]].to_string(index=False))
+        return 0
+
+    res = model.predict_region(state=args.state, year=args.year, area=args.area_filter, district=args.district)
+    if args.output is not None:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        pd.DataFrame([res]).to_csv(args.output, index=False)
+    print(json.dumps(res, indent=2, default=str))
     return 0
 
 

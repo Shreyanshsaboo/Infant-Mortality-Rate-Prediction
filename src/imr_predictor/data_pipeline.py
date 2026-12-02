@@ -19,6 +19,7 @@ from imr_predictor.config import (
     PROCESSED_FUSION_CSV,
     PROCESSED_STATE_CSV,
     PROCESSED_STATE_PARQUET,
+    PROCESSED_UNIFIED_PANEL_CSV,
     RAW_DISTRICT_CSV,
     RAW_STATE_CSV,
     ROUND_YEAR_MAP,
@@ -488,3 +489,174 @@ def build_multisource_fusion_panel(
         pd.concat([fusion_df, forecast_2025_df], ignore_index=True).to_csv(PROCESSED_FUSION_CSV, index=False)
 
     return fusion_df, forecast_2025_df
+
+
+def build_unified_training_panels(
+    state_panel_df: pd.DataFrame,
+    srs_panel_path: Path = SRS_PANEL_CSV,
+    save_outputs: bool = True,
+) -> dict[str, pd.DataFrame]:
+    """Build all canonical SRS-harmonized training panels (h=0 structural, h=1 dynamic, h=2 dynamic) + 2025/2026 frames.
+
+    Canonical scale rule:
+      - Every Total-stratum label is India's official annual RGI SRS IMR (2015-2024).
+      - Rural & Urban structural rows scale official annual SRS Total IMR by within-round NFHS-4/5
+        area-to-total ratios (clamped to [0.45, 1.75]), eliminating the survey-vs-SRS scale mismatch.
+      - Dynamic h=1 rows strictly use pre-target SRS lags (hy <= yr - 1).
+      - Dynamic h=2 rows strictly use 2-year-prior SRS lags (hy <= yr - 2), directly validating 2026
+        forecasts and covering all 12 smaller states/UTs whose 2023 SRS value is blank.
+    """
+    srs = pd.read_csv(srs_panel_path)
+    srs["state"] = srs["state"].map(canonicalize_state_name)
+
+    # 1. Within-round Rural/Total & Urban/Total ratios from NFHS-4 and NFHS-5
+    ru_ratios: dict[tuple[str, str, str], float] = {}
+    for rd in ("NFHS-4", "NFHS-5"):
+        sub_rd = state_panel_df[(state_panel_df["round"] == rd) & (state_panel_df["state"] != "India")]
+        t_map = sub_rd[sub_rd["area"] == "Total"].set_index("state")[TARGET_IMR].to_dict()
+        for _, r in sub_rd[sub_rd["area"].isin(["Rural", "Urban"])].iterrows():
+            st = str(r["state"])
+            tv = t_map.get(st, np.nan)
+            if pd.notna(r[TARGET_IMR]) and pd.notna(tv) and float(tv) > 0:
+                ru_ratios[(st, rd, str(r["area"]))] = float(np.clip(float(r[TARGET_IMR]) / float(tv), 0.45, 1.75))
+
+    # 2. Structural canonical panel (2015-2024, Total + Rural + Urban, zero lags)
+    struct_rows: list[dict] = []
+    for yr in range(2015, 2025):
+        rd = "NFHS-6" if yr >= 2023 else ("NFHS-5" if yr >= 2019 else "NFHS-4")
+        sub_rd = state_panel_df[(state_panel_df["round"] == rd) & (state_panel_df["state"] != "India")]
+        col = f"y{yr}"
+        for _, r in srs.iterrows():
+            st = str(r["state"])
+            if pd.isna(r[col]):
+                continue
+            base_imr = float(r[col])
+            is_major = bool(pd.notna(r["y2023"]))
+            pop_m = float(STATE_POP_MILLIONS.get(st, 1.0))
+            st_rows = sub_rd[sub_rd["state"] == st]
+            for _, nr in st_rows.iterrows():
+                area = str(nr["area"])
+                if area == "Total":
+                    y_canon = base_imr
+                else:
+                    ratio_rd = "NFHS-5" if rd == "NFHS-6" else rd
+                    ratio = ru_ratios.get((st, ratio_rd, area), np.nan)
+                    if np.isnan(ratio):
+                        continue
+                    y_canon = base_imr * ratio
+                row_dict = nr.to_dict()
+                row_dict["state"] = st
+                row_dict["area"] = area
+                row_dict["year"] = int(yr)
+                row_dict["nfhs_round"] = rd
+                row_dict["canonical_imr"] = float(y_canon)
+                row_dict["pop_m"] = pop_m
+                row_dict["is_major_22"] = is_major
+                struct_rows.append(row_dict)
+
+    structural_panel_df = (
+        pd.DataFrame(struct_rows)
+        .sort_values(["year", "state", "area"])
+        .reset_index(drop=True)
+    )
+
+    # 3. Causal Dynamic h=1 (2018-2024) and h=2 (2019-2024) panels + 2025/2026 forecast frames
+    df_tot = state_panel_df[
+        (state_panel_df["area"] == "Total") & (state_panel_df["state"] != "India")
+    ].copy()
+    nf4 = df_tot[df_tot["round"] == "NFHS-4"].set_index("state")
+    nf5 = df_tot[df_tot["round"] == "NFHS-5"].set_index("state")
+    nf6 = df_tot[df_tot["round"] == "NFHS-6"].set_index("state")
+
+    nfhs_cols = list(dict.fromkeys(FUSION_NFHS_FEATURES))
+    all_srs_yrs = list(range(2015, 2025))
+
+    def _make_dyn_row(
+        st: str,
+        yr: int,
+        horizon: int,
+        nf_tbl: pd.DataFrame,
+        hist_yrs: list[int],
+        hist_vals: list[float],
+        target_val: float,
+        is_major: bool,
+    ) -> dict:
+        lag_feats = _compute_causal_lag_features(hist_yrs, hist_vals, yr)
+        pop_m = float(STATE_POP_MILLIONS.get(st, 1.0))
+        tfr_col = "Total fertility rate (children per woman)"
+        tfr = float(nf_tbl.loc[st, tfr_col]) if pd.notna(nf_tbl.loc[st, tfr_col]) else 2.0
+        row = {
+            "state": st,
+            "year": int(yr),
+            "horizon": int(horizon),
+            "nfhs_round": "NFHS-6" if yr >= 2023 else ("NFHS-5" if yr >= 2019 else "NFHS-4"),
+            **lag_feats,
+            "target_imr": target_val,
+            "pop_m": pop_m,
+            "births_w": pop_m * max(tfr, 1.0),
+            "is_major_22": bool(is_major),
+        }
+        for col in nfhs_cols:
+            row[col] = float(nf_tbl.loc[st, col]) if col in nf_tbl.columns and pd.notna(nf_tbl.loc[st, col]) else np.nan
+        return row
+
+    h1_rows: list[dict] = []
+    h2_rows: list[dict] = []
+    for yr in range(2018, 2025):
+        nf_tbl = nf6 if yr >= 2023 else (nf5 if yr >= 2019 else nf4)
+        c_tgt = f"y{yr}"
+        for _, r in srs.iterrows():
+            st = str(r["state"])
+            if st not in nf_tbl.index or pd.isna(r[c_tgt]):
+                continue
+            is_major = bool(pd.notna(r["y2023"]))
+            tgt_val = float(r[c_tgt])
+
+            # h=1 strictly pre-target lags (hy <= yr - 1)
+            hy1 = [hy for hy in all_srs_yrs if hy <= yr - 1 and pd.notna(r[f"y{hy}"])]
+            hv1 = [float(r[f"y{hy}"]) for hy in hy1]
+            if len(hy1) >= 2 and hy1[-1] >= yr - 1:
+                h1_rows.append(_make_dyn_row(st, yr, 1, nf_tbl, hy1, hv1, tgt_val, is_major))
+
+            # h=2 strictly 2-year-prior lags (hy <= yr - 2, starting from 2019)
+            if yr >= 2019:
+                hy2 = [hy for hy in all_srs_yrs if hy <= yr - 2 and pd.notna(r[f"y{hy}"])]
+                hv2 = [float(r[f"y{hy}"]) for hy in hy2]
+                if len(hy2) >= 2 and hy2[-1] >= yr - 2:
+                    h2_rows.append(_make_dyn_row(st, yr, 2, nf_tbl, hy2, hv2, tgt_val, is_major))
+
+    h1_panel_df = pd.DataFrame(h1_rows).sort_values(["year", "state"]).reset_index(drop=True)
+    h2_panel_df = pd.DataFrame(h2_rows).sort_values(["year", "state"]).reset_index(drop=True)
+
+    # Forward 2025 (h=1) and 2026 (h=2) inference frames using NFHS-6 + strictly <= 2024 SRS history
+    f25_rows: list[dict] = []
+    f26_rows: list[dict] = []
+    for _, r in srs.iterrows():
+        st = str(r["state"])
+        if st not in nf6.index or pd.isna(r["y2024"]):
+            continue
+        hy = [y for y in all_srs_yrs if pd.notna(r[f"y{y}"])]
+        hv = [float(r[f"y{y}"]) for y in hy]
+        is_major = bool(pd.notna(r["y2023"]))
+        f25_rows.append(_make_dyn_row(st, 2025, 1, nf6, hy, hv, float(np.nan), is_major))
+        f26_rows.append(_make_dyn_row(st, 2026, 2, nf6, hy, hv, float(np.nan), is_major))
+
+    forecast_2025_df = pd.DataFrame(f25_rows).sort_values("state").reset_index(drop=True)
+    forecast_2026_df = pd.DataFrame(f26_rows).sort_values("state").reset_index(drop=True)
+
+    if save_outputs:
+        PROCESSED_UNIFIED_PANEL_CSV.parent.mkdir(parents=True, exist_ok=True)
+        pd.concat([h1_panel_df, forecast_2025_df, forecast_2026_df], ignore_index=True).to_csv(
+            PROCESSED_UNIFIED_PANEL_CSV, index=False
+        )
+        pd.concat([h1_panel_df.drop(columns=["horizon"]), forecast_2025_df.drop(columns=["horizon"])], ignore_index=True).to_csv(
+            PROCESSED_FUSION_CSV, index=False
+        )
+
+    return {
+        "structural_panel_df": structural_panel_df,
+        "h1_panel_df": h1_panel_df,
+        "h2_panel_df": h2_panel_df,
+        "forecast_2025_df": forecast_2025_df,
+        "forecast_2026_df": forecast_2026_df,
+    }

@@ -25,6 +25,11 @@ PROCESSED_STATE_PARQUET = DATA_PROCESSED_DIR / "state_panel_nfhs3_to_6.parquet"
 PROCESSED_DISTRICT_NFHS6_CSV = DATA_PROCESSED_DIR / "district_nfhs6_wide.csv"
 PROCESSED_DISTRICT_NFHS5_CSV = DATA_PROCESSED_DIR / "district_nfhs5_wide.csv"
 PROCESSED_FUSION_CSV = DATA_PROCESSED_DIR / "multisource_fusion_panel_2018_2025.csv"
+PROCESSED_UNIFIED_PANEL_CSV = DATA_PROCESSED_DIR / "unified_canonical_panel_2015_2026.csv"
+UNIFIED_MODEL_PATH = MODELS_DIR / "unified_imr_model.joblib"
+
+MIN_SUPPORTED_YEAR = 2015
+MAX_SUPPORTED_YEAR = 2026  # Strictly < 2027 verified prediction horizon
 
 TARGET_IMR = "Infant mortality rate (per 1000)"
 TARGET_U5MR = "Under-five mortality rate (per 1000)"
@@ -414,3 +419,5 @@ FUSION_NFHS_FEATURES: list[str] = [
 ]
 
 FUSION_CORE_FEATURES: list[str] = FUSION_LAG_FEATURES + FUSION_NFHS_FEATURES
+
+ALL_INDIA_STATES_36: list[str] = sorted(STATE_POP_MILLIONS.keys())

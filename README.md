@@ -1,52 +1,49 @@
-# NFHS-6 Infant Mortality Rate (IMR) Predictor & Policy Analytics Platform
+# Unified Indian Infant Mortality Rate (IMR) Prediction Platform (2015–2026)
 
-A ground-up, leakage-free machine learning and interactive policy analytics platform built on India's newly released **National Family Health Survey-6 (NFHS-6, 2023–24)** state and district datasets combined with official **Sample Registration System (SRS 2015–2024)** vital registration statistics.
-
-## Why This Project Exists
-
-In the official **NFHS-6 (2023–24)** national, state/UT, and district fact sheets (released May 29, 2026 by MoHFW / IIPS Mumbai), direct child mortality headline indicators—including **Infant Mortality Rate (IMR)** and **Under-Five Mortality Rate (U5MR)**—were omitted from the published fact-sheet tables, while 50+ maternal care, immunization, child nutrition, fertility, and socio-demographic indicators were released.
-
-Following the **UN-IGME / WHO multi-source estimation paradigm**, this platform implements a **Dual-Track ML Architecture**:
-1. **Track 2 — General-Purpose Pure-NFHS Structural ML + `predict_dataset.py` (`Zero SRS`, `Zero Lags` — Works on Any NFHS-Style Dataset)**: Learns across **56 shift-free harmonized NFHS-4/5 indicators + 10 domain composite indices + 2 strata flags (68 features)** to predict unpublished NFHS-6 IMR & U5MR across 35 States/UTs (*Manipur excluded*), estimate **714 district IMRs**, and power live Shapley policy simulations and universal CSV prediction via `scripts/predict_dataset.py`.
-2. **Track 1 — Multi-Source NFHS-6 + Pre-Target SRS Dynamic Forecaster**: Fuses NFHS covariates with 14 strictly pre-target official SRS IMR vital registration lags & Theil-Sen trajectory features (`2015–2023 → unseen 2024`, selected strictly by causal `<= 2023` rolling CV).
+A leakage-free, **single-model** epidemiological machine-learning platform predicting **India's Infant Mortality Rate (IMR, deaths per 1,000 live births)** across **all 36 Indian States/UTs + All-India**, **all 714 districts**, **Total / Rural / Urban strata**, **any year strictly before 2027 (`2015–2026`)**, **live policy "what-if" interventions**, and **arbitrary external health CSVs** — all unified onto **ONE canonical IMR scale** (**India's official annual RGI SRS-harmonized vital-registration scale**) inside **ONE serialized model artifact (`outputs/models/unified_imr_model.joblib`)**.
 
 ---
 
-## Key Verified Accuracy Metrics
+## Why One Unified Model?
 
-### Pure-NFHS Structural Model (`PureNFHS_SuperEnsemble`) — Tested Directly on Untouched NFHS-5 IMR (Zero SRS / Zero Lags)
-Trained strictly on **NFHS-4**, tested forward on **NFHS-5 (`2019–21`) IMR** (`predict_dataset.py --round NFHS-5 --model-type nfhs4_temporal`):
+Official **NFHS-6 (2023–24)** fact sheets omitted direct infant and under-five mortality tables (and Manipur was not surveyed), while **NFHS-4/5** reported 5-year retrospective household survey IMR that runs ~5–12 points above India's official annual **Sample Registration System (SRS)** vital-registration IMR. Maintaining two separate models created scale contradictions (e.g., predicting `34.3` vs `44.3` for Uttar Pradesh 2024).
 
-| NFHS-5 Test Metric (`PureNFHS_SuperEnsemble`) | All 35 States/UTs | 22 Bigger States (>97% Pop.) | Population-Weighted (All 35) |
-|---|---:|---:|---:|
-| **WAPE Accuracy** (`100% − Σ\|y−ŷ\|/Σy`) | **83.20%** | **89.08%** | **90.40%** |
-| **Variance Explained (`R²`)** | **78.06%** | **85.92%** | **90.68%** |
-| **Mean Absolute Error (`MAE`)** | **4.38** | **3.31** | **3.22** |
-| **Rank Accuracy (Spearman `ρ`)** | **87.74%** | **88.79%** | — |
+**`UnifiedIMRModel` eliminates that contradiction permanently:**
+- **ONE single serialized artifact**: `outputs/models/unified_imr_model.joblib`
+- **ONE canonical scale everywhere**: Official annual SRS-harmonized IMR across states, districts, Rural/Urban strata, policy simulations, and custom CSVs.
+- **Exact hierarchical reconciliation**:
+  - **All-India** is aggregated bottom-up by live-birth weights (`pop × TFR`) across all **36 States/UTs** (`23.54` vs official SRS 2024 `24.0`).
+  - **All 714 Districts** reconcile mathematically to their parent state's unified IMR (maximum state-mean reconciliation gap = **`0.0033` IMR pts**).
+  - **Policy "What-If" Simulation** starts from each state's exact unified baseline IMR (e.g., Uttar Pradesh 2024 = **`34.33`**, 0.00 baseline gap) and shifts smoothly via exact Monte-Carlo Shapley decomposition.
+- **Strict `< 2027` reliability guard**: Supports every year `2015–2026` (validated on both 1-year and 2-year out-of-time horizons) and cleanly rejects speculative multi-decade extrapolation (`year >= 2027`).
 
-- **External Unseen NFHS-6 Check vs Official SRS (2023–24)** *(34 States, zero SRS in training)*: **Pearson `r = 0.8375`**, **Spearman `ρ = 0.8033`**, **All-India NFHS-6 Predicted IMR = `28.44`**, **U5MR = `36.06`**.
-- **Pre-NFHS-5 Multi-Source LOSO Benchmark (`BayesianRidge_K12`, `NFHS-4 IMR + SRS 2015–2018 + NFHS-5 Covariates`)**: **`92.21%` Pop-Weighted WAPE (`R² = 91.61%`)** and **`88.99%` Major-22 Unweighted WAPE (`R² = 84.13%`, `MAE = 3.34`, Spearman `ρ = 91.67%`)** vs unchanged NFHS-4 baseline (`80.63%` WAPE, `45.46%` `R²`).
-- **Why Pure-NFHS Caps Below 95% on Raw NFHS-5 IMR**: Measuring India's own official vital registration (`SRS 2016–2020`) against **NFHS-5 IMR** for the exact same years yields only `74.47%` WAPE / `54.01%` `R²` (`83.96%` WAPE / `67.55%` `R²` on Major-22) due to NFHS household sampling variance in tiny UTs (e.g., Lakshadweep `19 → 0.01`, Puducherry `16 → 2.92`, Tripura `27 → 37.56`). Our zero-leakage Pure-NFHS model already outperforms cross-survey SRS consistency without using mortality targets (U5MR/NNMR) as inputs.
+---
 
-### Track 1: Multi-Source Fusion Forecaster (`Ridge_K16`, Selected Strictly via Causal `2021–2023` Rolling CV)
-Trained strictly on `2018–2023` (`n = 213` total panel rows across `2018–2024`), model selected purely on `<= 2023` expanding rolling CV without peeking at 2024, and tested on completely unseen `2024` across the 22 Bigger States (>97% of India's population):
+## Verified Strictly Out-of-Time Accuracy (Untouched 2024 Holdout)
 
-| Accuracy Metric | `Ridge_K16` (Selected Winner) | `NFHS6_SRS_Fusion_Ensemble` | `LagOnly_AR2` Baseline | `Naive_Persistence` Baseline |
+Every validation split below is **100% leak-free**: model selection uses strictly pre-2024 causal rolling CV / State `GroupKFold`, `India` aggregates are excluded from all training folds, and 2024 labels are never touched during feature selection, scaling, imputation, or weighting.
+
+| Operating Regime (Inside `UnifiedIMRModel`) | Strictly Out-of-Time Split | Unweighted $R^2$ | Unweighted WAPE | Unweighted MAE | Pop-Weighted $R^2$ | Pop-Weighted WAPE | Within ±3 / ±5 IMR | 90% PI Cov |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| **1-Year-Ahead (`h=1`, `Ridge_K16`) — Major-22** *(validates 2025)* | Train `<=2023` → Untouched `2024` | **98.43%** | **96.25%** | **0.78** | **99.03%** | **97.09%** | **100.0% / 100.0%** | **100.0%** |
+| **Unified All-34 States Combined (`h=1` Maj-22 + `h=2` Small-12)** | Strictly Pre-2024 → Untouched `2024` | **93.08%** | **90.89%** | **1.58** | **98.83%** | **96.94%** | **79.4% / 91.2%** | **94.1%** |
+| **2-Year-Ahead (`h=2`, `Unified_H2_Ensemble`) — Major-22** *(validates 2026)* | Train `<=2022` → Untouched `2024` | **95.45%** | **92.93%** | **1.47** | **96.78%** | **94.33%** | **90.9% / 100.0%** | **100.0%** |
+| **2-Year-Ahead (`h=2`) — All 34 States/UTs** | Train `<=2022` → Untouched `2024` | **91.47%** | **88.30%** | — | **96.64%** | — | — | — |
+| **Zero-Lag Structural Core (`h=0`, `Unified_Structural_Ensemble`) — Major-22** *(unseen regions / CSVs / policy)* | Train `<=2022` → Untouched `2024` (0 lags) | **83.22%** | **86.81%** | **2.73** | **89.78%** | — | — | — |
+| **Zero-Lag District Core (`ElasticNet_Sqrt`, 42 features) — All 34** | Train `<=2022` → Untouched `2024` (0 lags) | **78.18%** | **79.40%** | **3.56** | **77.00%** | **84.33%** | Spearman $\rho$ = **88.8%** | — |
+| *Baseline: Lag-Only AR(2) (`h=1`, Major-22)* | Train `<=2023` → Untouched `2024` | 97.46% | 95.60% | 0.91 | 98.84% | 97.24% | 95.5% / 100.0% | — |
+| *Baseline: Naive Persistence (`h=1`, Major-22)* | Train `<=2023` → Untouched `2024` | 96.49% | 93.86% | 1.27 | 97.58% | 95.16% | 100.0% / 100.0% | — |
+| *Baseline: 2-Year Naive Persistence (`h=2`, Major-22)* | Train `<=2022` → Untouched `2024` | 73.57% | 83.33% | 3.46 | 82.57% | 86.94% | 50.0% / 81.8% | — |
+
+### Headline Unified Predictions (2024–2026)
+
+| Region | Official SRS 2024 | Unified 2024 (OOT) | Unified 2025 Forecast | Unified 2026 Forecast |
 |---|---:|---:|---:|---:|
-| **Unweighted Variance Explained (`R²`)** | **98.43%** | 98.61% | 97.46% | 96.49% |
-| **Population-Weighted `R²`** | **99.03%** | 99.12% | 98.84% | 97.58% |
-| **Unweighted WAPE Accuracy** (`100% − Σ\|y−ŷ\|/Σy`) | **96.25%** | 96.51% | 95.60% | 93.86% |
-| **Population-Weighted WAPE Accuracy** | **97.09%** | 97.20% | 97.24% | 95.16% |
-| **Within ±3 / ±5 IMR Points** | **100.00% / 100.00%** | 100.00% / 100.00% | 95.45% / 100.00% | 100.00% / 100.00% |
-| **Rank Accuracy (Spearman `ρ`)** | **98.53%** | 99.09% | 99.32% | 98.92% |
-| **Within ±1 Risk Tier** | **100.00%** | 100.00% | 100.00% | 100.00% |
-| **Mean Absolute Error (Unweighted / Pop-Wt)** | **0.78 / 0.67** | 0.72 / 0.65 | 0.91 / 0.64 | 1.27 / 1.12 |
-
-- **India 2025 Pop-Weighted Forward IMR Forecast (Track 1)**: **22.08** per 1,000 live births.
-
-### Other Track 2 Pure-NFHS Bundles
-- **State U5MR (`Huber_Lin`)**: Temporal NFHS-5 Total `R² = 79.72%`, GroupKFold Total `R² = 68.11%`.
-- **District-Compatible IMR (`ElasticNet_Sqrt`, 714 Districts, 42 overlapping indicators + indices)**: Temporal NFHS-5 Total `R² = 73.27%`, GroupKFold Total `R² = 66.14%`.
+| **All-India (Bottom-Up 36 States)** | **24.0** | **23.54** *(19.7–27.4)* | **22.73** | **22.04** |
+| **Uttar Pradesh** | **35.0** | **34.33** *(30.5–38.1)* | **33.73** | **32.66** |
+| **Madhya Pradesh** | **36.0** | **35.84** *(32.0–39.7)* | **35.16** | **34.25** |
+| **Bihar** | **23.0** | **23.96** *(20.2–27.8)* | **22.58** | **21.66** |
+| **Kerala** | **8.0** | **5.93** *(2.1–9.7)* | **7.37** | **7.19** |
 
 ---
 
@@ -56,198 +53,229 @@ Trained strictly on `2018–2023` (`n = 213` total panel rows across `2018–202
 
 ```mermaid
 flowchart TB
-    subgraph DATA["1. Data & Reference Layer"]
-        R1["nfhs_full.csv (NFHS-3..6 State/UT)"]
-        R2["all_india_nfhs6_district.csv (714 Districts)"]
-        R3["india_states.geojson (36 Geometries)"]
-        R4["srs_panel_2015_2024.csv (RGI SRS 2015-2024)"]
-        R5["srs_imr_reference.csv (External 2023-24)"]
+    subgraph DataLayer["1. Raw & Reference Data Layer (data/)"]
+        D1["nfhs_full.csv<br/>NFHS-3..6 State/UT Indicators<br/>(Total / Rural / Urban)"]
+        D2["all_india_nfhs6_district.csv<br/>714 Surveyed Districts<br/>(NFHS-5 & NFHS-6)"]
+        D3["srs_panel_2015_2024.csv<br/>Official RGI SRS Panel<br/>(34 States, 2015-2024)"]
+        D4["srs_imr_reference.csv &<br/>india_states.geojson<br/>(36 States/UTs + Manipur/India)"]
     end
 
-    subgraph PIPE["2. Data Pipeline Layer (data_pipeline.py + config.py)"]
-        P1["build_state_panel: 56 shift-free base + 10 indices + 2 strata"]
-        P2["build_district_datasets: block_id parsing + 42 prefix maps"]
-        P3["build_multisource_fusion_panel: causal 2018-2024 lags + 2025 frame"]
+    subgraph PipelineLayer["2. Canonical Data & Feature Pipeline (src/imr_predictor/data_pipeline.py)"]
+        P1["State Harmonization & Cleaning<br/>56 Shift-Free Indicators + 10 Composite Indices"]
+        P2["District Prefix Matcher &<br/>DNH UT-Total Deduplicator<br/>(714 Districts x 42 Matched Indicators)"]
+        P3["Canonical SRS-Harmonized Builder<br/>Total = Official SRS (2015-2024)<br/>Rural/Urban = SRS x NFHS Area Ratio"]
+        P4["Strictly Causal Multi-Lag Engine<br/>14 Spike-Immune Theil-Sen / EMA Features<br/>(h=1: hy <= yr-1 | h=2: hy <= yr-2)"]
     end
 
-    subgraph ML["3. Dual-Track Leakage-Free ML Engine (modeling.py)"]
-        T2["Track 2 Pure-NFHS Models (PureNFHS_SuperEnsemble, Huber_Lin, ElasticNet_Sqrt)"]
-        T1["Track 1 Causal Fusion Forecaster (Ridge_K16 via <=2023 Rolling CV)"]
-        N5B["evaluate_nfhs5_imr_test (NFHS-4->5 & Pre-NFHS-5 LOSO Benchmarks)"]
-        UQ["State-Cluster Bootstrap + Conformal 90% PIs + Monte-Carlo Shapley"]
+    subgraph UnifiedCore["3. ONE Unified Model Artifact (outputs/models/unified_imr_model.joblib)"]
+        M1["Dynamic h=1 Refiner (Ridge_K16)<br/>Validates 2024 & Forecasts 2025"]
+        M2["Dynamic h=2 Refiner (Unified_H2_Ensemble)<br/>Validates 2024 Smaller-12 & Forecasts 2026"]
+        M3["Zero-Lag Structural State Core<br/>(Unified_Structural_Ensemble, 68 Feats)<br/>2015, Ladakh, Rural/Urban, CSVs, Policy"]
+        M4["Zero-Lag District Structural Core<br/>(ElasticNet_Sqrt, 54 Feats)<br/>714-District Parent-State Reconciliation"]
+        M5["Conformal 90% PI Calibrator +<br/>Built-In 36-State & 714-District KB"]
     end
 
-    subgraph OUT["4. Outputs & Visualization (inference.py + reporting.py)"]
-        O1["outputs/models/*.joblib (5 Serialized Bundles)"]
-        O2["outputs/predictions/*.csv (States, 714 Districts, 2025 Forecasts)"]
-        O3["outputs/metrics/*.csv & evaluation_report.json"]
-        O4["outputs/figures/*.png (7 Diagnostic Charts)"]
+    subgraph DeliveryLayer["4. Unified Outputs, CLI & Interactive Dashboard"]
+        O1["outputs/predictions/<br/>unified_state_imr_2015_2026.csv<br/>nfhs6_state_imr_predictions.csv<br/>nfhs6_district_imr_estimates.csv"]
+        O2["outputs/metrics/ & figures/<br/>evaluation_report.json + 6 PNG Charts"]
+        O3["Universal CLI<br/>scripts/predict_dataset.py<br/>(--state / --district / --year / --input CSV)"]
+        O4["4-Tab Streamlit Dashboard<br/>app/streamlit_app.py<br/>Explorer, 714 Districts, Simulator, Validation"]
     end
 
-    subgraph APP["5. Delivery Interfaces"]
-        UI["app/streamlit_app.py (4-Tab Analytics & Policy Simulator)"]
-        CLI["scripts/predict_dataset.py (Universal CSV Predictor & Evaluator)"]
-    end
+    D1 --> P1 --> P3
+    D3 --> P3
+    D3 --> P4
+    D1 --> P4
+    D2 --> P2
+    D4 --> M5
 
-    R1 --> P1
-    R2 --> P2
-    P1 --> P3
-    R4 --> P3
-    P1 --> T2
-    P1 --> N5B
-    R4 --> N5B
-    P3 --> T1
-    T2 --> UQ
-    T1 --> UQ
-    UQ --> O1
-    P1 & P2 & O1 --> O2
-    R5 -. "Post-hoc external check only" .-> O3
-    N5B --> O3
-    O2 & O3 --> O4
-    R3 & O1 & O2 & O3 --> UI
-    O1 --> CLI
+    P3 --> M3
+    P3 --> M4
+    P2 --> M4
+    P4 --> M1
+    P4 --> M2
+    M1 & M2 & M3 & M4 --> M5
+
+    M5 --> O1
+    M5 --> O2
+    M5 --> O3
+    M5 --> O4
+    O1 & O2 & D4 --> O4
 ```
 
-### 2. Track 2 — General-Purpose Pure-NFHS Pipeline (Zero SRS / Zero Lags)
+### 2. Internal Routing & Hierarchical Reconciliation Inside `UnifiedIMRModel`
 
 ```mermaid
 flowchart LR
-    IN["Any NFHS-Style CSV (State, District, or Custom Tabular Data)"]
-    FE["add_engineered_features: 56 shift-free indicators + 10 domain indices + is_rural/is_urban (68 features)"]
-    WT["WeightedTargetModel (SimpleImputer median -> StandardScaler -> log1p / sqrt / linear)"]
+    Q["User / App / CLI Query<br/>(state, district, area, year, overrides, or CSV)"] --> CheckYear{"Region Query?<br/>2015 <= year <= 2026?"}
+    CheckYear -- "year >= 2027" --> Guard["Raise ValueError<br/>(Verified < 2027 Horizon Guard)"]
+    CheckYear -- "External CSV" --> CSV["predict_dataframe()<br/>State Schema -> f_struct (68 feats)<br/>Compact Schema -> f_struct_dist (54 feats)"]
+    CheckYear -- "Valid Year (2015-2026)" --> Type{"Query Granularity"}
 
-    subgraph ENS["PureNFHS_SuperEnsemble (sample_weight = log1p pop + 0.5)"]
-        M1["Ridge alpha=30 (log1p, w=0.35)"]
-        M2["Ridge alpha=30 (sqrt, w=0.20)"]
-        M3["ElasticNet a=0.08 (sqrt, w=0.25)"]
-        M4["HuberRegressor a=15 (linear, w=0.20)"]
-    end
+    Type -- "state == 'India'" --> Ind["Bottom-Up Live-Birth Aggregation<br/>sum(pop_s * TFR_s * y_hat_s) / sum(pop_s * TFR_s)<br/>Across All 36 States/UTs"]
+    Type -- "Single State/UT" --> Hist{"Pre-Target SRS Gap<br/>(hy < year, hy <= 2024)"}
+    Hist -- "gap == 1 (e.g. 2016-2024 Maj-22, 2025)" --> H1["Dynamic h=1 Refiner (Ridge_K16)<br/>2024 uses strictly <=2023 OOT weights"]
+    Hist -- "gap == 2 (e.g. 2024 Small-12, 2026)" --> H2["Dynamic h=2 Refiner (Unified_H2_Ensemble)<br/>2024 uses strictly <=2022 OOT weights"]
+    Hist -- "gap == 0 (2015, Ladakh)" --> H0["Zero-Lag Structural Core<br/>(Unified_Structural_Ensemble)"]
+    Hist -- "Manipur (Unsurveyed NFHS-6)" --> Man["SRS 2023-24 Anchored Profile (2.0)"]
 
-    VAL["Strict Validation: NFHS-4 -> Untouched NFHS-5 IMR + 5-Fold State GroupKFold"]
-    INF["Predictions + 90% Conformal/Bootstrap Intervals + Shapley Risk Drivers"]
+    H1 & H2 & H0 & Man --> Stratum{"Area == Total?"}
+    Stratum -- "Total" --> OutState["Canonical State IMR + Conformal 90% PI"]
+    Stratum -- "Rural / Urban" --> RU["Multiplicative Area Reconciliation<br/>y_hat(s, area) = y_hat(s, Total) * clip(f_struct(area)/f_struct(Total), 0.50, 1.65)"]
 
-    IN --> FE --> WT --> ENS
-    M1 & M2 & M3 & M4 --> INF
-    ENS --> VAL
+    Type -- "District (714 Districts)" --> Dist["Parent State Total IMR x<br/>Normalized District Ecological Ratio<br/>mean_{d in s}(y_hat_d) == y_hat_s (Gap <= 0.0033)"]
+    Type -- "Policy What-If" --> Pol["Unified Baseline y_hat(s, area, yr) +<br/>(f_struct(x_sim) - f_struct(x_base)) +<br/>Exact Monte-Carlo Shapley Waterfall"]
 ```
 
-### 3. Track 1 — Causal Multi-Source NFHS + SRS Dynamic Forecaster
+### 3. Strictly Leak-Free Multi-Horizon Training & Validation Pipeline
 
 ```mermaid
-flowchart LR
-    SRS["Pre-Target SRS History (y_{t-5}..y_{t-1}, strictly < year t)"]
-    TS["14 Spike-Immune Features (Lags 1-3, Median-3, EMA-3, Linear & Log Theil-Sen)"]
-    NF["16 Causal NFHS Indicators (2018->NFHS-4, 2019-22->NFHS-5, 2023-25->NFHS-6)"]
-    CV["Strictly Causal <=2023 Expanding Rolling CV Model Selection (Zero 2024 Peeking)"]
-    MOD["SelectKBest(k=16) + Birth-Weighted Ridge_K16"]
-    TEST["Untouched 2024 Backtest (98.43% R2, 96.25% WAPE, 100% Within +-3) + LOSO Split-Conformal 90% PIs"]
-    FC["Forward 2025 State & All-India IMR Forecasts"]
+flowchart TD
+    Raw["NFHS-4/5/6 + Official RGI SRS (2015-2024)<br/>(India aggregate strictly excluded from training)"] --> Split1["h=1 Dynamic Split<br/>Train <= 2023 -> Untouched 2024 (Maj-22)"]
+    Raw --> Split2["h=2 Dynamic Split<br/>Train <= 2022 -> Untouched 2024 (All-34 & Maj-22)"]
+    Raw --> Split0["h=0 Zero-Lag Structural Split<br/>Train <= 2022 (Total+Rural+Urban) -> Untouched 2024 Total"]
 
-    SRS --> TS --> CV
-    NF --> CV --> MOD --> TEST --> FC
+    Split1 --> CV1["Causal Expanding-Window CV (2021-2023)<br/>Winner: Ridge_K16 (98.43% R2, 96.25% WAPE)"]
+    Split2 --> CV2["Causal 2-Yr Rolling CV (2021-2023)<br/>Winner: Unified_H2_Ensemble (95.45% R2, 92.93% WAPE)"]
+    Split0 --> CV0["5-Fold State GroupKFold (Pre-2023)<br/>Winner: Unified_Structural_Ensemble (89.78% PopWt R2)"]
+
+    CV1 --> Cal1["LOSO CV (34 States, 2018-2024)<br/>Split-Conformal q90 (h1_major, h1_all)"]
+    CV2 --> Cal2["LOSO CV (34 States, 2019-2024)<br/>Split-Conformal q90 (h2_major, h2_all)"]
+    CV0 --> Cal0["State-Cluster Bootstrap (n=25) +<br/>Conformal q90 + OOF Permutation Importance"]
+
+    Cal1 & Cal2 & Cal0 --> Export["Single Serialized Artifact:<br/>outputs/models/unified_imr_model.joblib"]
 ```
 
-### 4. Interactive Dashboard & Live Policy Simulation Flow
+### 4. Interactive Inference & Policy Simulation Sequence
 
 ```mermaid
 sequenceDiagram
-    actor User
-    participant UI as "Streamlit 4-Tab UI (streamlit_app.py)"
-    participant PIPE as "add_engineered_features (data_pipeline.py)"
-    participant MOD as "state_imr_model.joblib + inference"
+    actor User as Public Health Analyst / User
+    participant UI as Streamlit Dashboard / CLI
+    participant Model as UnifiedIMRModel (unified_imr_model.joblib)
+    participant Core as Structural Core + Shapley Engine
 
-    User->>UI: Open Dashboard (Tabs 1, 2, 3, 4)
-    UI-->>User: Tab 1: Choropleth Map & Track 1 2025 Forecasts
-    UI-->>User: Tab 2: 714-District Risk Explorer & Hotspots
-    UI-->>User: Tab 4: Benchmarks, Feature Importance, NFHS-5 IMR Test
-    User->>UI: Adjust 12 Policy Sliders in Tab 3 Simulator
-    UI->>PIPE: Recompute 10 composite domain indices from slider deltas
-    PIPE-->>UI: Updated 68-feature vector
-    UI->>MOD: predict_with_intervals + compute_local_attributions (Shapley)
-    MOD-->>UI: Delta IMR, 90% Prediction Interval, Waterfall Drivers
-    UI-->>User: Render Projected IMR & Policy Attribution Chart
+    User->>UI: Select State (e.g., Uttar Pradesh), Year (2024), Area (Total)
+    UI->>Model: predict_region("Uttar Pradesh", year=2024, area="Total")
+    Model-->>UI: 34.33 IMR (90% PI: 30.5-38.1, Official SRS: 35.0)
+    User->>UI: Move Policy Sliders (ANC 4+, Schooling, Stunting, TFR)
+    UI->>Model: simulate_policy("Uttar Pradesh", overrides, year=2024)
+    Model->>Core: Recompute 10 Composite Indices & delta = f_struct(x_sim) - f_struct(x_base)
+    Core->>Core: Monte-Carlo Shapley Attribution (exact additivity to delta)
+    Core-->>Model: Simulated IMR + Exact Waterfall Contributions
+    Model-->>UI: Updated IMR, Infant Lives Saved / 100k Births & Waterfall Chart
 ```
-
-### Architecture Component & Leakage Safeguards
-
-| Layer | Module | Core Responsibility | Leakage & Quality Safeguards |
-|---|---|---|---|
-| **Config & Schemas** | `src/imr_predictor/config.py` | 56 shift-free NFHS indicators, 10 composite indices, 42 district prefix maps, 14 Track 1 SRS lags, 12 policy levers | Excludes U5MR/NNMR mortality targets and 7 high-covariate-shift artifacts (`>1.3–6.3 SD` blood sugar/BP/bank shifts) |
-| **Data Ingestion** | `src/imr_predictor/data_pipeline.py` | Harmonized state builder (`n=357`), UT block-ID district parser (`n=714`), causal multi-source fusion panel (`n=213` + `34` 2025 rows) | Deduplicates Dadra & Nagar Haveli UT aggregate block; enforces `hy < target_yr` strictly for all SRS lags |
-| **ML Engine** | `src/imr_predictor/modeling.py` | Track 2 `PureNFHS_SuperEnsemble` / `WeightedTargetModel`, Track 1 causal CV `Ridge_K16`, NFHS-5 benchmark, bootstrap + conformal PIs, Shapley | Imputation & scaling strictly inside `Pipeline`; excludes `India` aggregate rows; `<=2023` rolling CV picks Track 1 winner with zero 2024 peeking |
-| **Inference & Reports** | `src/imr_predictor/inference.py` & `reporting.py` | Generates CSV predictions, `evaluation_report.json`, NFHS-5 benchmark CSVs, and 7 PNG figures | Official `srs_imr_reference.csv` strictly post-hoc for Track 2 external validation |
-| **Delivery** | `scripts/predict_dataset.py` & `app/streamlit_app.py` | Universal any-CSV IMR CLI predictor/evaluator + 4-tab Streamlit/Plotly dashboard & Policy Simulator | Auto-detects long vs. wide CSVs, imputes missing indicators, recomputes composite indices live |
 
 ---
 
-## Project Structure
+## Quickstart & Usage
+
+### 1. Install Dependencies
+```bash
+pip install -r requirements.txt
+```
+
+### 2. Re-Run the Full Unified Pipeline (Data → Training → Validation → Predictions → 6 Figures)
+```bash
+PYTHONPATH=src python3 scripts/run_pipeline.py
+```
+
+### 3. Query ANY State, District, Area, Year (`2015–2026`), or Custom CSV via CLI
+```bash
+# Single state & year (< 2027)
+PYTHONPATH=src python3 scripts/predict_dataset.py --state "Uttar Pradesh" --year 2024
+
+# 2026 forward forecast for Kerala
+PYTHONPATH=src python3 scripts/predict_dataset.py --state "Kerala" --year 2026
+
+# Rural stratum forecast for Bihar 2025
+PYTHONPATH=src python3 scripts/predict_dataset.py --state "Bihar" --year 2025 --area Rural
+
+# Full historical + forecast trajectory (2015-2026)
+PYTHONPATH=src python3 scripts/predict_dataset.py --state "Uttar Pradesh" --years 2018-2026
+
+# Any of the 714 Indian districts (reconciled to parent state)
+PYTHONPATH=src python3 scripts/predict_dataset.py --state "Uttar Pradesh" --district "Lucknow" --year 2024
+
+# Predict on any external health CSV (long or wide, full or partial columns)
+PYTHONPATH=src python3 scripts/predict_dataset.py --input your_health_data.csv --output predictions.csv
+```
+
+### 4. Launch the 4-Tab Interactive Streamlit Dashboard
+```bash
+streamlit run app/streamlit_app.py
+```
+
+### 5. Run the Automated Test Suite
+```bash
+PYTHONPATH=src pytest -v tests
+```
+
+---
+
+## Repository Structure
 
 ```text
-ml-1/
 ├── app/
-│   └── streamlit_app.py              # 4-tab Streamlit + Plotly dashboard & Policy Simulator
+│   └── streamlit_app.py                      # 4-tab unified interactive dashboard (Explorer, 714 Districts, Simulator, Validation)
 ├── data/
-│   ├── raw/                          # NFHS-3..6 state CSV, GeoJSON, NFHS-6 district CSV
-│   ├── processed/                    # State panel, wide district tables, multi-source fusion panel
-│   └── reference/                    # srs_imr_reference.csv & srs_panel_2015_2024.csv
+│   ├── raw/
+│   │   ├── nfhs_full.csv                     # Harmonized NFHS-3..6 state/UT factsheets
+│   │   ├── all_india_nfhs6_district.csv      # NFHS-5 & NFHS-6 district factsheets (714 districts)
+│   │   └── india_states.geojson              # 36 Indian States/UTs map polygons
+│   ├── reference/
+│   │   ├── srs_panel_2015_2024.csv           # Official RGI SRS annual IMR panel (34 states, 2015-2024)
+│   │   └── srs_imr_reference.csv             # Official SRS 2023-24 reference (36 rows incl. India & Manipur)
+│   └── processed/                            # Auto-generated tidy state, district, and unified causal panels
 ├── outputs/
-│   ├── figures/                      # 7 publication-grade PNG diagnostics & backtest charts
-│   ├── metrics/                      # evaluation_report.json, NFHS-5 benchmarks, model comparisons, PD curves
-│   ├── models/                       # fusion_imr_model, state_imr_model, state_imr_nfhs4_temporal_model, state_u5mr_model, district_imr_model
-│   └── predictions/                  # nfhs6_fusion_imr_forecasts.csv, nfhs6_state_imr_predictions.csv, nfhs6_district_imr_estimates.csv
+│   ├── models/
+│   │   └── unified_imr_model.joblib          # ONE single unified production model for all of India (2015-2026)
+│   ├── predictions/
+│   │   ├── unified_state_imr_2015_2026.csv   # All 36 States/UTs + India across 2015-2026 (Total + 2024-26 Rural/Urban)
+│   │   ├── nfhs6_state_imr_predictions.csv   # 2024/2025/2026 state summary + Shapley drivers + 56 NFHS-6 features
+│   │   └── nfhs6_district_imr_estimates.csv  # All 714 districts reconciled to parent state (2024-2026)
+│   ├── metrics/
+│   │   ├── evaluation_report.json            # Full leak-free validation & reconciliation report
+│   │   ├── unified_h1_model_comparison.csv   # 1-yr ahead causal CV & unseen 2024 benchmark
+│   │   ├── unified_h2_model_comparison.csv   # 2-yr ahead causal CV & unseen 2024 benchmark (validates 2026)
+│   │   ├── unified_structural_comparison.csv # 0-lag structural core GroupKFold & unseen 2024 benchmark
+│   │   ├── unified_2024_backtest_all34.csv   # Per-state untouched 2024 errors (All 34 SRS states)
+│   │   ├── unified_2024_h2_backtest_all34.csv# Per-state untouched 2024 2-yr-ahead errors (All 34 SRS states)
+│   │   ├── feature_importance.csv            # OOF permutation importance on canonical IMR
+│   │   └── partial_dependence.json           # 1D partial dependence curves for top structural predictors
+│   └── figures/                              # 6 publication-grade diagnostic & forecast PNGs
 ├── scripts/
-│   ├── download_data.py              # Fetches raw NFHS-6 datasets & writes SRS benchmark/panel CSVs
-│   ├── predict_dataset.py            # Universal CLI to predict & evaluate IMR on any NFHS-style CSV
-│   └── run_pipeline.py               # End-to-end Track 1 + Track 2 data, modeling, inference & figure pipeline
+│   ├── run_pipeline.py                       # End-to-end unified training, validation, inference & plotting CLI
+│   └── predict_dataset.py                    # Universal single-query & external CSV prediction CLI
 ├── src/imr_predictor/
-│   ├── config.py                     # Canonical features, district prefix maps, policy levers
-│   ├── data_pipeline.py              # State, district, and causal multi-source fusion builders
-│   ├── modeling.py                   # Track 1 Fusion Forecaster + Track 2 Structural Models + Shapley
-│   ├── inference.py                  # 2025 forecasts, state/district predictions, evaluation report
-│   └── reporting.py                  # Matplotlib/Seaborn visualization suite (7 charts)
+│   ├── config.py                             # Feature specs, district prefix maps, policy levers, population weights
+│   ├── data_pipeline.py                      # Cleaning, feature engineering, canonical & multi-horizon panel builders
+│   ├── modeling.py                           # Target transforms, blenders, conformal PIs, Shapley & fusion candidates
+│   ├── unified_model.py                      # UnifiedIMRModel class, hierarchical reconciliation & unified trainer
+│   ├── inference.py                          # State trajectories (2015-2026), reconciled 714 districts & JSON reports
+│   └── reporting.py                          # 6 unified matplotlib/seaborn publication figures
 ├── tests/
-│   ├── test_pipeline.py
-│   └── test_modeling_and_inference.py
-├── pyproject.toml
+│   ├── test_pipeline.py                      # Data parsing, schema, GeoJSON & causal alignment tests
+│   └── test_modeling_and_inference.py        # Single-artifact, zero-leakage, <2027 guard, reconciliation, CLI & simulator tests
 └── requirements.txt
 ```
 
 ---
 
-## Quickstart
+## Diagnostic Figures Gallery
 
-```bash
-cd /Users/shreyanshsaboo/PROJECTS/ml-1
-
-# 1. Install dependencies (if not already present)
-pip install -r requirements.txt
-
-# 2. Download NFHS-6 datasets & build SRS reference tables (optional if data/raw is populated)
-python3 scripts/download_data.py
-
-# 3. Run full Track 1 + Track 2 pipeline
-MPLCONFIGDIR=/tmp/mplconfig OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src python3 scripts/run_pipeline.py
-
-# 4. Run automated verification suite
-MPLCONFIGDIR=/tmp/mplconfig PYTHONPATH=src pytest -v
-
-# 5. Predict IMR on ANY NFHS-style or tabular health CSV (evaluates accuracy automatically if ground-truth IMR exists)
-PYTHONPATH=src python3 scripts/predict_dataset.py --input data/raw/nfhs_full.csv --round NFHS-5 --area Total --model-type nfhs4_temporal
-
-# 6. Launch interactive Streamlit analytics & Policy Simulator
-PYTHONPATH=src streamlit run app/streamlit_app.py
-```
+- `outputs/figures/01_unified_model_accuracy_overview.png` — Unseen 2024 accuracy across `h=1`, `All-34`, `h=2`, and `h=0` vs Naive & AR(2) baselines.
+- `outputs/figures/02_unseen_2024_backtest_all34.png` — Strictly out-of-time 2024 actual vs predicted IMR across all 34 SRS states with 90% PIs.
+- `outputs/figures/03_unseen_2024_h2_validation.png` — 2-year-ahead validation (`Train <=2022 → Unseen 2024`) validating our `2026` forecast horizon.
+- `outputs/figures/04_india_state_trajectories_2015_2026.png` — All 36 States/UTs 2024 vs Official SRS & 2026 forecast rankings.
+- `outputs/figures/05_feature_importance_drivers.png` — Top 15 structural IMR predictors across India (OOF permutation importance).
+- `outputs/figures/06_district_risk_distribution.png` — Reconciled 714-district unified IMR distribution and public-health risk tiers.
 
 ---
 
-## Data Sources & Methodological Caveats
+## Data Provenance & Governance
 
-### Data Sources
-- **NFHS-3 to NFHS-6 Harmonized State/UT Compilation**: AIIMS Bhopal *NFHS India Explorer* ([`drpakhare/NFHS-6`](https://github.com/drpakhare/NFHS-6)), compiled from official IIPS/MoHFW fact sheets.
-- **NFHS-6 Provisional District-Level Dataset**: [`nabinpatra007/nfhs6-district-data-india`](https://github.com/nabinpatra007/nfhs6-district-data-india), parsed from official IIPS provisional NFHS-6 State/District Fact Sheet PDFs.
-- **Official Vital Registration (SRS Bulletins 2015–2024)**: Office of the Registrar General & Census Commissioner, India (`censusindia.gov.in`, Economic Survey `indiabudget.gov.in`, PIB, RBI).
-
-### Caveats & Limitations
-- **Omission of Direct NFHS-6 IMR**: Because IIPS omitted IMR/U5MR from NFHS-6 fact sheets, Track 2 projects IMR from NFHS health covariates while Track 1 fuses NFHS-6 covariates with strictly prior SRS vital statistics.
-- **Manipur Exclusion**: NFHS-6 fieldwork was not conducted in Manipur; Manipur is omitted from NFHS-6 predictions and left unshaded on the choropleth map.
-- **Ecological District Inference**: Official NFHS fact sheets do not publish district-level IMR or TFR. District estimates use a state-trained model over 42 overlapping indicators + composite indices and carry `data_reliability` flags (`High`/`Medium`/`Low`).
+- **NFHS-3 to NFHS-6 Harmonized State Panel:** IIPS / MoHFW NFHS fact sheets (`drpakhare/NFHS-6`, AIIMS Bhopal).
+- **NFHS-5 & NFHS-6 Provisional District Factsheets:** 714 districts across 35 surveyed States/UTs (`nabinpatra007/nfhs6-district-data-india`), with Dadra & Nagar Haveli UT-total deduplication and IIPS small-sample (`*` / parenthesised) reliability labeling.
+- **Official Annual Vital Registration Benchmarks:** Registrar General of India (RGI) Sample Registration System (SRS) Statistical Reports (`2015–2024`).
+- **Disclaimer:** District IMR values are ecologically reconciled estimates (direct district IMR is not published in NFHS fact sheets); `year >= 2027` predictions are intentionally blocked to avoid unvalidated multi-decade extrapolation.

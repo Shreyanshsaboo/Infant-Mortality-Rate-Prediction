@@ -1,4 +1,4 @@
-"""Interactive Streamlit & Plotly Analytics Dashboard for NFHS-6 IMR Prediction."""
+"""Interactive Streamlit & Plotly Dashboard for the Single Unified Indian IMR Predictor (2015-2026)."""
 
 from __future__ import annotations
 
@@ -6,32 +6,31 @@ import json
 import sys
 from pathlib import Path
 
-import joblib
 import numpy as np
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
-# Ensure src/ is importable when launched via `streamlit run app/streamlit_app.py`
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 SRC_DIR = PROJECT_ROOT / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
 from imr_predictor.config import (  # noqa: E402
+    ALL_INDIA_STATES_36,
+    MAX_SUPPORTED_YEAR,
     METRICS_DIR,
-    MODELS_DIR,
+    MIN_SUPPORTED_YEAR,
     POLICY_LEVERS,
     PREDICTIONS_DIR,
     RAW_GEOJSON,
-    ROUND_YEAR_MAP,
+    UNIFIED_MODEL_PATH,
 )
-from imr_predictor.data_pipeline import add_engineered_features  # noqa: E402
-from imr_predictor.modeling import compute_local_attributions, predict_with_intervals  # noqa: E402
+from imr_predictor.unified_model import UnifiedIMRModel, load_unified_model  # noqa: E402
 
 st.set_page_config(
-    page_title="NFHS-6 Infant Mortality Rate (IMR) Predictor",
+    page_title="Unified Indian IMR Predictor (2015–2026)",
     page_icon="🩺",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -40,31 +39,27 @@ st.set_page_config(
 
 @st.cache_data
 def load_dashboard_data() -> dict:
-    state_preds = pd.read_csv(PREDICTIONS_DIR / "nfhs6_state_imr_predictions.csv")
+    traj_df = pd.read_csv(PREDICTIONS_DIR / "unified_state_imr_2015_2026.csv")
+    state_summary = pd.read_csv(PREDICTIONS_DIR / "nfhs6_state_imr_predictions.csv")
     district_preds = pd.read_csv(PREDICTIONS_DIR / "nfhs6_district_imr_estimates.csv")
-    fusion_forecasts = pd.read_csv(PREDICTIONS_DIR / "nfhs6_fusion_imr_forecasts.csv")
-    comp_df = pd.read_csv(METRICS_DIR / "model_comparison.csv")
-    temp_df = pd.read_csv(METRICS_DIR / "temporal_backtest_predictions.csv")
-    fusion_comp = pd.read_csv(METRICS_DIR / "fusion_model_comparison.csv")
-    fusion_bt24 = pd.read_csv(METRICS_DIR / "fusion_2024_backtest.csv")
-    nf5_comp_path = METRICS_DIR / "nfhs5_imr_test_comparison.csv"
-    nf5_pred_path = METRICS_DIR / "nfhs5_imr_test_predictions.csv"
-    nf5_comp = pd.read_csv(nf5_comp_path) if nf5_comp_path.exists() else pd.DataFrame()
-    nf5_preds = pd.read_csv(nf5_pred_path) if nf5_pred_path.exists() else pd.DataFrame()
+    h1_comp = pd.read_csv(METRICS_DIR / "unified_h1_model_comparison.csv")
+    h2_comp = pd.read_csv(METRICS_DIR / "unified_h2_model_comparison.csv")
+    struct_comp = pd.read_csv(METRICS_DIR / "unified_structural_comparison.csv")
+    bt_all34 = pd.read_csv(METRICS_DIR / "unified_2024_backtest_all34.csv")
+    bt_h2 = pd.read_csv(METRICS_DIR / "unified_2024_h2_backtest_all34.csv")
     imp_df = pd.read_csv(METRICS_DIR / "feature_importance.csv")
     pd_curves = json.loads((METRICS_DIR / "partial_dependence.json").read_text(encoding="utf-8"))
     report = json.loads((METRICS_DIR / "evaluation_report.json").read_text(encoding="utf-8"))
     geojson = json.loads(RAW_GEOJSON.read_text(encoding="utf-8"))
     return {
-        "state_preds": state_preds,
+        "traj_df": traj_df,
+        "state_summary": state_summary,
         "district_preds": district_preds,
-        "fusion_forecasts": fusion_forecasts,
-        "comp_df": comp_df,
-        "temp_df": temp_df,
-        "fusion_comp": fusion_comp,
-        "fusion_bt24": fusion_bt24,
-        "nf5_comp": nf5_comp,
-        "nf5_preds": nf5_preds,
+        "h1_comp": h1_comp,
+        "h2_comp": h2_comp,
+        "struct_comp": struct_comp,
+        "bt_all34": bt_all34,
+        "bt_h2": bt_h2,
         "imp_df": imp_df,
         "pd_curves": pd_curves,
         "report": report,
@@ -73,178 +68,254 @@ def load_dashboard_data() -> dict:
 
 
 @st.cache_resource
-def load_state_model_bundle() -> dict:
-    return joblib.load(MODELS_DIR / "state_imr_model.joblib")
+def get_unified_model() -> UnifiedIMRModel:
+    return load_unified_model(UNIFIED_MODEL_PATH)
 
 
-def render_overview_tab(data: dict) -> None:
-    state_preds: pd.DataFrame = data["state_preds"]
+def render_overview_tab(data: dict, model: UnifiedIMRModel) -> None:
+    traj_df: pd.DataFrame = data["traj_df"]
+    state_summary: pd.DataFrame = data["state_summary"]
     report: dict = data["report"]
     geojson: dict = data["geojson"]
 
-    summary = report["nfhs6_india_summary"]
-    india_tot = state_preds[(state_preds["state"] == "India") & (state_preds["area"] == "Total")].iloc[0]
-    states_tot = state_preds[(state_preds["state"] != "India") & (state_preds["area"] == "Total")]
-    highest_state = states_tot.sort_values("nfhs6_pred_imr", ascending=False).iloc[0]
-    lowest_state = states_tot.sort_values("nfhs6_pred_imr", ascending=True).iloc[0]
+    ind = report["india_unified_summary"]
+    h1_m = report["validation_h1_unseen_2024_major22"]["winner_metrics"]
+    all34_m = report["validation_unified_unseen_2024_all34"]["metrics"]
+    h2_m = report["validation_h2_unseen_2024"]["winner_metrics"]
+    st_m = report["validation_h0_structural_zero_lag"]["state_core_metrics"]
 
+    # Top National KPI Row
     c1, c2, c3, c4, c5 = st.columns(5)
     c1.metric(
-        "All-India NFHS-6 Predicted IMR",
-        f"{summary['india_nfhs6_pred_imr']:.1f}",
-        delta=f"{summary['india_nfhs6_pred_imr'] - summary['india_nfhs5_actual_imr']:+.1f} vs NFHS-5 ({summary['india_nfhs5_actual_imr']:.1f})",
-        delta_color="inverse",
+        "All-India 2024 Unified IMR",
+        f"{ind['india_pred_2024_imr']:.1f}",
+        delta=f"Official SRS 2024: {ind['india_official_srs_2024']:.0f}",
+        delta_color="off",
     )
     c2.metric(
-        "All-India 90% Prediction Interval",
-        f"{summary['india_nfhs6_imr_lower90']:.1f} – {summary['india_nfhs6_imr_upper90']:.1f}",
-        help="State-cluster bootstrap + conformal calibrated 90% prediction interval",
+        "All-India 2025 Forecast",
+        f"{ind['india_pred_2025_imr']:.1f}",
+        delta=f"{ind['india_pred_2025_imr'] - ind['india_pred_2024_imr']:+.1f} vs 2024",
+        delta_color="inverse",
     )
     c3.metric(
-        "All-India NFHS-6 Predicted U5MR",
-        f"{summary['india_nfhs6_pred_u5mr']:.1f}",
-        delta=f"{summary['india_nfhs6_pred_u5mr'] - summary['india_nfhs5_actual_u5mr']:+.1f} vs NFHS-5 ({summary['india_nfhs5_actual_u5mr']:.1f})",
+        "All-India 2026 Forecast",
+        f"{ind['india_pred_2026_imr']:.1f}",
+        delta=f"{ind['india_pred_2026_imr'] - ind['india_pred_2024_imr']:+.1f} vs 2024",
         delta_color="inverse",
     )
     c4.metric(
-        "External SRS 2024 Benchmark",
-        f"{india_tot['srs_reference_imr']:.0f}",
-        help="Official Sample Registration System (SRS 2024) India IMR (never used in training)",
+        "1-Yr Unseen 2024 Accuracy",
+        f"R² {h1_m['unwt_r2_pct']:.1f}%",
+        delta=f"WAPE {h1_m['unwt_wape_acc_pct']:.1f}% · MAE {h1_m['unwt_mae']:.2f}",
+        delta_color="off",
     )
     c5.metric(
-        "Highest / Lowest State IMR",
-        f"{highest_state['nfhs6_pred_imr']:.1f} / {lowest_state['nfhs6_pred_imr']:.1f}",
-        delta=f"{highest_state['state']} vs {lowest_state['state']}",
+        "2-Yr Unseen 2024 Accuracy",
+        f"R² {h2_m['unwt_r2_pct']:.1f}%",
+        delta=f"Validates 2026 · WAPE {h2_m['unwt_wape_acc_pct']:.1f}%",
         delta_color="off",
     )
 
-    st.info(
-        "Note: Official NFHS-6 (2023–24) fact sheets omitted direct IMR & U5MR figures, and Manipur was not surveyed in NFHS-6. "
-        "This platform provides Track 1 (Multi-Source NFHS-6 + pre-target SRS Vital Registration Fusion) and Track 2 (Pure-NFHS Structural ML + Policy Simulator)."
+    st.success(
+        f"**ONE Unified Model (`unified_imr_model.joblib`, Canonical Annual SRS-Harmonized IMR Scale, 2015–2026):** "
+        f"Unseen 2024 Major-22 **R² = {h1_m['unwt_r2_pct']:.2f}%** (`WAPE = {h1_m['unwt_wape_acc_pct']:.2f}%`, `PopWt R² = {h1_m['popwt_r2_pct']:.2f}%`) · "
+        f"All-34 States Combined **R² = {all34_m['unwt_r2_pct']:.2f}%** (`PopWt R² = {all34_m['popwt_r2_pct']:.2f}%`) · "
+        f"2-Year Horizon (2026) **R² = {h2_m['unwt_r2_pct']:.2f}%** · "
+        f"Zero-Lag Unseen Regions **PopWt R² = {st_m['oot2024_maj22_popwt_r2_pct']:.2f}%** · "
+        f"Zero scale gap across all 36 States/UTs & 714 reconciled Districts."
     )
 
-    t1 = report.get("track1_fusion_forecaster")
-    if t1:
-        oot = t1["out_of_time_2024_major22"]
-        st.success(
-            f"**Track 1 Multi-Source Fusion Accuracy (`{t1['model_name']}`, selected via strictly causal `<=2023` rolling CV, tested on unseen 2024):** "
-            f"Unweighted **`R² = {oot['unwt_r2_pct']:.2f}%`** · Pop-Weighted **`R² = {oot['popwt_r2_pct']:.2f}%`** · "
-            f"Unweighted **WAPE = {oot['unwt_wape_acc_pct']:.2f}%** (`MAE = {oot['unwt_mae']:.2f}`) · "
-            f"Pop-Weighted **WAPE = {oot['popwt_wape_acc_pct']:.2f}%** (`MAE = {oot['popwt_mae']:.2f}`) · "
-            f"Within ±3 / ±5 IMR = **{oot['within_3_pct']:.1f}% / {oot['within_5_pct']:.1f}%** · "
-            f"India 2025 Pop-Weighted Forecast = **{t1['india_pop_weighted_2025_forecast']:.1f}**"
+    # Interactive Live Query Card: ANY State/UT + ANY Year (2015-2026) + Area
+    st.subheader("Instant Unified IMR Query — Any Indian State/UT & Any Year Before 2027 (2015–2026)")
+    q1, q2, q3 = st.columns([1.4, 1.0, 1.0])
+    with q1:
+        q_state = st.selectbox(
+            "Select State / UT (or All-India)",
+            ["India"] + list(ALL_INDIA_STATES_36),
+            index=(["India"] + list(ALL_INDIA_STATES_36)).index("Uttar Pradesh"),
+            key="q_state",
         )
-        with st.expander("Track 1: 2025 Forward IMR Forecasts & Unseen 2024 Validation (34 States)", expanded=False):
-            ff = data["fusion_forecasts"]
-            st.dataframe(ff, use_container_width=True, hide_index=True)
-            st.download_button(
-                "Download Track 1 2025 Forecasts CSV",
-                data=ff.to_csv(index=False).encode("utf-8"),
-                file_name="nfhs6_fusion_imr_forecasts.csv",
-                mime="text/csv",
+    with q2:
+        q_year = st.slider(
+            "Select Year (< 2027)",
+            min_value=MIN_SUPPORTED_YEAR,
+            max_value=MAX_SUPPORTED_YEAR,
+            value=2024,
+            step=1,
+            key="q_year",
+        )
+    with q3:
+        q_area = st.selectbox("Area Stratum", ["Total", "Rural", "Urban"], index=0, key="q_area")
+
+    res = model.predict_region(state=q_state, year=q_year, area=q_area)
+    state_traj = model.predict_state_trajectory(q_state, years=range(MIN_SUPPORTED_YEAR, MAX_SUPPORTED_YEAR + 1), area=q_area)
+
+    m_col, chart_col = st.columns([0.9, 1.5])
+    with m_col:
+        st.metric(
+            f"{q_state} ({q_area}) — {q_year} Unified IMR",
+            f"{res['pred_imr']:.2f} per 1,000 live births",
+            delta=f"90% PI: {res['lower_90']:.1f} – {res['upper_90']:.1f}",
+            delta_color="off",
+        )
+        if pd.notna(res.get("official_srs_imr")):
+            diff = res["pred_imr"] - float(res["official_srs_imr"])
+            st.metric(
+                f"Official RGI SRS {q_year} Actual",
+                f"{float(res['official_srs_imr']):.1f}",
+                delta=f"Model Error: {diff:+.2f} IMR pts",
+                delta_color="off",
             )
+        st.caption(
+            f"**Risk Tier:** {res['risk_tier']}  \n"
+            f"**NFHS Health Profile Used:** {res['nfhs_round_used']}  \n"
+            f"**Unified Engine Regime:** {res['mode_used']}"
+        )
 
-    ctrl1, ctrl2 = st.columns([1, 2])
-    with ctrl1:
-        area_choice = st.selectbox("Select Area Stratum", ["Total", "Rural", "Urban"], index=0, key="ov_area")
-    with ctrl2:
-        metric_options = {
-            "NFHS-6 Predicted IMR": "nfhs6_pred_imr",
-            "NFHS-5 Actual IMR": "nfhs5_actual_imr",
-            "IMR Change (NFHS-6 Pred - NFHS-5)": "imr_change_vs_nfhs5",
-            "NFHS-6 Predicted U5MR": "nfhs6_pred_u5mr",
-        }
-        metric_label = st.selectbox("Choropleth & Ranking Metric", list(metric_options.keys()), index=0, key="ov_metric")
-        metric_col = metric_options[metric_label]
+    with chart_col:
+        fig_tr = go.Figure()
+        fig_tr.add_trace(
+            go.Scatter(
+                x=list(state_traj["year"]) + list(state_traj["year"])[::-1],
+                y=list(state_traj["upper_90"]) + list(state_traj["lower_90"])[::-1],
+                fill="toself",
+                fillcolor="rgba(13, 110, 253, 0.14)",
+                line=dict(color="rgba(255,255,255,0)"),
+                name="90% Prediction Interval",
+            )
+        )
+        fig_tr.add_trace(
+            go.Scatter(
+                x=state_traj["year"],
+                y=state_traj["pred_imr"],
+                mode="lines+markers",
+                name="Unified Model Prediction (2015–2026)",
+                line=dict(color="#0d6efd", width=2.8),
+                marker=dict(size=7),
+            )
+        )
+        srs_pts = state_traj[state_traj["official_srs_imr"].notna()]
+        if not srs_pts.empty:
+            fig_tr.add_trace(
+                go.Scatter(
+                    x=srs_pts["year"],
+                    y=srs_pts["official_srs_imr"],
+                    mode="markers",
+                    name="Official RGI SRS Actual",
+                    marker=dict(color="#dc3545", size=9, symbol="diamond"),
+                )
+            )
+        fig_tr.add_vline(x=q_year, line_dash="dash", line_color="#198754", annotation_text=f"Selected: {q_year}")
+        fig_tr.update_layout(
+            title=f"{q_state} ({q_area}) Unified IMR Trajectory (2015–2026)",
+            xaxis_title="Year",
+            yaxis_title="IMR (deaths per 1,000 live births)",
+            height=330,
+            margin=dict(l=10, r=10, t=35, b=20),
+            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
+        )
+        st.plotly_chart(fig_tr, use_container_width=True)
 
-    sub = state_preds[(state_preds["area"] == area_choice) & (state_preds["state"] != "India")].copy()
+    st.divider()
+
+    # Interactive India Map & State Ranking for any chosen year
+    mc1, mc2 = st.columns([1.0, 1.0])
+    with mc1:
+        map_year = st.selectbox("Choropleth & Ranking Year", list(range(MAX_SUPPORTED_YEAR, MIN_SUPPORTED_YEAR - 1, -1)), index=2, key="map_yr")
+    with mc2:
+        map_area = st.selectbox("Choropleth Area Stratum", ["Total", "Rural", "Urban"], index=0, key="map_area")
+
+    if map_area == "Total" or map_year >= 2024:
+        map_df = traj_df[(traj_df["year"] == map_year) & (traj_df["area"] == map_area) & (traj_df["state"] != "India")].copy()
+    else:
+        map_df = model.predict_all_states(years=[map_year], areas=(map_area,), include_india=False)
 
     col_map, col_rank = st.columns([1.1, 1.0])
     with col_map:
-        st.subheader(f"India State/UT Map — {metric_label} ({area_choice})")
-        color_scale = "RdBu_r" if metric_col == "imr_change_vs_nfhs5" else "YlOrRd"
-        midpoint = 0.0 if metric_col == "imr_change_vs_nfhs5" else None
+        st.subheader(f"All 36 States/UTs Map — {map_year} Unified IMR ({map_area})")
         fig_map = px.choropleth(
-            sub,
+            map_df,
             geojson=geojson,
             locations="state",
             featureidkey="properties.state",
-            color=metric_col,
-            color_continuous_scale=color_scale,
-            color_continuous_midpoint=midpoint,
+            color="pred_imr",
+            color_continuous_scale="YlOrRd",
             hover_name="state",
             hover_data={
-                "nfhs6_pred_imr": ":.1f",
-                "nfhs6_imr_lower90": ":.1f",
-                "nfhs6_imr_upper90": ":.1f",
-                "nfhs5_actual_imr": ":.1f",
-                "imr_change_vs_nfhs5": ":+.1f",
-                "top_risk_driver_1": True,
+                "pred_imr": ":.2f",
+                "lower_90": ":.1f",
+                "upper_90": ":.1f",
+                "official_srs_imr": ":.1f",
+                "risk_tier": True,
             },
+            labels={"pred_imr": f"Unified IMR ({map_year})"},
         )
         fig_map.update_geos(fitbounds="locations", visible=False)
         fig_map.update_layout(margin=dict(l=0, r=0, t=10, b=0), height=540)
         st.plotly_chart(fig_map, use_container_width=True)
-        st.caption("Manipur appears unshaded because NFHS-6 field survey was not conducted in Manipur.")
 
     with col_rank:
-        st.subheader(f"NFHS-5 Actual vs NFHS-6 Predicted IMR ({area_choice})")
-        sub_sorted = sub.sort_values("nfhs6_pred_imr", ascending=True)
-        fig_bar = go.Figure()
-        fig_bar.add_trace(
-            go.Scatter(
-                x=sub_sorted["nfhs5_actual_imr"],
-                y=sub_sorted["state"],
-                mode="markers",
-                name="NFHS-5 Actual IMR",
-                marker=dict(color="#6c757d", size=8, symbol="diamond"),
-            )
+        st.subheader(f"Unified State/UT Rankings — 2024 vs 2026 ({map_area})")
+        sub_sum = state_summary[(state_summary["area"] == map_area) & (state_summary["state"] != "India")].sort_values(
+            "pred_2024_imr", ascending=True
         )
-        fig_bar.add_trace(
+        fig_rk = go.Figure()
+        fig_rk.add_trace(
             go.Scatter(
-                x=sub_sorted["nfhs6_pred_imr"],
-                y=sub_sorted["state"],
+                x=sub_sum["pred_2024_imr"],
+                y=sub_sum["state"],
                 mode="markers",
-                name="NFHS-6 Predicted IMR (90% PI)",
-                marker=dict(color="#0d6efd", size=9),
+                name="2024 Unified IMR (90% PI)",
+                marker=dict(color="#0d6efd", size=8),
                 error_x=dict(
                     type="data",
                     symmetric=False,
-                    array=np.maximum(sub_sorted["nfhs6_imr_upper90"] - sub_sorted["nfhs6_pred_imr"], 0),
-                    arrayminus=np.maximum(sub_sorted["nfhs6_pred_imr"] - sub_sorted["nfhs6_imr_lower90"], 0),
+                    array=np.maximum(sub_sum["upper90_2024"] - sub_sum["pred_2024_imr"], 0.0),
+                    arrayminus=np.maximum(sub_sum["pred_2024_imr"] - sub_sum["lower90_2024"], 0.0),
                     color="#9ec5fe",
-                    thickness=1.8,
+                    thickness=1.6,
                 ),
             )
         )
-        fig_bar.update_layout(
-            xaxis_title="Infant Mortality Rate (per 1,000 live births)",
-            yaxis=dict(tickfont=dict(size=10)),
-            height=560,
+        fig_rk.add_trace(
+            go.Scatter(
+                x=sub_sum["pred_2026_imr"],
+                y=sub_sum["state"],
+                mode="markers",
+                name="2026 Unified Forecast",
+                marker=dict(color="#198754", size=7, symbol="square"),
+            )
+        )
+        fig_rk.update_layout(
+            xaxis_title="Canonical IMR (per 1,000 live births)",
+            yaxis=dict(tickfont=dict(size=9.5)),
+            height=550,
             margin=dict(l=10, r=10, t=15, b=30),
             legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
         )
-        st.plotly_chart(fig_bar, use_container_width=True)
+        st.plotly_chart(fig_rk, use_container_width=True)
 
-    st.subheader(f"State/UT Predictions Table ({area_choice})")
-    display_cols = [
+    st.subheader(f"Unified State/UT Table — 2024, 2025 & 2026 ({map_area})")
+    show_cols = [
         "state",
-        "nfhs5_actual_imr",
-        "nfhs6_pred_imr",
-        "nfhs6_imr_lower90",
-        "nfhs6_imr_upper90",
-        "imr_change_vs_nfhs5",
-        "nfhs6_pred_u5mr",
-        "srs_reference_imr",
+        "official_srs_2024",
+        "pred_2024_imr",
+        "lower90_2024",
+        "upper90_2024",
+        "pred_2025_imr",
+        "pred_2026_imr",
+        "change_2024_to_2026",
+        "risk_tier_2024",
         "top_risk_driver_1",
         "top_protective_driver",
     ]
-    tbl = state_preds[state_preds["area"] == area_choice][display_cols].sort_values("nfhs6_pred_imr", ascending=False)
+    tbl = state_summary[state_summary["area"] == map_area][show_cols].sort_values("pred_2024_imr", ascending=False)
     st.dataframe(tbl, use_container_width=True, hide_index=True)
     st.download_button(
-        "Download State Predictions CSV",
-        data=tbl.to_csv(index=False).encode("utf-8"),
-        file_name=f"nfhs6_state_imr_predictions_{area_choice.lower()}.csv",
+        "Download Unified State Predictions CSV (2015–2026)",
+        data=traj_df.to_csv(index=False).encode("utf-8"),
+        file_name="unified_state_imr_2015_2026.csv",
         mime="text/csv",
     )
 
@@ -252,19 +323,23 @@ def render_overview_tab(data: dict) -> None:
 def render_district_tab(data: dict) -> None:
     ddf: pd.DataFrame = data["district_preds"]
 
-    st.subheader(f"District-Level NFHS-6 Risk Explorer ({len(ddf)} Surveyed Districts)")
+    st.subheader(f"714-District Unified Risk Explorer (Reconciled to Parent State IMR)")
     st.caption(
-        "District estimates apply the district-compatible model (36 harmonized indicators, excluding TFR) trained on state panels. "
-        "Small-sample districts flagged by IIPS (`*` or parenthesised estimates) are transparently labeled under Data Reliability."
+        "Every district's IMR lives on the exact same canonical SRS-harmonized IMR scale as its parent state: "
+        "within each state, district ecological ratios are normalized so the mean of all districts equals the parent state's unified IMR."
     )
 
-    f1, f2, f3, f4 = st.columns([1.2, 1.0, 1.0, 1.2])
+    f0, f1, f2, f3, f4 = st.columns([0.8, 1.2, 1.0, 0.9, 1.1])
+    with f0:
+        yr_col_map = {2024: "est_imr_2024", 2025: "est_imr_2025", 2026: "est_imr_2026"}
+        sel_yr = st.selectbox("Year", [2024, 2025, 2026], index=0, key="dist_yr")
+        imr_col = yr_col_map[sel_yr]
     with f1:
         states = ["All States/UTs"] + sorted(ddf["state"].unique().tolist())
         sel_state = st.selectbox("Filter by State/UT", states, index=0, key="dist_state")
     with f2:
         tiers = ["Critical (>=35)", "High (25-35)", "Moderate (15-25)", "Low (<15)"]
-        sel_tiers = st.multiselect("Risk Tier", tiers, default=tiers, key="dist_tier")
+        sel_tiers = st.multiselect("Risk Tier (2024)", tiers, default=tiers, key="dist_tier")
     with f3:
         rels = ["High", "Medium", "Low"]
         sel_rels = st.multiselect("Data Reliability", rels, default=rels, key="dist_rel")
@@ -279,28 +354,22 @@ def render_district_tab(data: dict) -> None:
 
     k1, k2, k3, k4 = st.columns(4)
     k1.metric("Filtered Districts", f"{len(filtered)}")
-    k2.metric(
-        "Median Estimated IMR",
-        f"{filtered['nfhs6_est_imr'].median():.1f}" if len(filtered) else "N/A",
-    )
-    k3.metric(
-        "High / Critical Districts",
-        f"{filtered['risk_tier'].isin(['High (25-35)', 'Critical (>=35)']).sum()}",
-    )
+    k2.metric(f"Median Unified IMR ({sel_yr})", f"{filtered[imr_col].median():.1f}" if len(filtered) else "N/A")
+    k3.metric("High / Critical Districts", f"{filtered['risk_tier'].isin(['High (25-35)', 'Critical (>=35)']).sum()}")
     k4.metric(
-        "Median NFHS-5 -> 6 Change",
-        f"{filtered['est_imr_change'].median():+.1f}" if filtered["est_imr_change"].notna().any() else "N/A",
+        "Median 2020 -> 2024 Change",
+        f"{filtered['change_2020_to_2024'].median():+.1f}" if filtered["change_2020_to_2024"].notna().any() else "N/A",
     )
 
     c_left, c_right = st.columns(2)
     with c_left:
-        st.markdown("**NFHS-5 vs NFHS-6 District IMR Trajectory**")
-        traj = filtered[filtered["nfhs5_est_imr"].notna()].copy()
+        st.markdown("**2020 vs Selected Year Unified District IMR Trajectory**")
+        traj = filtered[filtered["est_imr_2020"].notna()].copy()
         if not traj.empty:
             fig_traj = px.scatter(
                 traj,
-                x="nfhs5_est_imr",
-                y="nfhs6_est_imr",
+                x="est_imr_2020",
+                y=imr_col,
                 color="risk_tier",
                 color_discrete_map={
                     "Low (<15)": "#198754",
@@ -309,25 +378,25 @@ def render_district_tab(data: dict) -> None:
                     "Critical (>=35)": "#dc3545",
                 },
                 hover_name="district",
-                hover_data=["state", "est_imr_change", "top_risk_driver", "data_reliability"],
-                labels={"nfhs5_est_imr": "NFHS-5 Estimated IMR", "nfhs6_est_imr": "NFHS-6 Estimated IMR"},
+                hover_data=["state", "parent_state_2024_imr", "ecological_ratio", "top_risk_driver", "data_reliability"],
+                labels={"est_imr_2020": "Unified 2020 District IMR", imr_col: f"Unified {sel_yr} District IMR"},
             )
-            max_axis = max(traj["nfhs5_est_imr"].max(), traj["nfhs6_est_imr"].max()) * 1.05
+            max_axis = max(traj["est_imr_2020"].max(), traj[imr_col].max()) * 1.05
             fig_traj.add_shape(type="line", x0=0, y0=0, x1=max_axis, y1=max_axis, line=dict(dash="dash", color="gray"))
-            fig_traj.update_layout(height=450, margin=dict(l=10, r=10, t=20, b=20))
+            fig_traj.update_layout(height=440, margin=dict(l=10, r=10, t=20, b=20))
             st.plotly_chart(fig_traj, use_container_width=True)
         else:
-            st.warning("No districts with valid NFHS-5 comparison in current filter.")
+            st.warning("No districts with valid 2020 comparison in current filter.")
 
     with c_right:
-        st.markdown("**Top 20 Priority Intervention Districts (Highest NFHS-6 Est. IMR)**")
-        top20 = filtered.sort_values("nfhs6_est_imr", ascending=False).head(20).iloc[::-1]
+        st.markdown(f"**Top 20 Priority Intervention Districts ({sel_yr} Unified IMR)**")
+        top20 = filtered.sort_values(imr_col, ascending=False).head(20).iloc[::-1]
         if not top20.empty:
             top20 = top20.copy()
             top20["label"] = top20["district"] + " (" + top20["state"] + ")"
             fig_top = px.bar(
                 top20,
-                x="nfhs6_est_imr",
+                x=imr_col,
                 y="label",
                 orientation="h",
                 color="risk_tier",
@@ -337,64 +406,42 @@ def render_district_tab(data: dict) -> None:
                     "High (25-35)": "#fd7e14",
                     "Critical (>=35)": "#dc3545",
                 },
-                hover_data=["nfhs6_imr_lower90", "nfhs6_imr_upper90", "top_risk_driver", "data_reliability"],
-                labels={"nfhs6_est_imr": "Estimated NFHS-6 IMR", "label": ""},
+                hover_data=["parent_state_2024_imr", "ecological_ratio", "top_risk_driver", "data_reliability"],
+                labels={imr_col: f"Unified {sel_yr} District IMR", "label": ""},
             )
-            fig_top.update_layout(height=450, margin=dict(l=10, r=10, t=20, b=20), showlegend=False)
+            fig_top.update_layout(height=440, margin=dict(l=10, r=10, t=20, b=20), showlegend=False)
             st.plotly_chart(fig_top, use_container_width=True)
 
     st.dataframe(filtered, use_container_width=True, hide_index=True)
     st.download_button(
-        "Download Filtered District Estimates CSV",
+        "Download Reconciled District Estimates CSV",
         data=filtered.to_csv(index=False).encode("utf-8"),
-        file_name="nfhs6_district_imr_estimates_filtered.csv",
+        file_name="nfhs6_district_imr_estimates_unified.csv",
         mime="text/csv",
     )
 
 
-def render_simulator_tab(data: dict) -> None:
-    state_preds: pd.DataFrame = data["state_preds"]
-    bundle = load_state_model_bundle()
-
-    st.subheader("Policy 'What-If' Intervention Simulator (NFHS-6 Baseline)")
+def render_simulator_tab(data: dict, model: UnifiedIMRModel) -> None:
+    st.subheader("Live Policy 'What-If' Intervention Simulator (Unified Baseline)")
     st.markdown(
-        "Select a State/UT (or All-India) to initialize sliders with real **NFHS-6 (2023–24)** indicators, "
-        "then simulate targeted health, nutrition, or education interventions. Engineered composite indices update dynamically before scoring."
+        "Every state starts at its **exact unified canonical IMR** (zero scale contradiction). "
+        "Adjusting NFHS health, nutrition, or education sliders dynamically updates composite indices and computes the structural IMR delta + Shapley waterfall."
     )
 
-    s1, s2 = st.columns(2)
+    s1, s2, s3 = st.columns([1.3, 1.0, 0.9])
     with s1:
-        sim_state = st.selectbox("Select State / UT", ["India"] + sorted(state_preds[state_preds["state"] != "India"]["state"].unique()), index=0, key="sim_state")
+        all_states = ["India"] + list(ALL_INDIA_STATES_36)
+        sim_state = st.selectbox("Select State / UT", all_states, index=all_states.index("Uttar Pradesh"), key="sim_state")
     with s2:
-        avail_areas = state_preds[state_preds["state"] == sim_state]["area"].unique().tolist()
-        default_area_idx = avail_areas.index("Total") if "Total" in avail_areas else 0
-        sim_area = st.selectbox("Select Area Stratum", avail_areas, index=default_area_idx, key="sim_area")
+        sim_area = st.selectbox("Area Stratum", ["Total", "Rural", "Urban"], index=0, key="sim_area")
+    with s3:
+        sim_year = st.selectbox("Baseline Year", [2024, 2025, 2026], index=0, key="sim_year")
 
-    base_row = state_preds[(state_preds["state"] == sim_state) & (state_preds["area"] == sim_area)].iloc[0].copy()
+    base_df, _ = model._get_state_profile_df(sim_state, sim_year, sim_area)
+    ref_meds = model.X_ref_state.median()
 
-    # Build baseline feature dataframe compatible with trained model
-    feature_names: list[str] = bundle["feature_names"]
-    X_ref: pd.DataFrame = bundle["X_ref"]
-    ref_medians = X_ref.median()
-
-    def _prepare_row_df(row_series: pd.Series) -> pd.DataFrame:
-        df_one = pd.DataFrame([row_series.to_dict()])
-        df_one["area"] = sim_area
-        if "survey_year" in feature_names:
-            df_one["survey_year"] = ROUND_YEAR_MAP["NFHS-6"]
-        df_one = add_engineered_features(df_one, include_tfr=True)
-        for col in feature_names:
-            if col not in df_one.columns or pd.isna(df_one[col].iloc[0]):
-                df_one[col] = float(ref_medians.get(col, 0.0))
-        return df_one[feature_names]
-
-    base_X = _prepare_row_df(base_row)
-    base_pred, base_low, base_high = predict_with_intervals(bundle, base_X)
-    base_imr = float(base_pred[0])
-
-    # Render interactive sliders grouped by domain
     st.markdown("#### Adjust NFHS-6 Policy Levers")
-    sim_row = base_row.copy()
+    overrides: dict[str, float] = {}
     domains = ["Maternal Care", "Immunization", "Child Nutrition", "Socio-Demographic"]
     cols = st.columns(2)
 
@@ -403,57 +450,50 @@ def render_simulator_tab(data: dict) -> None:
             st.markdown(f"**{dom}**")
             for lever in [lv for lv in POLICY_LEVERS if lv["domain"] == dom]:
                 feat = str(lever["feature"])
-                raw_val = base_row.get(feat, np.nan)
-                cur_val = float(raw_val) if pd.notna(raw_val) else float(ref_medians[feat])
-                min_v = float(lever["min"])
-                max_v = float(lever["max"])
+                raw_val = base_df[feat].iloc[0] if feat in base_df.columns else np.nan
+                cur_val = float(raw_val) if pd.notna(raw_val) else float(ref_meds.get(feat, 50.0))
+                min_v, max_v = float(lever["min"]), float(lever["max"])
                 cur_val = float(np.clip(cur_val, min_v, max_v))
                 sim_val = st.slider(
-                    f"{lever['label']} (NFHS-6 baseline: {cur_val:.1f} {lever['unit']})",
+                    f"{lever['label']} (baseline: {cur_val:.1f} {lever['unit']})",
                     min_value=min_v,
                     max_value=max_v,
                     value=cur_val,
                     step=float(lever["step"]),
-                    key=f"slider_{sim_state}_{sim_area}_{feat}",
+                    key=f"slider_{sim_state}_{sim_area}_{sim_year}_{feat}",
                 )
-                sim_row[feat] = sim_val
+                if abs(sim_val - cur_val) > 1e-6:
+                    overrides[feat] = sim_val
 
-    sim_X = _prepare_row_df(sim_row)
-    sim_pred, sim_low, sim_high = predict_with_intervals(bundle, sim_X)
-    sim_imr = float(sim_pred[0])
-    delta_imr = sim_imr - base_imr
-    lives_saved_per_100k = max(-delta_imr, 0.0) * 100.0
+    sim_res = model.simulate_policy(sim_state, overrides=overrides, year=sim_year, area=sim_area, compute_shapley=True)
 
     st.divider()
     m1, m2, m3, m4 = st.columns(4)
-    m1.metric("Baseline NFHS-6 Predicted IMR", f"{base_imr:.2f}", help=f"90% CI: {base_low[0]:.1f}–{base_high[0]:.1f}")
+    m1.metric(
+        f"Baseline {sim_year} Unified IMR",
+        f"{sim_res['baseline_imr']:.2f}",
+        help=f"90% PI: {sim_res['baseline_lower90']:.1f}–{sim_res['baseline_upper90']:.1f}",
+    )
     m2.metric(
         "Simulated Post-Intervention IMR",
-        f"{sim_imr:.2f}",
-        delta=f"{delta_imr:+.2f} per 1,000 live births",
+        f"{sim_res['simulated_imr']:.2f}",
+        delta=f"{sim_res['delta_imr']:+.2f} per 1,000 live births",
         delta_color="inverse",
     )
-    m3.metric("Simulated 90% Prediction Interval", f"{sim_low[0]:.1f} – {sim_high[0]:.1f}")
+    m3.metric(
+        "Simulated 90% Prediction Interval",
+        f"{sim_res['simulated_lower90']:.1f} – {sim_res['simulated_upper90']:.1f}",
+    )
     m4.metric(
         "Est. Infant Lives Saved / 100k Births",
-        f"{lives_saved_per_100k:,.0f}",
+        f"{sim_res['lives_saved_per_100k']:,.0f}",
         help="Computed as max(baseline IMR - simulated IMR, 0) × 100",
     )
 
-    # Local Feature Attribution Waterfall: difference between Simulated and Baseline state
-    _, _, base_contribs = compute_local_attributions(bundle["model"], X_ref, base_X, feature_names, n_samples=40, seed=42)
-    _, _, sim_contribs = compute_local_attributions(bundle["model"], X_ref, sim_X, feature_names, n_samples=40, seed=42)
-
-    exclude_meta = {"is_rural", "is_urban", "survey_year"}
-    diff_contribs = {
-        k: sim_contribs[k] - base_contribs[k]
-        for k in feature_names
-        if k not in exclude_meta and abs(sim_contribs[k] - base_contribs[k]) > 0.02
-    }
-
-    if diff_contribs:
-        st.markdown("**Intervention Attribution Breakdown (Contribution to IMR Change)**")
-        sorted_diff = sorted(diff_contribs.items(), key=lambda kv: abs(kv[1]), reverse=True)[:10]
+    contribs = {k: v for k, v in sim_res["attributions"].items() if abs(v) > 0.02}
+    if contribs:
+        st.markdown("**Intervention Attribution Waterfall (Exact Monte-Carlo Shapley Breakdown)**")
+        sorted_diff = sorted(contribs.items(), key=lambda kv: abs(kv[1]), reverse=True)[:10]
         labels = [k for k, _ in sorted_diff]
         vals = [v for _, v in sorted_diff]
         fig_wf = go.Figure(
@@ -467,153 +507,102 @@ def render_simulator_tab(data: dict) -> None:
                 totals=dict(marker=dict(color="#0d6efd")),
             )
         )
-        fig_wf.update_layout(
-            yaxis_title="Change in IMR (per 1,000 live births)",
-            height=420,
-            margin=dict(l=10, r=10, t=20, b=60),
-        )
+        fig_wf.update_layout(yaxis_title="Change in IMR (per 1,000 live births)", height=410, margin=dict(l=10, r=10, t=20, b=60))
         st.plotly_chart(fig_wf, use_container_width=True)
     else:
-        st.info("Move any policy slider above to visualize the per-indicator IMR impact waterfall.")
+        st.info("Move any policy slider above to compute the exact Shapley IMR attribution waterfall.")
 
 
-def render_rigor_tab(data: dict) -> None:
-    comp_df: pd.DataFrame = data["comp_df"]
-    temp_df: pd.DataFrame = data["temp_df"]
-    imp_df: pd.DataFrame = data["imp_df"]
-    pd_curves: dict = data["pd_curves"]
-    state_preds: pd.DataFrame = data["state_preds"]
+def render_validation_tab(data: dict) -> None:
     report: dict = data["report"]
+    ov = report["unified_model_overview"]
+    h1_v = report["validation_h1_unseen_2024_major22"]
+    a34_v = report["validation_unified_unseen_2024_all34"]
+    h2_v = report["validation_h2_unseen_2024"]
+    h0_v = report["validation_h0_structural_zero_lag"]
 
-    win_info = report["winning_state_imr_model"]
-    srs_info = report["external_srs_benchmark_states"]
-    t1 = report.get("track1_fusion_forecaster")
+    h1_m = h1_v["winner_metrics"]
+    a34_m = a34_v["metrics"]
+    h2_m = h2_v["winner_metrics"]
+    h0_m = h0_v["state_core_metrics"]
 
-    if t1:
-        st.subheader("Track 1 — High-Accuracy Multi-Source Fusion (NFHS-6 + Pre-Target SRS Vital Statistics)")
-        oot = t1["out_of_time_2024_major22"]
-        f1, f2, f3, f4, f5 = st.columns(5)
-        f1.metric("Track 1 Winner (Causal CV)", t1["model_name"])
-        f2.metric("Unseen 2024 R² / WAPE", f"{oot['unwt_r2_pct']:.2f}% / {oot['unwt_wape_acc_pct']:.2f}%", help=f"Unweighted MAE = {oot['unwt_mae']:.2f} IMR pts")
-        f3.metric("Pop-Weighted R² / WAPE", f"{oot['popwt_r2_pct']:.2f}% / {oot['popwt_wape_acc_pct']:.2f}%", help=f"Pop-Weighted MAE = {oot['popwt_mae']:.2f} IMR pts")
-        f4.metric("Within ±3 / ±5 IMR", f"{oot['within_3_pct']:.1f}% / {oot['within_5_pct']:.1f}%", help=f"Spearman ρ = {oot['spearman_rho_pct']:.2f}%")
-        f5.metric("2024 90% PI Coverage", f"{t1['oot_2024_pi_coverage_90']:.1%}")
-
-        col_fc, col_fb = st.columns([1.15, 1.0])
-        with col_fc:
-            st.markdown("**Out-of-Time 2024 Benchmark vs Naive & AR(2) Baselines**")
-            st.dataframe(data["fusion_comp"], use_container_width=True, hide_index=True)
-        with col_fb:
-            st.markdown("**Unseen 2024 Actual vs Predicted IMR (Track 1)**")
-            bt = data["fusion_bt24"]
-            fig_bt = px.scatter(
-                bt,
-                x="actual_2024_imr",
-                y="pred_2024_imr",
-                hover_name="state",
-                hover_data=["residual", "lower_90", "upper_90"],
-                labels={"actual_2024_imr": "Official 2024 IMR", "pred_2024_imr": "Predicted 2024 IMR"},
-            )
-            m_b = max(bt["actual_2024_imr"].max(), bt["pred_2024_imr"].max()) * 1.1
-            fig_bt.add_shape(type="line", x0=0, y0=0, x1=m_b, y1=m_b, line=dict(dash="dash", color="#dc3545"))
-            fig_bt.update_layout(height=380)
-            st.plotly_chart(fig_bt, use_container_width=True)
-        st.divider()
-
-    st.subheader("Track 2 — General-Purpose Pure-NFHS Structural Model (Zero SRS / Zero Lags — Works on Any Dataset)")
-    c1, c2, c3, c4, c5 = st.columns(5)
-    c1.metric("Selected Pure-NFHS Model", win_info["model_name"])
-    c2.metric(
-        "NFHS-5 All-35 WAPE / R²",
-        f"{win_info.get('temporal_total_wape_pct', 0.0):.2f}% / {win_info['temporal_total_r2'] * 100:.2f}%",
-        help=f"MAE = {win_info['temporal_total_mae']:.2f}, RMSE = {win_info['temporal_total_rmse']:.2f}",
+    st.subheader("Unified Model Out-of-Time Validation Across Every Operating Regime (Strictly Untouched 2024)")
+    v1, v2, v3, v4 = st.columns(4)
+    v1.metric(
+        "1-Yr Horizon (Maj-22 -> 2025)",
+        f"R² {h1_m['unwt_r2_pct']:.2f}%",
+        delta=f"WAPE {h1_m['unwt_wape_acc_pct']:.2f}% · PopR² {h1_m['popwt_r2_pct']:.2f}%",
+        delta_color="off",
     )
-    c3.metric(
-        "NFHS-5 Major-22 WAPE / R²",
-        f"{win_info.get('temporal_maj22_wape_pct', 0.0):.2f}% / {win_info.get('temporal_maj22_r2_pct', 0.0):.2f}%",
+    v2.metric(
+        "All-34 States Combined (2024)",
+        f"R² {a34_m['unwt_r2_pct']:.2f}%",
+        delta=f"WAPE {a34_m['unwt_wape_acc_pct']:.2f}% · PopR² {a34_m['popwt_r2_pct']:.2f}%",
+        delta_color="off",
     )
-    c4.metric(
-        "NFHS-5 Pop-Wt WAPE / R²",
-        f"{win_info.get('temporal_popwt_wape_pct', 0.0):.2f}% / {win_info.get('temporal_popwt_r2_pct', 0.0):.2f}%",
+    v3.metric(
+        "2-Yr Horizon (Maj-22 -> 2026)",
+        f"R² {h2_m['unwt_r2_pct']:.2f}%",
+        delta=f"WAPE {h2_m['unwt_wape_acc_pct']:.2f}% · All34 R² {h2_m['all34_unwt_r2_pct']:.2f}%",
+        delta_color="off",
     )
-    c5.metric(
-        "External SRS Check (NFHS-6)",
-        f"r = {srs_info['pearson_r']:.3f}",
-        help=f"Spearman ρ = {srs_info['spearman_rho']:.3f}, 90% PI Cov = {win_info['temporal_90pct_pi_coverage']:.1%}",
+    v4.metric(
+        "0-Lag Unseen Regions (Maj-22)",
+        f"PopR² {h0_m['oot2024_maj22_popwt_r2_pct']:.2f}%",
+        delta=f"WAPE {h0_m['oot2024_maj22_wape_pct']:.2f}% · R² {h0_m['oot2024_maj22_r2_pct']:.2f}%",
+        delta_color="off",
     )
 
-    n5b = report.get("nfhs5_imr_test_benchmark")
-    if n5b and not data["nf5_comp"].empty and not data["nf5_preds"].empty:
-        st.subheader("NFHS-5 Dataset IMR Testing Benchmark (Pure-NFHS & Pre-NFHS-5 Multi-Source)")
-        nm = n5b["multisource_major22"]
-        npu = n5b["pure_nfhs_all35"]
-        n1, n2, n3, n4 = st.columns(4)
-        n1.metric("Pure-NFHS All-35 WAPE / R²", f"{npu['unwt_wape_acc_pct']:.2f}% / {npu['unwt_r2_pct']:.2f}%")
-        n2.metric("Multi-Source Pop-Wt WAPE / R²", f"{nm['popwt_wape_acc_pct']:.2f}% / {nm['popwt_r2_pct']:.2f}%")
-        n3.metric("Multi-Source Maj-22 WAPE / R²", f"{nm['unwt_wape_acc_pct']:.2f}% / {nm['unwt_r2_pct']:.2f}%")
-        n4.metric("Multi-Source Winner", n5b["multisource_winner_name"])
-
-        col_nc, col_np = st.columns([1.15, 1.0])
-        with col_nc:
-            st.dataframe(data["nf5_comp"], use_container_width=True, hide_index=True)
-        with col_np:
-            npdf = data["nf5_preds"]
-            fig_n5 = px.scatter(
-                npdf,
-                x="actual_nfhs5_imr",
-                y="multisource_pred_imr",
-                hover_name="state",
-                hover_data=["pure_nfhs_pred_imr", "nfhs4_actual_imr", "multisource_residual"],
-                labels={"actual_nfhs5_imr": "Actual NFHS-5 IMR", "multisource_pred_imr": "Predicted NFHS-5 IMR (Multi-Source)"},
-            )
-            mn5 = max(npdf["actual_nfhs5_imr"].max(), npdf["multisource_pred_imr"].max()) * 1.1
-            fig_n5.add_shape(type="line", x0=0, y0=0, x1=mn5, y1=mn5, line=dict(dash="dash", color="#dc3545"))
-            fig_n5.update_layout(height=360)
-            st.plotly_chart(fig_n5, use_container_width=True)
-
-    st.subheader("1. Multi-Model Benchmark (5-Fold State GroupKFold + Forward Temporal NFHS-4 → NFHS-5)")
-    st.dataframe(comp_df, use_container_width=True, hide_index=True)
-
-    col_t, col_s = st.columns(2)
-    with col_t:
-        st.markdown("**Temporal Backtest: Actual vs Predicted NFHS-5 IMR (Total)**")
-        t_sub = temp_df[(temp_df["model"] == win_info["model_name"]) & (temp_df["area"] == "Total")]
-        fig_t = px.scatter(
-            t_sub,
-            x="Infant mortality rate (per 1000)",
-            y="predicted",
+    c_l, c_r = st.columns(2)
+    with c_l:
+        st.markdown("**1. Untouched 2024 Backtest — All 34 SRS States (Major-22 h=1 + Smaller-12 h=2)**")
+        bt = data["bt_all34"]
+        bt_plot = bt.copy()
+        bt_plot["Group"] = np.where(bt_plot["is_major_state"], "Major-22 (h=1)", "Smaller-12 (h=2)")
+        fig_b1 = px.scatter(
+            bt_plot,
+            x="actual_2024_imr",
+            y="pred_2024_imr",
+            color="Group",
             hover_name="state",
-            hover_data=["residual"],
-            labels={
-                "Infant mortality rate (per 1000)": "Actual NFHS-5 IMR",
-                "predicted": f"Predicted NFHS-5 IMR ({win_info['model_name']})",
-            },
+            hover_data=["residual", "lower_90", "upper_90"],
+            labels={"actual_2024_imr": "Official SRS 2024 IMR", "pred_2024_imr": "Unified Predicted 2024 IMR"},
         )
-        m_val = max(t_sub["Infant mortality rate (per 1000)"].max(), t_sub["predicted"].max()) * 1.1
-        fig_t.add_shape(type="line", x0=0, y0=0, x1=m_val, y1=m_val, line=dict(dash="dash", color="#dc3545"))
-        fig_t.update_layout(height=420)
-        st.plotly_chart(fig_t, use_container_width=True)
+        m1 = max(bt["actual_2024_imr"].max(), bt["pred_2024_imr"].max()) * 1.1
+        fig_b1.add_shape(type="line", x0=0, y0=0, x1=m1, y1=m1, line=dict(dash="dash", color="#dc3545"))
+        fig_b1.update_layout(height=390)
+        st.plotly_chart(fig_b1, use_container_width=True)
 
-    with col_s:
-        st.markdown("**Post-Hoc External Check: NFHS-6 Predicted IMR vs SRS (2023–24)**")
-        srs_sub = state_preds[(state_preds["area"] == "Total") & (state_preds["state"] != "India") & (state_preds["srs_reference_imr"].notna())]
-        fig_s = px.scatter(
-            srs_sub,
-            x="srs_reference_imr",
-            y="nfhs6_pred_imr",
+    with c_r:
+        st.markdown("**2. Untouched 2024 2-Year-Ahead Backtest (Train <=2022 -> Test 2024; Validates 2026)**")
+        bt2 = data["bt_h2"].copy()
+        bt2["Group"] = np.where(bt2["is_major_state"], "Major-22", "Smaller-12")
+        fig_b2 = px.scatter(
+            bt2,
+            x="actual_2024_imr",
+            y="pred_2024_h2_imr",
+            color="Group",
             hover_name="state",
-            hover_data=["nfhs6_imr_lower90", "nfhs6_imr_upper90"],
-            labels={"srs_reference_imr": "Official SRS State IMR", "nfhs6_pred_imr": "Predicted NFHS-6 State IMR"},
+            hover_data=["srs_2022", "residual", "lower_90", "upper_90"],
+            labels={"actual_2024_imr": "Official SRS 2024 IMR", "pred_2024_h2_imr": "2-Yr Ahead Predicted 2024 IMR"},
         )
-        m_s = max(srs_sub["srs_reference_imr"].max(), srs_sub["nfhs6_pred_imr"].max()) * 1.1
-        fig_s.add_shape(type="line", x0=0, y0=0, x1=m_s, y1=m_s, line=dict(dash="dash", color="gray"))
-        fig_s.update_layout(height=420)
-        st.plotly_chart(fig_s, use_container_width=True)
+        m2 = max(bt2["actual_2024_imr"].max(), bt2["pred_2024_h2_imr"].max()) * 1.1
+        fig_b2.add_shape(type="line", x0=0, y0=0, x1=m2, y1=m2, line=dict(dash="dash", color="#dc3545"))
+        fig_b2.update_layout(height=390)
+        st.plotly_chart(fig_b2, use_container_width=True)
+
+    with st.expander("Full Model Selection Benchmark Tables (Causal CV & Unseen 2024)", expanded=False):
+        st.markdown("**1-Year-Ahead Dynamic Refiner Candidates (Causal 2021–2023 CV -> Unseen 2024)**")
+        st.dataframe(data["h1_comp"], use_container_width=True, hide_index=True)
+        st.markdown("**2-Year-Ahead Dynamic Refiner Candidates (Causal 2021–2023 CV -> Unseen 2024)**")
+        st.dataframe(data["h2_comp"], use_container_width=True, hide_index=True)
+        st.markdown("**Zero-Lag Structural Core Candidates (Pre-2023 State GroupKFold -> Unseen 2024)**")
+        st.dataframe(data["struct_comp"], use_container_width=True, hide_index=True)
 
     col_imp, col_pd = st.columns(2)
     with col_imp:
-        st.markdown("**Global Out-of-Fold Permutation Importance (Top 15)**")
-        top15 = imp_df.head(15).iloc[::-1]
+        st.markdown("**Global OOF Permutation Importance (Canonical IMR Drivers, Top 15)**")
+        top15 = data["imp_df"].head(15).iloc[::-1]
         fig_imp = px.bar(
             top15,
             x="rmse_importance_mean",
@@ -623,57 +612,62 @@ def render_rigor_tab(data: dict) -> None:
             orientation="h",
             labels={"rmse_importance_mean": "RMSE Increase on Permutation", "feature": ""},
         )
-        fig_imp.update_layout(height=480, margin=dict(l=10, r=10, t=10, b=20))
+        fig_imp.update_layout(height=470, margin=dict(l=10, r=10, t=10, b=20))
         st.plotly_chart(fig_imp, use_container_width=True)
 
     with col_pd:
-        st.markdown("**1D Partial Dependence Explorer**")
-        pd_feat = st.selectbox("Select Predictor for Partial Dependence Curve", list(pd_curves.keys()), index=0)
+        st.markdown("**1D Partial Dependence Explorer (Structural Core)**")
+        pd_curves = data["pd_curves"]
+        pd_feat = st.selectbox("Select Predictor", list(pd_curves.keys()), index=0)
         curve = pd_curves[pd_feat]
         fig_pd = px.line(
             x=curve["grid"],
             y=curve["average_imr"],
             markers=True,
-            labels={"x": pd_feat, "y": "Marginal Predicted IMR (per 1,000)"},
+            labels={"x": pd_feat, "y": "Marginal Canonical IMR (per 1,000)"},
         )
         fig_pd.update_layout(height=420)
         st.plotly_chart(fig_pd, use_container_width=True)
 
-    with st.expander("Methodology, Data Provenance & Known Limitations", expanded=True):
+    with st.expander("Unified Architecture & Leakage Hygiene", expanded=True):
         st.markdown(
-            """
-- **Why Predict NFHS-6 IMR?** Official NFHS-6 (2023–24) National, State/UT, and District fact sheets released by MoHFW/IIPS omitted direct mortality indicators (IMR, NNMR, U5MR). Track 2 learns the structural relationship between 56 shift-free harmonized maternal-child health, immunization, nutrition, fertility, empowerment, and socio-demographic indicators (+ 10 domain indices + 2 strata flags = 68 features) and IMR across **NFHS-4 (2015–16) and NFHS-5 (2019–21)**, then projects IMR onto newly released **NFHS-6** (or any NFHS-style dataset via `scripts/predict_dataset.py`).
-- **Leakage Hygiene:** `India` aggregate rows are excluded from all training and cross-validation folds. Median imputation and standardization sit strictly inside `sklearn` pipelines. Pure-NFHS selection uses forward temporal backtesting (`NFHS-4 → NFHS-5`) combined with 5-fold `GroupKFold` by `state` (zero SRS or lag features).
-- **Manipur Exclusion:** NFHS-6 field survey was not conducted in Manipur, so Manipur has no NFHS-6 prediction.
-- **District Ecological Estimation Caveat:** Official district fact sheets never report direct district IMR and omit TFR. District estimates therefore apply a state-trained district-compatible model (42 overlapping indicators + domain indices) and carry `data_reliability` flags (`High`/`Medium`/`Low`) reflecting IIPS small-sample (`*` / parenthesised) suppression.
-- **Data Sources:** Harmonized NFHS-3..6 state compilation (`drpakhare/NFHS-6`, AIIMS Bhopal), NFHS-6 provisional district compilation (`nabinpatra007/nfhs6-district-data-india`), and official SRS (2023–24) benchmarks (used strictly post-hoc).
+            f"""
+- **ONE Single Unified Model (`{ov['artifact_path']}`):** Eliminates dual-track scale contradictions by calibrating every component onto **India's official annual SRS-harmonized IMR scale** (deaths per 1,000 live births).
+- **Hierarchical Coupling:**
+  1. **Dynamic Refiners (`h=1`: `{ov['components']['dynamic_h1_refiner']}`, `h=2`: `{ov['components']['dynamic_h2_refiner']}`)** fuse 14 strictly pre-target spike-immune Theil-Sen/multi-lag SRS features with 16 NFHS-4/5/6 health indicators, covering `2016–2024` (causal), `2025` (`h=1`), and `2026` (`h=2`).
+  2. **Zero-Lag Structural Core (`{ov['components']['structural_state_core']}` + District `{ov['components']['structural_district_core']}`)** operates with zero lags for `2015`, Ladakh, unseen custom CSVs, Rural/Urban stratum multipliers, and Live Policy "What-If" deltas.
+  3. **Exact Reconciliation:** All-India is aggregated bottom-up by live-birth weights across all 36 States/UTs; all 714 districts reconcile mathematically to their parent state (max mean gap = `{ov['district_parent_state_max_mean_gap']:.4f}` IMR pts).
+- **Zero Data Leakage:** All model selections use strictly pre-2024 rolling CV / GroupKFold; 2024 predictions use strictly `<=2023` (`h=1`) and `<=2022` (`h=2`) OOT weights; `year >= 2027` is explicitly guarded against speculative extrapolation.
 """
         )
 
 
 def main() -> None:
-    st.title("🩺 NFHS-6 Infant Mortality Rate (IMR) Predictor & Policy Simulator")
-    st.caption("Built from scratch on NFHS-6 (2023–24) State & District Datasets · Leakage-Free Multi-Round ML Pipeline")
+    st.title("🩺 Unified Indian Infant Mortality Rate (IMR) Predictor (2015–2026)")
+    st.caption(
+        "ONE Single Unified Model · All 36 States/UTs · All 714 Reconciled Districts · Total/Rural/Urban · Any Year Before 2027"
+    )
 
     data = load_dashboard_data()
+    model = get_unified_model()
 
     tab1, tab2, tab3, tab4 = st.tabs(
         [
-            "🗺️ India Overview & Map",
-            "📍 District Risk Explorer (714 Districts)",
+            "🗺️ India Explorer & Any-Year Predictor (2015–2026)",
+            "📍 714-District Risk Explorer",
             "🎛️ Policy 'What-If' Simulator",
-            "🔬 Model Rigor & Explainability",
+            "🔬 Unified Model Validation & Explainability",
         ]
     )
 
     with tab1:
-        render_overview_tab(data)
+        render_overview_tab(data, model)
     with tab2:
         render_district_tab(data)
     with tab3:
-        render_simulator_tab(data)
+        render_simulator_tab(data, model)
     with tab4:
-        render_rigor_tab(data)
+        render_validation_tab(data)
 
 
 if __name__ == "__main__":
