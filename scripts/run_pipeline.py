@@ -1,4 +1,4 @@
-"""End-to-end orchestrator for the Single Unified Indian IMR Prediction Platform (2015-2026)."""
+"""End-to-end orchestrator for the Single Unified Indian IMR Platform (1971-2050)."""
 
 from __future__ import annotations
 
@@ -26,52 +26,62 @@ def main() -> int:
     district_n6, district_n5 = build_district_datasets(save_outputs=True)
     print(f"    State panel: {panel_df.shape} | Districts parsed: {len(district_n6)}")
 
-    print("2/4 Training & strictly validating ONE UnifiedIMRModel (canonical SRS-harmonized IMR scale, 2015-2026)...")
+    print("2/4 Training & strictly validating ONE UnifiedIMRModel (1971-2050, NFHS-4/5/6 + 54-yr SRS + UN IGME B3)...")
     artifacts = train_unified_imr_model(panel_df, district_n6, district_n5, save_models=True)
     h1_m = artifacts["h1_oot_2024_major22"]
     all34_m = artifacts["oot_2024_all34_combined"]
     h2_m = artifacts["h2_oot_2024_major22"]
     st_m = artifacts["struct_oot_2024_row"]
+    lh = artifacts["long_horizon_eval"]
+    lh_oot = lh["oot_2024_long_horizon_df"].set_index("horizon_years")
+    lh_ind = lh["rolling_india_54yr_df"].set_index("horizon_years")
 
     print(
         f"    [h=1 Unseen 2024 Maj-22 ({artifacts['h1_winner_name']})] "
         f"Unwt R2={h1_m['unwt_r2_pct']:.2f}% WAPE={h1_m['unwt_wape_acc_pct']:.2f}% MAE={h1_m['unwt_mae']:.2f} | "
-        f"PopWt R2={h1_m['popwt_r2_pct']:.2f}% WAPE={h1_m['popwt_wape_acc_pct']:.2f}% | Within +-3={h1_m['within_3_pct']:.1f}%"
+        f"PopWt R2={h1_m['popwt_r2_pct']:.2f}%"
     )
     print(
         f"    [Unified ALL-34 Unseen 2024] "
-        f"Unwt R2={all34_m['unwt_r2_pct']:.2f}% WAPE={all34_m['unwt_wape_acc_pct']:.2f}% MAE={all34_m['unwt_mae']:.2f} | "
-        f"PopWt R2={all34_m['popwt_r2_pct']:.2f}% WAPE={all34_m['popwt_wape_acc_pct']:.2f}%"
+        f"Unwt R2={all34_m['unwt_r2_pct']:.2f}% WAPE={all34_m['unwt_wape_acc_pct']:.2f}% | PopWt R2={all34_m['popwt_r2_pct']:.2f}%"
     )
     print(
         f"    [h=2 Unseen 2024 Maj-22 ({artifacts['h2_winner_name']}, validates 2026)] "
-        f"Unwt R2={h2_m['unwt_r2_pct']:.2f}% WAPE={h2_m['unwt_wape_acc_pct']:.2f}% MAE={h2_m['unwt_mae']:.2f} | "
-        f"All-34 R2={h2_m['all34_unwt_r2_pct']:.2f}%"
+        f"Unwt R2={h2_m['unwt_r2_pct']:.2f}% WAPE={h2_m['unwt_wape_acc_pct']:.2f}% MAE={h2_m['unwt_mae']:.2f}"
+    )
+    for h_yr in (5, 9, 10, 15, 20, 24, 25):
+        r = lh_oot.loc[h_yr]
+        print(
+            f"    [h={h_yr:2d}yr Out-of-Time ({int(r['origin_year'])}->2024)] "
+            f"Maj WAPE={r['maj_unwt_wape_pct']:.2f}% PopWAPE={r['maj_popwt_wape_pct']:.2f}% "
+            f"R2={r['maj_unwt_r2_pct']:.2f}% PopR2={r['maj_popwt_r2_pct']:.2f}% MAE={r['maj_unwt_mae']:.2f} | "
+            f"All({int(r['n_all_states'])}) WAPE={r['all_states_unwt_wape_pct']:.2f}%"
+        )
+    print(
+        f"    [All-India 54-Yr Rolling 25yr (1975-2024)] "
+        f"WAPE={lh_ind.loc[25, 'wape_acc_pct']:.2f}% R2={lh_ind.loc[25, 'r2_pct']:.2f}% MAE={lh_ind.loc[25, 'mae']:.2f}"
     )
     print(
         f"    [h=0 Zero-Lag Structural Core ({artifacts['struct_winner_name']})] "
-        f"Maj-22 R2={st_m['oot2024_maj22_r2_pct']:.2f}% WAPE={st_m['oot2024_maj22_wape_pct']:.2f}% "
-        f"PopWt R2={st_m['oot2024_maj22_popwt_r2_pct']:.2f}% | All-34 WAPE={st_m['oot2024_all34_wape_pct']:.2f}%"
+        f"Maj-22 R2={st_m['oot2024_maj22_r2_pct']:.2f}% WAPE={st_m['oot2024_maj22_wape_pct']:.2f}% PopWt R2={st_m['oot2024_maj22_popwt_r2_pct']:.2f}%"
     )
 
-    print("3/4 Generating unified 2015-2026 state trajectories, reconciled 714-district tables & evaluation report...")
+    print("3/4 Generating 80-year trajectories (1971-2050), reconciled 714-district tables & evaluation report...")
     model = artifacts["unified_model"]
-    traj_df, state_summary_df = generate_unified_state_predictions(model)
+    traj_80yr_df, state_summary_df = generate_unified_state_predictions(model)
     district_df = generate_unified_district_estimates(model)
     report = save_unified_metrics_and_reports(artifacts, state_summary_df, district_df)
     print(
-        f"    Saved {len(traj_df)} state-area-year rows (2015-2026) | "
-        f"{len(state_summary_df)} 2024-2026 summary rows | {len(district_df)} reconciled districts"
+        f"    Saved {len(traj_80yr_df)} state-area-year rows (1971-2050) | "
+        f"{len(state_summary_df)} summary rows | {len(district_df)} reconciled districts (2024-2050)"
     )
 
-    print("4/4 Generating 6 publication-grade figures...")
-    figures = generate_unified_figures(artifacts, state_summary_df, district_df)
+    print("4/4 Generating 7 publication-grade figures...")
+    figures = generate_unified_figures(artifacts, traj_80yr_df, state_summary_df, district_df)
     print(f"    Generated {len(figures)} figures.")
 
-    print("\n=== UNIFIED INDIA HEADLINE SUMMARY (ONE CANONICAL SCALE, 2015-2026) ===")
+    print("\n=== UNIFIED INDIA HEADLINE TRAJECTORY (1971 -> 2015 NFHS-4 -> 2024 -> 2050) ===")
     print(json.dumps(report["india_unified_summary"], indent=2))
-    print("\n=== UNIFIED MODEL COMPONENTS & RECONCILIATION CHECK ===")
-    print(json.dumps(report["unified_model_overview"], indent=2))
     return 0
 
 

@@ -19,17 +19,20 @@ RAW_DISTRICT_CSV = DATA_RAW_DIR / "all_india_nfhs6_district.csv"
 RAW_GEOJSON = DATA_RAW_DIR / "india_states.geojson"
 SRS_REFERENCE_CSV = DATA_REF_DIR / "srs_imr_reference.csv"
 SRS_PANEL_CSV = DATA_REF_DIR / "srs_panel_2015_2024.csv"
+SRS_HISTORICAL_CSV = DATA_REF_DIR / "srs_historical_1971_2024.csv"
+OWID_IGME_CSV = DATA_REF_DIR / "owid_un_igme_imr.csv"
 
 PROCESSED_STATE_CSV = DATA_PROCESSED_DIR / "state_panel_nfhs3_to_6.csv"
 PROCESSED_STATE_PARQUET = DATA_PROCESSED_DIR / "state_panel_nfhs3_to_6.parquet"
 PROCESSED_DISTRICT_NFHS6_CSV = DATA_PROCESSED_DIR / "district_nfhs6_wide.csv"
 PROCESSED_DISTRICT_NFHS5_CSV = DATA_PROCESSED_DIR / "district_nfhs5_wide.csv"
 PROCESSED_FUSION_CSV = DATA_PROCESSED_DIR / "multisource_fusion_panel_2018_2025.csv"
-PROCESSED_UNIFIED_PANEL_CSV = DATA_PROCESSED_DIR / "unified_canonical_panel_2015_2026.csv"
+PROCESSED_UNIFIED_PANEL_CSV = DATA_PROCESSED_DIR / "unified_canonical_panel_2015_2050.csv"
 UNIFIED_MODEL_PATH = MODELS_DIR / "unified_imr_model.joblib"
 
-MIN_SUPPORTED_YEAR = 2015
-MAX_SUPPORTED_YEAR = 2026  # Strictly < 2027 verified prediction horizon
+MIN_SUPPORTED_YEAR = 1971
+NFHS4_START_YEAR = 2015
+MAX_SUPPORTED_YEAR = 2050  # Full 80-year historical (1971-2024) + forecast (2025-2050) horizon
 
 TARGET_IMR = "Infant mortality rate (per 1000)"
 TARGET_U5MR = "Under-five mortality rate (per 1000)"

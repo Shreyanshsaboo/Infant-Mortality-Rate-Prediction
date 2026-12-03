@@ -178,12 +178,12 @@ def _parse_years_range(spec: str) -> list[int]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Single Unified Indian IMR Predictor CLI — query any state, district, area, year (<2027), or custom CSV."
+        description="Single Unified Indian IMR Predictor CLI — query any state, district, area, year (1971-2050), or custom CSV."
     )
     parser.add_argument("--state", default=None, help="Indian State/UT name or 'India' (direct query mode)")
     parser.add_argument("--district", default=None, help="Indian District name (direct query mode)")
-    parser.add_argument("--year", type=int, default=2024, help="Prediction year (2015-2026, strictly < 2027)")
-    parser.add_argument("--years", default=None, help="Year range for trajectory query (e.g., 2018-2026)")
+    parser.add_argument("--year", type=int, default=2024, help="Prediction year (1971-2050; 2015 is NFHS-4 start)")
+    parser.add_argument("--years", default=None, help="Year range for trajectory query (e.g., 2015-2050 or 1971-2050)")
     parser.add_argument("--area", dest="area_filter", default="Total", help="Area stratum: Total, Rural, Urban, or all (CSV mode)")
     parser.add_argument("--input", type=Path, default=None, help="Optional external CSV file (long or wide health table)")
     parser.add_argument("--output", type=Path, default=None, help="Optional output CSV path")

@@ -3,14 +3,16 @@
     "artifact_path": "outputs/models/unified_imr_model.joblib",
     "canonical_scale": "India Official Annual SRS-Harmonized IMR (deaths per 1,000 live births)",
     "supported_years": [
-      2015,
-      2026
+      1971,
+      2050
     ],
+    "nfhs4_start_year": 2015,
     "states_covered": 36,
     "districts_covered": 714,
     "components": {
       "dynamic_h1_refiner": "Ridge_K16",
       "dynamic_h2_refiner": "Unified_H2_Ensemble",
+      "long_horizon_engine": "UN_IGME_B3_NonParametric_Hierarchical_Convergence",
       "structural_state_core": "Unified_Structural_Ensemble",
       "structural_district_core": "ElasticNet_Sqrt"
     },
@@ -23,7 +25,17 @@
       "struct_district": 12.726,
       "dist_ecological": 3.0
     },
-    "district_parent_state_max_mean_gap": 0.0033
+    "long_horizon_log_excess_q90": {
+      "1": 0.14,
+      "2": 0.18,
+      "5": 0.254,
+      "10": 0.3537,
+      "15": 0.4241,
+      "20": 0.4549,
+      "25": 0.5348,
+      "26": 0.5455
+    },
+    "district_parent_state_max_mean_gap": 0.0025
   },
   "validation_h1_unseen_2024_major22": {
     "description": "1-Year-Ahead (Train <= 2023 -> Untouched 2024, Major-22 States; validates 2025 horizon)",
@@ -137,8 +149,8 @@
       "within_1_tier_acc_pct": 100.0
     },
     "pi_coverage_90": 0.9412,
-    "pearson_r_vs_srs_2024": 0.9695,
-    "spearman_rho_vs_srs_2024": 0.9477
+    "pearson_r_vs_srs_2024": 0.9699,
+    "spearman_rho_vs_srs_2024": 0.944
   },
   "validation_h2_unseen_2024": {
     "description": "2-Year-Ahead (Train <= 2022 -> Untouched 2024; directly validates 2026 horizon)",
@@ -187,6 +199,299 @@
       "all34_unwt_r2_pct": 63.89,
       "all34_unwt_wape_pct": 76.36,
       "all34_popwt_r2_pct": 82.28
+    }
+  },
+  "validation_long_horizon_to_2050": {
+    "description": "Strictly Out-of-Time 5-to-25-Year Historical Backtests (UN IGME B3 learned strictly <= t0; validates 2024 -> 2050)",
+    "oot_2024_by_horizon": [
+      {
+        "horizon_years": 5,
+        "origin_year": 2019,
+        "target_year": 2024,
+        "label": "2019 -> 2024 (5yr)",
+        "n_major_states": 22,
+        "n_all_states": 35,
+        "maj_unwt_wape_pct": 90.17,
+        "maj_unwt_r2_pct": 91.67,
+        "maj_unwt_mae": 2.037,
+        "maj_popwt_wape_pct": 92.35,
+        "maj_popwt_r2_pct": 94.32,
+        "maj_spearman_rho_pct": 97.85,
+        "all_states_unwt_wape_pct": 81.71,
+        "all_states_popwt_wape_pct": 92.04,
+        "naive_baseline_wape_pct": 70.55,
+        "naive_baseline_mae": 6.105
+      },
+      {
+        "horizon_years": 9,
+        "origin_year": 2015,
+        "target_year": 2024,
+        "label": "2015 -> 2024 (9yr) [NFHS-4 Start]",
+        "n_major_states": 22,
+        "n_all_states": 35,
+        "maj_unwt_wape_pct": 83.45,
+        "maj_unwt_r2_pct": 73.23,
+        "maj_unwt_mae": 3.431,
+        "maj_popwt_wape_pct": 86.32,
+        "maj_popwt_r2_pct": 81.12,
+        "maj_spearman_rho_pct": 90.43,
+        "all_states_unwt_wape_pct": 77.76,
+        "all_states_popwt_wape_pct": 86.22,
+        "naive_baseline_wape_pct": 40.59,
+        "naive_baseline_mae": 12.314
+      },
+      {
+        "horizon_years": 10,
+        "origin_year": 2014,
+        "target_year": 2024,
+        "label": "2014 -> 2024 (10yr)",
+        "n_major_states": 22,
+        "n_all_states": 35,
+        "maj_unwt_wape_pct": 84.01,
+        "maj_unwt_r2_pct": 74.12,
+        "maj_unwt_mae": 3.314,
+        "maj_popwt_wape_pct": 86.62,
+        "maj_popwt_r2_pct": 81.83,
+        "maj_spearman_rho_pct": 90.71,
+        "all_states_unwt_wape_pct": 77.13,
+        "all_states_popwt_wape_pct": 86.46,
+        "naive_baseline_wape_pct": 30.96,
+        "naive_baseline_mae": 14.311
+      },
+      {
+        "horizon_years": 15,
+        "origin_year": 2009,
+        "target_year": 2024,
+        "label": "2009 -> 2024 (15yr)",
+        "n_major_states": 21,
+        "n_all_states": 34,
+        "maj_unwt_wape_pct": 80.95,
+        "maj_unwt_r2_pct": 64.29,
+        "maj_unwt_mae": 3.983,
+        "maj_popwt_wape_pct": 86.31,
+        "maj_popwt_r2_pct": 81.05,
+        "maj_spearman_rho_pct": 80.64,
+        "all_states_unwt_wape_pct": 76.4,
+        "all_states_popwt_wape_pct": 86.19,
+        "naive_baseline_wape_pct": -17.04,
+        "naive_baseline_mae": 24.467
+      },
+      {
+        "horizon_years": 20,
+        "origin_year": 2004,
+        "target_year": 2024,
+        "label": "2004 -> 2024 (20yr)",
+        "n_major_states": 21,
+        "n_all_states": 34,
+        "maj_unwt_wape_pct": 84.31,
+        "maj_unwt_r2_pct": 71.17,
+        "maj_unwt_mae": 3.281,
+        "maj_popwt_wape_pct": 86.26,
+        "maj_popwt_r2_pct": 76.32,
+        "maj_spearman_rho_pct": 89.18,
+        "all_states_unwt_wape_pct": 78.33,
+        "all_states_popwt_wape_pct": 86.07,
+        "naive_baseline_wape_pct": -54.64,
+        "naive_baseline_mae": 32.327
+      },
+      {
+        "horizon_years": 24,
+        "origin_year": 2000,
+        "target_year": 2024,
+        "label": "2000 -> 2024 (24yr)",
+        "n_major_states": 19,
+        "n_all_states": 31,
+        "maj_unwt_wape_pct": 82.08,
+        "maj_unwt_r2_pct": 71.32,
+        "maj_unwt_mae": 3.707,
+        "maj_popwt_wape_pct": 83.55,
+        "maj_popwt_r2_pct": 72.47,
+        "maj_spearman_rho_pct": 87.8,
+        "all_states_unwt_wape_pct": 76.14,
+        "all_states_popwt_wape_pct": 83.38,
+        "naive_baseline_wape_pct": -96.51,
+        "naive_baseline_mae": 40.647
+      },
+      {
+        "horizon_years": 25,
+        "origin_year": 1999,
+        "target_year": 2024,
+        "label": "1999 -> 2024 (25yr)",
+        "n_major_states": 17,
+        "n_all_states": 17,
+        "maj_unwt_wape_pct": 84.6,
+        "maj_unwt_r2_pct": 80.05,
+        "maj_unwt_mae": 3.135,
+        "maj_popwt_wape_pct": 85.19,
+        "maj_popwt_r2_pct": 78.52,
+        "maj_spearman_rho_pct": 89.86,
+        "all_states_unwt_wape_pct": 84.6,
+        "all_states_popwt_wape_pct": 85.19,
+        "naive_baseline_wape_pct": -114.08,
+        "naive_baseline_mae": 43.571
+      }
+    ],
+    "rolling_54yr_state_panel": [
+      {
+        "horizon_years": 5,
+        "n_state_year_pairs": 336,
+        "origin_span": "1971-2019",
+        "unwt_wape_pct": 90.29,
+        "unwt_r2_pct": 92.94,
+        "unwt_mae": 4.008,
+        "popwt_wape_pct": 91.11,
+        "popwt_r2_pct": 92.81,
+        "spearman_rho_pct": 97.39,
+        "log_excess_q90": 0.254
+      },
+      {
+        "horizon_years": 10,
+        "n_state_year_pairs": 321,
+        "origin_span": "1971-2014",
+        "unwt_wape_pct": 86.3,
+        "unwt_r2_pct": 89.28,
+        "unwt_mae": 5.959,
+        "popwt_wape_pct": 87.59,
+        "popwt_r2_pct": 89.7,
+        "spearman_rho_pct": 96.07,
+        "log_excess_q90": 0.3537
+      },
+      {
+        "horizon_years": 15,
+        "n_state_year_pairs": 226,
+        "origin_span": "1971-2009",
+        "unwt_wape_pct": 83.34,
+        "unwt_r2_pct": 79.84,
+        "unwt_mae": 5.883,
+        "popwt_wape_pct": 85.47,
+        "popwt_r2_pct": 81.0,
+        "spearman_rho_pct": 93.47,
+        "log_excess_q90": 0.4241
+      },
+      {
+        "horizon_years": 20,
+        "n_state_year_pairs": 195,
+        "origin_span": "1971-2004",
+        "unwt_wape_pct": 81.87,
+        "unwt_r2_pct": 78.58,
+        "unwt_mae": 6.811,
+        "popwt_wape_pct": 83.92,
+        "popwt_r2_pct": 81.09,
+        "spearman_rho_pct": 94.45,
+        "log_excess_q90": 0.4549
+      },
+      {
+        "horizon_years": 25,
+        "n_state_year_pairs": 119,
+        "origin_span": "1971-1999",
+        "unwt_wape_pct": 79.25,
+        "unwt_r2_pct": 66.57,
+        "unwt_mae": 6.676,
+        "popwt_wape_pct": 81.11,
+        "popwt_r2_pct": 70.39,
+        "spearman_rho_pct": 91.39,
+        "log_excess_q90": 0.5348
+      }
+    ],
+    "rolling_54yr_all_india": [
+      {
+        "horizon_years": 5,
+        "n_forecasts": 45,
+        "wape_acc_pct": 95.07,
+        "r2_pct": 97.84,
+        "mae": 3.13
+      },
+      {
+        "horizon_years": 10,
+        "n_forecasts": 40,
+        "wape_acc_pct": 94.01,
+        "r2_pct": 95.8,
+        "mae": 3.47
+      },
+      {
+        "horizon_years": 15,
+        "n_forecasts": 35,
+        "wape_acc_pct": 90.36,
+        "r2_pct": 87.86,
+        "mae": 5.07
+      },
+      {
+        "horizon_years": 20,
+        "n_forecasts": 30,
+        "wape_acc_pct": 88.89,
+        "r2_pct": 83.69,
+        "mae": 5.39
+      },
+      {
+        "horizon_years": 25,
+        "n_forecasts": 25,
+        "wape_acc_pct": 86.36,
+        "r2_pct": 76.32,
+        "mae": 5.98
+      }
+    ],
+    "headline_25yr_1999_to_2024_states": {
+      "origin_year": 1999,
+      "target_year": 2024,
+      "label": "1999 -> 2024 (25yr)",
+      "n_major_states": 17,
+      "n_all_states": 17,
+      "maj_unwt_wape_pct": 84.6,
+      "maj_unwt_r2_pct": 80.05,
+      "maj_unwt_mae": 3.135,
+      "maj_popwt_wape_pct": 85.19,
+      "maj_popwt_r2_pct": 78.52,
+      "maj_spearman_rho_pct": 89.86,
+      "all_states_unwt_wape_pct": 84.6,
+      "all_states_popwt_wape_pct": 85.19,
+      "naive_baseline_wape_pct": -114.08,
+      "naive_baseline_mae": 43.571
+    },
+    "headline_20yr_2004_to_2024_states": {
+      "origin_year": 2004,
+      "target_year": 2024,
+      "label": "2004 -> 2024 (20yr)",
+      "n_major_states": 21,
+      "n_all_states": 34,
+      "maj_unwt_wape_pct": 84.31,
+      "maj_unwt_r2_pct": 71.17,
+      "maj_unwt_mae": 3.281,
+      "maj_popwt_wape_pct": 86.26,
+      "maj_popwt_r2_pct": 76.32,
+      "maj_spearman_rho_pct": 89.18,
+      "all_states_unwt_wape_pct": 78.33,
+      "all_states_popwt_wape_pct": 86.07,
+      "naive_baseline_wape_pct": -54.64,
+      "naive_baseline_mae": 32.327
+    },
+    "headline_9yr_nfhs4_2015_to_2024_states": {
+      "origin_year": 2015,
+      "target_year": 2024,
+      "label": "2015 -> 2024 (9yr) [NFHS-4 Start]",
+      "n_major_states": 22,
+      "n_all_states": 35,
+      "maj_unwt_wape_pct": 83.45,
+      "maj_unwt_r2_pct": 73.23,
+      "maj_unwt_mae": 3.431,
+      "maj_popwt_wape_pct": 86.32,
+      "maj_popwt_r2_pct": 81.12,
+      "maj_spearman_rho_pct": 90.43,
+      "all_states_unwt_wape_pct": 77.76,
+      "all_states_popwt_wape_pct": 86.22,
+      "naive_baseline_wape_pct": 40.59,
+      "naive_baseline_mae": 12.314
+    },
+    "headline_25yr_india_54yr_rolling": {
+      "n_forecasts": 25.0,
+      "wape_acc_pct": 86.36,
+      "r2_pct": 76.32,
+      "mae": 5.98
+    },
+    "headline_20yr_india_54yr_rolling": {
+      "n_forecasts": 30.0,
+      "wape_acc_pct": 88.89,
+      "r2_pct": 83.69,
+      "mae": 5.39
     }
   },
   "validation_h0_structural_zero_lag": {
@@ -238,26 +543,47 @@
     }
   },
   "india_unified_summary": {
+    "india_srs_1971": 129.0,
+    "india_srs_2000": 68.0,
+    "india_pred_2015_nfhs4": 37.76,
     "india_official_srs_2024": 24.0,
-    "india_pred_2024_imr": 23.54,
-    "india_2024_lower90": 19.71,
-    "india_2024_upper90": 27.38,
-    "india_pred_2025_imr": 22.73,
-    "india_pred_2026_imr": 22.04,
+    "india_pred_2024_imr": 23.91,
+    "india_2024_lower90": 20.08,
+    "india_2024_upper90": 27.73,
+    "india_pred_2025_imr": 23.06,
+    "india_pred_2026_imr": 22.46,
+    "india_pred_2030_imr": 18.97,
+    "india_pred_2035_imr": 15.5,
+    "india_pred_2040_imr": 12.77,
+    "india_pred_2050_imr": 8.9,
+    "india_2050_lower90": 5.83,
+    "india_2050_upper90": 14.22,
+    "uttar_pradesh_2015_pred": 47.9,
     "uttar_pradesh_2024_official": 35.0,
-    "uttar_pradesh_2024_pred": 34.33,
-    "uttar_pradesh_2025_pred": 33.73,
-    "uttar_pradesh_2026_pred": 32.66,
+    "uttar_pradesh_2024_pred": 34.43,
+    "uttar_pradesh_2025_pred": 33.71,
+    "uttar_pradesh_2026_pred": 32.57,
+    "uttar_pradesh_2030_pred": 27.19,
+    "uttar_pradesh_2040_pred": 17.84,
+    "uttar_pradesh_2050_pred": 12.14,
+    "madhya_pradesh_2024_pred": 35.96,
+    "madhya_pradesh_2050_pred": 12.48,
+    "bihar_2024_pred": 25.05,
+    "bihar_2050_pred": 9.51,
+    "kerala_2015_pred": 11.06,
     "kerala_2024_official": 8.0,
-    "kerala_2024_pred": 5.93,
-    "kerala_2025_pred": 7.37,
-    "kerala_2026_pred": 7.19
+    "kerala_2024_pred": 6.29,
+    "kerala_2025_pred": 7.71,
+    "kerala_2026_pred": 7.47,
+    "kerala_2030_pred": 6.62,
+    "kerala_2040_pred": 4.99,
+    "kerala_2050_pred": 3.9
   },
   "district_risk_tier_counts_2024": {
-    "Moderate (15-25)": 231,
-    "Low (<15)": 217,
-    "High (25-35)": 182,
-    "Critical (>=35)": 84
+    "Moderate (15-25)": 227,
+    "Low (<15)": 208,
+    "High (25-35)": 196,
+    "Critical (>=35)": 83
   },
   "top_10_features": [
     {
