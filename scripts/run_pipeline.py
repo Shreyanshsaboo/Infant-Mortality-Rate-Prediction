@@ -67,20 +67,20 @@ def main() -> int:
         f"Maj-22 R2={st_m['oot2024_maj22_r2_pct']:.2f}% WAPE={st_m['oot2024_maj22_wape_pct']:.2f}% PopWt R2={st_m['oot2024_maj22_popwt_r2_pct']:.2f}%"
     )
 
-    print("3/4 Generating 80-year trajectories (1971-2050), 3-scenario forecasts, SDG milestones & 714-district tables...")
+    print("3/4 Generating 80-year trajectories (1971-2050), 3-scenario forecasts, SDG milestones, Rural-Urban equity & 714-district tables...")
     model = artifacts["unified_model"]
     traj_80yr_df, state_summary_df = generate_unified_state_predictions(model)
     district_df = generate_unified_district_estimates(model)
-    scenarios_df, sdg_df = generate_unified_scenarios_and_sdg(model)
-    report = save_unified_metrics_and_reports(artifacts, state_summary_df, district_df, sdg_df=sdg_df)
+    scenarios_df, sdg_df, equity_df = generate_unified_scenarios_and_sdg(model)
+    report = save_unified_metrics_and_reports(artifacts, state_summary_df, district_df, sdg_df=sdg_df, equity_df=equity_df)
     print(
         f"    Saved {len(traj_80yr_df)} state-area-year rows (1971-2050) | "
-        f"{len(scenarios_df)} 3-scenario rows | {len(sdg_df)} SDG milestone rows | {len(district_df)} districts"
+        f"{len(scenarios_df)} 3-scenario rows | {len(sdg_df)} SDG rows | {len(equity_df)} equity rows | {len(district_df)} districts"
     )
 
-    print("4/4 Generating 8 publication-grade figures...")
+    print("4/4 Generating 9 publication-grade figures...")
     figures = generate_unified_figures(
-        artifacts, traj_80yr_df, state_summary_df, district_df, scenarios_df=scenarios_df, sdg_df=sdg_df
+        artifacts, traj_80yr_df, state_summary_df, district_df, scenarios_df=scenarios_df, sdg_df=sdg_df, equity_df=equity_df
     )
     print(f"    Generated {len(figures)} figures.")
 

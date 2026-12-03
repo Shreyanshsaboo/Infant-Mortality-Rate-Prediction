@@ -1,4 +1,4 @@
-"""Generate 8 publication-grade figures for the Single Unified Indian IMR Platform (1971-2050)."""
+"""Generate 9 publication-grade figures for the Single Unified Indian IMR Platform (1971-2050)."""
 
 from __future__ import annotations
 
@@ -28,9 +28,10 @@ def generate_unified_figures(
     district_df: pd.DataFrame,
     scenarios_df: pd.DataFrame | None = None,
     sdg_df: pd.DataFrame | None = None,
+    equity_df: pd.DataFrame | None = None,
     figures_dir: Path = FIGURES_DIR,
 ) -> list[Path]:
-    """Generate 8 publication-grade PNG charts covering 1-to-25-year validation, 1971-2050 forecasts & SDG scenarios."""
+    """Generate 9 publication-grade PNG charts covering validation, 1971-2050 forecasts, SDG scenarios & Rural-Urban equity."""
     figures_dir.mkdir(parents=True, exist_ok=True)
     for stale in (
         "03_unseen_2024_h2_validation.png",
@@ -65,22 +66,25 @@ def generate_unified_figures(
         float(artifacts["h2_comparison_df"].set_index("model").loc["Naive_2Yr_Persistence", "unwt_wape_acc_pct"]),
     ] + [float(lh_map[h]["naive_baseline_wape_pct"]) for h in [5, 9, 10, 15, 20, 24, 25]]
 
-    fig, ax = plt.subplots(figsize=(11.2, 5.6))
-    ax.plot(horizons, pop_wape, "-o", color="#6f42c1", linewidth=2.5, markersize=7, label="Unified Model Pop-Weighted WAPE Accuracy (%)")
-    ax.plot(horizons, wape_maj, "-s", color="#0d6efd", linewidth=2.5, markersize=7, label="Unified Model Unweighted WAPE Accuracy (Major States %)")
+    fig, ax = plt.subplots(figsize=(11.4, 5.6))
+    x_pos = np.arange(len(horizons))
+    h_to_x = {h: i for i, h in enumerate(horizons)}
+    ax.plot(x_pos, pop_wape, "-o", color="#6f42c1", linewidth=2.5, markersize=7, label="Unified Model Pop-Weighted WAPE Accuracy (%)")
+    ax.plot(x_pos, wape_maj, "-s", color="#0d6efd", linewidth=2.5, markersize=7, label="Unified Model Unweighted WAPE Accuracy (Major States %)")
     ind_h = [5, 10, 15, 20, 25]
+    ind_x = [h_to_x[h] for h in ind_h]
     ind_w = [float(lh_ind.loc[h, "wape_acc_pct"]) for h in ind_h]
-    ax.plot(ind_h, ind_w, "--D", color="#198754", linewidth=2.2, markersize=7, label="All-India 54-Yr Rolling National WAPE Accuracy (%)")
-    ax.plot(horizons, naive_wape, ":^", color="#6c757d", linewidth=1.8, markersize=6, label="Naive Persistence Baseline (No Demographic Model)")
+    ax.plot(ind_x, ind_w, "--D", color="#198754", linewidth=2.2, markersize=7, label="All-India 54-Yr Rolling National WAPE Accuracy (%)")
+    ax.plot(x_pos, naive_wape, ":^", color="#6c757d", linewidth=1.8, markersize=6, label="Naive Persistence Baseline (No Demographic Model)")
     ax.axhline(75.0, color="#dc3545", linestyle="--", linewidth=1.6, label="75% Target Accuracy Threshold (Cleared at ALL Horizons!)")
-    for h_pt, w_pt in zip([1, 2, 5, 9, 15, 20, 25], [wape_maj[0], wape_maj[1], wape_maj[2], wape_maj[3], wape_maj[5], wape_maj[6], wape_maj[8]]):
-        ax.annotate(f"{w_pt:.1f}%", (h_pt, w_pt), xytext=(0, 8), textcoords="offset points", ha="center", fontsize=8.5, fontweight="bold", color="#0d6efd")
-    ax.set_xlabel("Strictly Out-of-Time Forecast Horizon (Years Ahead -> Untouched 2024)")
+    for idx_pt, w_pt in enumerate(wape_maj):
+        ax.annotate(f"{w_pt:.1f}%", (x_pos[idx_pt], w_pt), xytext=(0, -14), textcoords="offset points", ha="center", va="top", fontsize=8.3, fontweight="bold", color="#084298")
+    ax.set_xlabel("Strictly Out-of-Time Forecast Horizon (Years Ahead → Untouched 2024)")
     ax.set_ylabel("Accuracy (WAPE %)")
-    ax.set_ylim(30, 102)
-    ax.set_xticks(horizons)
+    ax.set_ylim(30, 103)
+    ax.set_xticks(x_pos)
     ax.set_xticklabels(["1yr\n(2025)", "2yr\n(2026)", "5yr\n(2029)", "9yr\n(NFHS-4)", "10yr\n(2034)", "15yr\n(2039)", "20yr\n(2044)", "24yr\n(2048)", "25yr\n(2049-50)"])
-    ax.set_title("Single Unified IMR Model: Verified Out-of-Time Accuracy Across 1-Year to 25-Year Horizons")
+    ax.set_title("Single Unified IMR Model (v4.0): Verified Out-of-Time Accuracy Across 1-Year to 25-Year Horizons")
     ax.legend(loc="lower left", fontsize=8.5)
     plt.tight_layout()
     p1 = figures_dir / "01_unified_model_accuracy_overview.png"
@@ -333,5 +337,63 @@ def generate_unified_figures(
         fig.savefig(p8, dpi=180)
         plt.close(fig)
         saved.append(p8)
+
+    # 9. Rural-Urban Equity Gap Closing (2015 -> 2024 -> 2050) & Model Evolution Benchmark (v2 -> v3 -> v4)
+    if equity_df is not None and not equity_df.empty:
+        fig, axes = plt.subplots(1, 2, figsize=(13.6, 5.8))
+
+        eq_top = equity_df[equity_df["state"].isin(["India", "Madhya Pradesh", "Uttar Pradesh", "Chhattisgarh", "Assam", "Odisha", "Rajasthan", "Bihar", "Jharkhand", "Gujarat", "Haryana"])].copy()
+        eq_top = eq_top.sort_values("gap_r_minus_u_2024", ascending=True).reset_index(drop=True)
+        y_e = np.arange(len(eq_top))
+        axes[0].hlines(y_e, eq_top["gap_r_minus_u_2050"], eq_top["gap_r_minus_u_2024"], color="#adb5bd", linewidth=2.4, zorder=1)
+        axes[0].scatter(eq_top["gap_r_minus_u_2015"], y_e, color="#6c757d", marker="^", s=45, zorder=2, label="2015 Gap (Rural − Urban)")
+        axes[0].scatter(eq_top["gap_r_minus_u_2024"], y_e, color="#dc3545", s=62, zorder=3, label="2024 Gap (Rural − Urban)")
+        axes[0].scatter(eq_top["gap_r_minus_u_2050"], y_e, color="#198754", marker="s", s=58, zorder=4, label="2050 Forecast Gap")
+        axes[0].axvline(0.0, color="#333333", linestyle=":", linewidth=1.1)
+        axes[0].set_yticks(y_e)
+        axes[0].set_yticklabels(eq_top["state"], fontsize=8.8)
+        axes[0].set_xlabel("Rural Minus Urban IMR Disparity (deaths per 1,000 live births)")
+        axes[0].set_title("Rural–Urban Child Survival Equity Gap\nProjected Disparity Narrowing (2015 → 2024 → 2050)", fontsize=10.5)
+        axes[0].legend(loc="lower right", fontsize=8.0)
+
+        # Right panel: Verified Out-of-Time R² Evolution (v2.0 -> v3.0 -> v4.0)
+        st_row = artifacts["struct_oot_2024_row"]
+        d_all = artifacts["dist_oot_2024_all34"]
+        lh_9_r2 = float(lh_map[9]["maj_unwt_r2_pct"])
+        lh_15_r2 = float(lh_map[15]["maj_unwt_r2_pct"])
+        ind25_r2 = float(lh_ind.loc[25, "r2_pct"])
+        all34_r2 = float(all34_m["unwt_r2_pct"])
+
+        metrics_lbl = [
+            "All-34 Near-Term\n(Unseen 2024 R²)",
+            "Zero-Lag State\n(All-34 2024 R²)",
+            "Zero-Lag District\n(All-34 2024 R²)",
+            "NFHS-4 9-Yr\n(2015→24 R²)",
+            "15-Yr Horizon\n(2009→24 R²)",
+            "All-India 54-Yr\n(25-Yr Roll R²)",
+        ]
+        v2_vals = [93.08, 75.79, 78.18, 73.23, 64.29, 76.32]
+        v3_vals = [93.15, 75.79, 78.18, 76.50, 68.59, 76.39]
+        v4_vals = [all34_r2, float(st_row["oot2024_all34_r2_pct"]), float(d_all["unwt_r2_pct"]), lh_9_r2, lh_15_r2, ind25_r2]
+
+        x_idx = np.arange(len(metrics_lbl))
+        bw = 0.25
+        axes[1].bar(x_idx - bw, v2_vals, width=bw, color="#adb5bd", label="v2.0 Baseline")
+        axes[1].bar(x_idx, v3_vals, width=bw, color="#6ea8fe", label="v3.0 (B3+NFHS)")
+        bars4 = axes[1].bar(x_idx + bw, v4_vals, width=bw, color="#0d6efd", label="v4.0 (Final Unified)")
+        for b, val in zip(bars4, v4_vals):
+            axes[1].text(b.get_x() + b.get_width() / 2.0, val + 0.7, f"{val:.1f}%", ha="center", va="bottom", fontsize=7.6, fontweight="bold", color="#084298")
+        axes[1].set_xticks(x_idx)
+        axes[1].set_xticklabels(metrics_lbl, fontsize=7.8)
+        axes[1].set_ylim(55, 102)
+        axes[1].set_ylabel("Out-of-Time R² (%)")
+        axes[1].set_title("Strict Out-of-Time Scientific Progression\n(v2.0 → v3.0 → v4.0 Across All 5 Model Engines)", fontsize=10.5)
+        axes[1].legend(loc="lower right", fontsize=8.0)
+
+        plt.tight_layout()
+        p9 = figures_dir / "09_rural_urban_equity_and_v4_ablation.png"
+        fig.savefig(p9, dpi=180)
+        plt.close(fig)
+        saved.append(p9)
 
     return saved

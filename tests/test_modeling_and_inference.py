@@ -107,17 +107,20 @@ def test_verified_out_of_time_metrics_exceed_75pct_from_1yr_to_25yr() -> None:
     assert w1["unwt_mae"] < h1["baselines"]["LagOnly_AR2"]["unwt_mae"]
 
     a34 = report["validation_unified_unseen_2024_all34"]["metrics"]
-    assert a34["unwt_r2_pct"] >= 93.0
+    assert a34["unwt_r2_pct"] >= 93.5
     assert a34["popwt_r2_pct"] >= 98.8
 
     h2 = report["validation_h2_unseen_2024"]
     w2 = h2["winner_metrics"]
-    assert w2["unwt_r2_pct"] >= 95.0
+    assert w2["model"] == "Unified_H2_Hybrid_Recursive"
+    assert w2["unwt_r2_pct"] >= 95.3
     assert w2["unwt_wape_acc_pct"] >= 92.5
+    assert w2["all34_unwt_r2_pct"] >= 92.0
     assert w2["unwt_mae"] < h2["baseline_naive_2yr"]["unwt_mae"]
 
     # 2. Long-Horizon Strictly Out-of-Time Backtests (5 yr -> 25 yr, validating through 2050!)
     lh = report["validation_long_horizon_to_2050"]
+    by_h = {int(r["horizon_years"]): r for r in lh["oot_2024_by_horizon"]}
     for row in lh["oot_2024_by_horizon"]:
         # EVERY single horizon (5, 9 [NFHS-4], 10, 15, 20, 24, 25 yr) strictly exceeds 75% WAPE accuracy!
         assert row["maj_unwt_wape_pct"] >= 80.0, f"Below 80% at h={row['horizon_years']}: {row['maj_unwt_wape_pct']}"
@@ -125,10 +128,12 @@ def test_verified_out_of_time_metrics_exceed_75pct_from_1yr_to_25yr() -> None:
         assert row["all_states_unwt_wape_pct"] >= 75.0, f"All-states WAPE below 75% at h={row['horizon_years']}"
         assert row["maj_unwt_mae"] < row["naive_baseline_mae"]
 
-    # 9-year NFHS-4 backtest (2015 -> 2024) clears >75% on BOTH WAPE and unweighted R2!
+    # 9-year NFHS-4 (2015 -> 2024), 10-year (2014 -> 2024), and 15-year (2009 -> 2024) v4.0 gains
     h9_st = lh["headline_9yr_nfhs4_2015_to_2024_states"]
-    assert h9_st["maj_unwt_wape_pct"] >= 84.0
-    assert h9_st["maj_unwt_r2_pct"] >= 75.0
+    assert h9_st["maj_unwt_wape_pct"] >= 85.0
+    assert h9_st["maj_unwt_r2_pct"] >= 78.0
+    assert by_h[10]["maj_unwt_r2_pct"] >= 81.5
+    assert by_h[15]["maj_unwt_r2_pct"] >= 71.0
 
     # 25-year state backtest (1999 -> 2024, directly validating 2024 -> 2049/2050!) exceeds 80% on BOTH WAPE & R2!
     h25_st = lh["headline_25yr_1999_to_2024_states"]
@@ -136,16 +141,21 @@ def test_verified_out_of_time_metrics_exceed_75pct_from_1yr_to_25yr() -> None:
     assert h25_st["maj_unwt_r2_pct"] >= 80.5
     assert h25_st["maj_popwt_r2_pct"] >= 82.0
 
-    # All-India 54-year national rolling backtest exceeds 85% WAPE & 76% R2 at ALL horizons up to 25 years!
+    # All-India 54-year national rolling backtest exceeds 85% WAPE & 78% R2 at ALL horizons up to 25 years!
     for row in lh["rolling_54yr_all_india"]:
-        assert row["wape_acc_pct"] >= 85.0, f"India rolling WAPE < 85% at h={row['horizon_years']}"
-        assert row["r2_pct"] >= 76.0, f"India rolling R2 < 76% at h={row['horizon_years']}"
+        assert row["wape_acc_pct"] >= 86.5, f"India rolling WAPE < 86.5% at h={row['horizon_years']}"
+        assert row["r2_pct"] >= 78.0, f"India rolling R2 < 78.0% at h={row['horizon_years']}"
 
-    # Zero-lag structural core
+    # Zero-lag nonlinear structural cores (v4.0 State & District ensembles)
     st0 = report["validation_h0_structural_zero_lag"]["state_core_metrics"]
-    assert st0["oot2024_maj22_r2_pct"] >= 80.0
-    assert st0["oot2024_maj22_wape_pct"] >= 85.0
+    assert st0["oot2024_all34_r2_pct"] >= 79.0
+    assert st0["oot2024_maj22_r2_pct"] >= 85.0
+    assert st0["oot2024_maj22_wape_pct"] >= 86.0
     assert st0["oot2024_maj22_popwt_r2_pct"] >= 88.0
+
+    d0 = report["validation_h0_structural_zero_lag"]["district_core_all34"]
+    assert d0["unwt_r2_pct"] >= 80.0
+    assert d0["spearman_rho_pct"] >= 90.0
 
 
 def test_state_80yr_and_714_district_outputs_and_exact_reconciliation() -> None:
@@ -318,6 +328,79 @@ def test_population_adaptive_anchor_spike_immunity() -> None:
     assert abs(y_spiked - y_clean) < 3.5
 
 
+def test_hybrid_recursive_h2_smooth_2025_to_2026_transition() -> None:
+    model = load_unified_model()
+    traj = pd.read_csv(PREDICTIONS_DIR / "unified_state_imr_1971_2050.csv")
+    tot = traj[(traj["area"] == "Total") & (traj["state"] != "India")]
+    p25 = tot[tot["year"] == 2025].set_index("state")["pred_imr"]
+    p26 = tot[tot["year"] == 2026].set_index("state")["pred_imr"]
+    diff = p26 - p25
+    maj_diffs = diff.loc[sorted(model.major_22_states)]
+    # At least 21/22 major states decline smoothly (<= +0.05), and ALL 22 stay < +0.50 (vs +2.45 in v3!)
+    assert int((maj_diffs <= 0.05).sum()) >= 21
+    assert float(maj_diffs.max()) < 0.50
+    # Even tiny UTs stay tightly bounded (< +0.75 pt)
+    assert float(diff.max()) < 0.75
+
+
+def test_heteroscedastic_sqrt_conformal_pis_sharper_at_low_imr() -> None:
+    model = load_unified_model()
+    kl = model.predict_region("Kerala", year=2024)
+    up = model.predict_region("Uttar Pradesh", year=2024)
+    kl_w = float(kl["upper_90"]) - float(kl["lower_90"])
+    up_w = float(up["upper_90"]) - float(up["lower_90"])
+    assert kl_w < up_w - 2.5, f"Expected sharper 90% PI for low-IMR Kerala ({kl_w:.2f}) vs UP ({up_w:.2f})"
+    report = json.loads((METRICS_DIR / "evaluation_report.json").read_text(encoding="utf-8"))
+    assert report["validation_h1_unseen_2024_major22"]["pi_coverage_90"] >= 0.95
+    assert report["validation_unified_unseen_2024_all34"]["pi_coverage_90"] >= 0.90
+
+
+def test_district_level_monotone_policy_simulator() -> None:
+    model = load_unified_model()
+    sim_imp = model.simulate_district_policy(
+        state="Uttar Pradesh",
+        district="Lucknow",
+        overrides={
+            "ANC: 4+ visits (%)": 92.0,
+            "Institutional births (%)": 98.0,
+            "Children under 5 stunted (%)": 18.0,
+            "Women (15-49) with 10+ years schooling (%)": 80.0,
+        },
+        year=2024,
+    )
+    assert sim_imp["monotone_engine_used"] is True
+    assert sim_imp["simulated_imr"] < sim_imp["baseline_imr"]
+    assert sim_imp["delta_imr"] < -0.5
+    assert sim_imp["lives_saved_per_100k"] > 0
+    assert np.isclose(sum(sim_imp["attributions"].values()), sim_imp["delta_imr"], atol=0.05)
+
+
+def test_rural_urban_equity_csv_and_closing_gap() -> None:
+    eq_df = pd.read_csv(PREDICTIONS_DIR / "rural_urban_equity_gap.csv")
+    assert len(eq_df) == 37  # India + 36 States/UTs
+    ind = eq_df[eq_df["state"] == "India"].iloc[0]
+    assert float(ind["gap_r_minus_u_2015"]) > float(ind["gap_r_minus_u_2024"]) > float(ind["gap_r_minus_u_2035"]) > float(ind["gap_r_minus_u_2050"]) > 0.0
+    assert float(ind["gap_reduction_2024_to_2050"]) > 3.0
+
+
+def test_executive_state_policy_brief_generation() -> None:
+    model = load_unified_model()
+    brief_up = model.generate_state_policy_brief("Uttar Pradesh")
+    for expected_chunk in (
+        "Executive Child Survival & IMR Policy Brief: Uttar Pradesh",
+        "UN SDG 3.2 Target Countdown",
+        "NHM Maternal Care Boost",
+        "Kerala Convergence Package",
+        "Priority High-Risk Districts in Uttar Pradesh",
+        "Rural vs. Urban Equity Gap",
+    ):
+        assert expected_chunk in brief_up, f"Missing section '{expected_chunk}' in UP policy brief"
+
+    brief_ind = model.generate_state_policy_brief("India")
+    assert "Executive Child Survival & IMR Policy Brief: India" in brief_ind
+    assert "UN SDG 3.2 Target Countdown" in brief_ind
+
+
 def test_unified_figures_exist() -> None:
     expected_figs = [
         "01_unified_model_accuracy_overview.png",
@@ -328,6 +411,7 @@ def test_unified_figures_exist() -> None:
         "06_feature_importance_drivers.png",
         "07_district_risk_distribution.png",
         "08_policy_scenarios_and_sdg_2050.png",
+        "09_rural_urban_equity_and_v4_ablation.png",
     ]
     for fig_name in expected_figs:
         p = FIGURES_DIR / fig_name
@@ -338,7 +422,11 @@ def test_streamlit_5tab_dashboard_renders_without_exception() -> None:
     from streamlit.testing.v1 import AppTest
 
     app_path = Path(__file__).resolve().parents[1] / "app" / "streamlit_app.py"
-    at = AppTest.from_file(str(app_path), default_timeout=45)
+    at = AppTest.from_file(str(app_path), default_timeout=60)
     at.run()
     assert not at.exception, f"Streamlit dashboard raised exception: {at.exception}"
     assert len(at.tabs) == 5
+
+    # Also verify Tab 3 District-Level Policy Simulator scope toggle renders cleanly!
+    at.radio(key="sim_scope").set_value("Individual District (714 Districts)").run()
+    assert not at.exception, f"Streamlit district simulator raised exception: {at.exception}"

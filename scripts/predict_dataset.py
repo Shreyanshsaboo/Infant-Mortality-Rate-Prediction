@@ -205,6 +205,16 @@ def main() -> int:
         help="Run a curated monotone policy preset simulation (e.g. 'Kerala Convergence Package', 'NHM Maternal Care Boost')",
     )
     parser.add_argument(
+        "--equity",
+        action="store_true",
+        help="Output Rural vs Urban IMR equity disparity table (2015-2050) across India & all 36 States/UTs",
+    )
+    parser.add_argument(
+        "--brief",
+        action="store_true",
+        help="Generate an Executive Markdown Health Policy Brief for --state (including SDG countdown, equity, top districts & lives saved)",
+    )
+    parser.add_argument(
         "--use-history",
         action="store_true",
         help="In CSV mode, fuse known Indian state rows with pre-target SRS history for maximum accuracy",
@@ -250,12 +260,37 @@ def main() -> int:
         )
         return 0
 
+    if args.equity:
+        eq_df = model.compute_rural_urban_equity(years=(2015, 2024, 2035, 2050), include_india=True)
+        if args.output is not None:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            eq_df.to_csv(args.output, index=False)
+        print(
+            eq_df[["state", "rural_2024", "urban_2024", "gap_r_minus_u_2024", "rural_2050", "urban_2050", "gap_r_minus_u_2050"]].to_string(
+                index=False
+            )
+        )
+        return 0
+
+    if args.brief:
+        brief_md = model.generate_state_policy_brief(args.state or "India")
+        if args.output is not None:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(brief_md, encoding="utf-8")
+        print(brief_md)
+        return 0
+
     if args.state is None and args.district is None:
-        parser.error("Provide --state / --district, --sdg-milestones, OR --input <file.csv>.")
+        parser.error("Provide --state / --district, --sdg-milestones, --equity, --brief, OR --input <file.csv>.")
 
     if args.preset is not None:
         st_q = args.state or "India"
         overrides = model.get_policy_preset_overrides(st_q, args.preset, year=args.year, area=args.area_filter)
+        if args.district is not None:
+            sim = model.simulate_district_policy(st_q, args.district, overrides, year=args.year)
+            sim["preset_name"] = args.preset
+            print(json.dumps(sim, indent=2, default=str))
+            return 0
         sim = model.simulate_policy(st_q, overrides, year=args.year, area=args.area_filter)
         traj_p = model.project_policy_trajectory(st_q, overrides, start_year=max(args.year, 2024), end_year=2050, area=args.area_filter)
         sim["preset_name"] = args.preset

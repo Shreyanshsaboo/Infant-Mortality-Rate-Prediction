@@ -25,6 +25,7 @@ from imr_predictor.config import (  # noqa: E402
     METRICS_DIR,
     MIN_SUPPORTED_YEAR,
     NFHS4_START_YEAR,
+    POLICY_LEVER_DIRECTIONS,
     POLICY_LEVERS,
     POLICY_PRESETS,
     PREDICTIONS_DIR,
@@ -50,6 +51,7 @@ def load_dashboard_data() -> dict:
     district_preds = pd.read_csv(PREDICTIONS_DIR / "nfhs6_district_imr_estimates.csv")
     scenarios_df = pd.read_csv(PREDICTIONS_DIR / "unified_scenarios_2024_2050.csv")
     sdg_df = pd.read_csv(PREDICTIONS_DIR / "sdg_target_milestones.csv")
+    equity_df = pd.read_csv(PREDICTIONS_DIR / "rural_urban_equity_gap.csv")
     h1_comp = pd.read_csv(METRICS_DIR / "unified_h1_model_comparison.csv")
     h2_comp = pd.read_csv(METRICS_DIR / "unified_h2_model_comparison.csv")
     struct_comp = pd.read_csv(METRICS_DIR / "unified_structural_comparison.csv")
@@ -70,6 +72,7 @@ def load_dashboard_data() -> dict:
         "district_preds": district_preds,
         "scenarios_df": scenarios_df,
         "sdg_df": sdg_df,
+        "equity_df": equity_df,
         "h1_comp": h1_comp,
         "h2_comp": h2_comp,
         "struct_comp": struct_comp,
@@ -136,6 +139,7 @@ def render_overview_tab(data: dict, model: UnifiedIMRModel) -> None:
     state_summary: pd.DataFrame = data["state_summary"]
     scenarios_df: pd.DataFrame = data["scenarios_df"]
     sdg_df: pd.DataFrame = data["sdg_df"]
+    equity_df: pd.DataFrame = data["equity_df"]
     report: dict = data["report"]
     geojson: dict = data["geojson"]
 
@@ -179,10 +183,11 @@ def render_overview_tab(data: dict, model: UnifiedIMRModel) -> None:
     )
 
     st.success(
-        f"**ONE Unified Model (`unified_imr_model.joblib` v3.0, Canonical Annual SRS Scale, 1971–2050):** "
+        f"**ONE Unified Model (`unified_imr_model.joblib` v4.0, Canonical Annual SRS Scale, 1971–2050):** "
         f"1-Yr Unseen 2024 **R² = {h1_m['unwt_r2_pct']:.2f}%** (`PopWt R² = {h1_m['popwt_r2_pct']:.2f}%`, `MAE = {h1_m['unwt_mae']:.2f}`) · "
-        f"25-Yr Out-of-Time (`1999→2024`, validating `2024→2050`) **WAPE = {lh_25['maj_unwt_wape_pct']:.2f}%** (`R² = {lh_25['maj_unwt_r2_pct']:.2f}%`, "
-        f"India 54-yr rolling **WAPE = {lh_ind25['wape_acc_pct']:.2f}%**) · Every horizon from 1 to 25 years strictly exceeds **75% accuracy**."
+        f"All-34 Combined **R² = {report['validation_unified_unseen_2024_all34']['metrics']['unwt_r2_pct']:.2f}%** · "
+        f"25-Yr Out-of-Time (`1999→2024`) **WAPE = {lh_25['maj_unwt_wape_pct']:.2f}%** (`R² = {lh_25['maj_unwt_r2_pct']:.2f}%`, "
+        f"India 54-yr rolling **WAPE = {lh_ind25['wape_acc_pct']:.2f}% / R² = {lh_ind25['r2_pct']:.2f}%**) · Heteroscedastic 90% PIs."
     )
 
     # Interactive Live Query Card + 3-Scenario Overlay
@@ -262,6 +267,14 @@ def render_overview_tab(data: dict, model: UnifiedIMRModel) -> None:
             f"{sdg_line}"
             f"**NFHS Health Profile:** {res['nfhs_round_used']}  \n"
             f"**Engine Regime:** {res['mode_used']}"
+        )
+        brief_md = model.generate_state_policy_brief(q_state)
+        st.download_button(
+            f"📄 Download {q_state} Executive Policy Brief (.md)",
+            data=brief_md.encode("utf-8"),
+            file_name=f"imr_policy_brief_{q_state.lower().replace(' ', '_')}.md",
+            mime="text/markdown",
+            key=f"dl_brief_{q_state}",
         )
 
     with chart_col:
@@ -371,6 +384,38 @@ def render_overview_tab(data: dict, model: UnifiedIMRModel) -> None:
             fig_cmp.add_hline(y=12.0, line_dash="dot", line_color="#198754", annotation_text="SDG 3.2 (12)")
             fig_cmp.update_layout(height=360, margin=dict(l=10, r=10, t=35, b=20))
             st.plotly_chart(fig_cmp, use_container_width=True)
+
+    # Rural vs Urban Equity Gap Tracker (2015 -> 2024 -> 2050)
+    with st.expander("🏘️ Rural vs. Urban Child-Survival Equity Gap Tracker (2015 → 2024 → 2050)", expanded=False):
+        ind_eq = report.get("rural_urban_equity_india", {})
+        if ind_eq:
+            eq1, eq2, eq3, eq4 = st.columns(4)
+            eq1.metric("India 2015 Rural − Urban Gap", f"{ind_eq['gap_r_minus_u_2015']:+.2f}", delta=f"Rural {ind_eq['rural_2015']:.1f} vs Urban {ind_eq['urban_2015']:.1f}", delta_color="off")
+            eq2.metric("India 2024 Rural − Urban Gap", f"{ind_eq['gap_r_minus_u_2024']:+.2f}", delta=f"Rural {ind_eq['rural_2024']:.1f} vs Urban {ind_eq['urban_2024']:.1f}", delta_color="off")
+            eq3.metric("India 2050 Forecast Gap", f"{ind_eq['gap_r_minus_u_2050']:+.2f}", delta=f"Rural {ind_eq['rural_2050']:.1f} vs Urban {ind_eq['urban_2050']:.1f}", delta_color="off")
+            eq4.metric("Gap Narrowed (2024 → 2050)", f"-{ind_eq['gap_reduction_2024_to_2050']:.2f} pts", delta=f"Ratio {ind_eq['ratio_r_to_u_2024']:.2f}× → {ind_eq['ratio_r_to_u_2050']:.2f}×", delta_color="off")
+
+        eq_top = equity_df.head(14).iloc[::-1]
+        fig_eq = go.Figure()
+        fig_eq.add_trace(go.Scatter(x=eq_top["gap_r_minus_u_2015"], y=eq_top["state"], mode="markers", name="2015 Gap (Rural − Urban)", marker=dict(color="#6c757d", size=8, symbol="triangle-up")))
+        fig_eq.add_trace(go.Scatter(x=eq_top["gap_r_minus_u_2024"], y=eq_top["state"], mode="markers", name="2024 Gap (Rural − Urban)", marker=dict(color="#dc3545", size=9)))
+        fig_eq.add_trace(go.Scatter(x=eq_top["gap_r_minus_u_2050"], y=eq_top["state"], mode="markers", name="2050 Forecast Gap", marker=dict(color="#198754", size=9, symbol="square")))
+        fig_eq.update_layout(
+            title="Top Rural–Urban IMR Disparities Narrowing Across 2015 → 2024 → 2050",
+            xaxis_title="Rural Minus Urban IMR (deaths per 1,000 live births)",
+            height=400,
+            margin=dict(l=10, r=10, t=35, b=20),
+            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
+        )
+        st.plotly_chart(fig_eq, use_container_width=True)
+        st.dataframe(equity_df, use_container_width=True, hide_index=True)
+        st.download_button(
+            "Download Rural–Urban Equity Gap CSV (2015–2050)",
+            data=equity_df.to_csv(index=False).encode("utf-8"),
+            file_name="rural_urban_equity_gap.csv",
+            mime="text/csv",
+            key="dl_equity_csv",
+        )
 
     st.divider()
 
@@ -558,13 +603,143 @@ def render_district_tab(data: dict) -> None:
     )
 
 
+def _resolve_district_preset_overrides(
+    model: UnifiedIMRModel,
+    d_row: pd.Series,
+    preset_name: str,
+    year: int = 2024,
+) -> dict[str, float]:
+    """Resolve a named policy package against an individual district's NFHS-6 health profile."""
+    preset = POLICY_PRESETS[preset_name]
+    lever_bounds = {str(lv["feature"]): (float(lv["min"]), float(lv["max"])) for lv in POLICY_LEVERS}
+    means = model.policy_engine.means if model.policy_engine is not None else {}
+    overrides: dict[str, float] = {}
+
+    if "reference_state" in preset:
+        ref_st = model._resolve_state(str(preset["reference_state"]))
+        ref_df, _ = model._get_state_profile_df(ref_st, min(year, 2024), "Total")
+        for lv in POLICY_LEVERS:
+            f = str(lv["feature"])
+            b_val = float(d_row[f]) if f in d_row.index and pd.notna(d_row[f]) else float(means.get(f, 50.0))
+            r_val = float(ref_df[f].iloc[0]) if f in ref_df.columns and pd.notna(ref_df[f].iloc[0]) else b_val
+            lo, hi = lever_bounds[f]
+            direction = float(POLICY_LEVER_DIRECTIONS[f])
+            if (direction < 0 and r_val > b_val) or (direction > 0 and r_val < b_val):
+                overrides[f] = round(float(np.clip(r_val, lo, hi)), 2)
+    elif "targets" in preset:
+        for f, tgt in dict(preset["targets"]).items():  # type: ignore[arg-type]
+            b_val = float(d_row[f]) if f in d_row.index and pd.notna(d_row[f]) else float(means.get(f, 50.0))
+            lo, hi = lever_bounds[f]
+            direction = float(POLICY_LEVER_DIRECTIONS[f])
+            if (direction < 0 and float(tgt) > b_val) or (direction > 0 and float(tgt) < b_val):
+                overrides[f] = round(float(np.clip(float(tgt), lo, hi)), 2)
+    elif "deltas" in preset:
+        for f, dv in dict(preset["deltas"]).items():  # type: ignore[arg-type]
+            b_val = float(d_row[f]) if f in d_row.index and pd.notna(d_row[f]) else float(means.get(f, 50.0))
+            lo, hi = lever_bounds[f]
+            overrides[f] = round(float(np.clip(b_val + float(dv), lo, hi)), 2)
+    return overrides
+
+
 def render_simulator_tab(data: dict, model: UnifiedIMRModel) -> None:
-    st.subheader("Live Policy 'What-If' Simulator (100% Monotone Elasticity Engine · 2024–2050)")
+    st.subheader("Live Policy 'What-If' Simulator (100% Monotone Elasticity Engine · States & 714 Districts)")
     st.markdown(
         "Powered by our **Sign-Constrained Monotone Ridge Engine (12/12 strictly verified clinical directions)**: "
-        "improving *any* maternal care, immunization, nutrition, or girls' schooling slider is mathematically guaranteed to reduce IMR "
-        "with **exact additive breakdown** and **cumulative infant lives saved through 2050**."
+        "simulate interventions for **any State/UT OR any of India's 714 individual districts**. "
+        "Improving *any* maternal care, immunization, nutrition, or girls' schooling slider is mathematically guaranteed to reduce IMR "
+        "with **exact additive breakdown**."
     )
+
+    sim_scope = st.radio(
+        "Geography Scope",
+        ["State / UT (36 States + India)", "Individual District (714 Districts)"],
+        horizontal=True,
+        key="sim_scope",
+    )
+
+    if sim_scope.startswith("Individual District") and model.district_n6_df is not None:
+        ddf = data["district_preds"]
+        d1, d2, d3, d4 = st.columns([1.1, 1.2, 0.7, 1.3])
+        with d1:
+            dist_states = sorted(ddf["state"].unique().tolist())
+            default_st_idx = dist_states.index("Uttar Pradesh") if "Uttar Pradesh" in dist_states else 0
+            sim_state = st.selectbox("Select State / UT", dist_states, index=default_st_idx, key="sim_dist_state")
+        with d2:
+            st_dists = sorted(ddf[ddf["state"] == sim_state]["district"].unique().tolist())
+            default_d_idx = st_dists.index("Lucknow") if "Lucknow" in st_dists else 0
+            sim_dist = st.selectbox("Select District", st_dists, index=default_d_idx, key="sim_dist_name")
+        with d3:
+            sim_year = st.selectbox("Target Year", [2024, 2025, 2026, 2030, 2040, 2050], index=0, key="sim_dist_year")
+        with d4:
+            preset_opts = ["Custom Sliders (No Preset)"] + list(POLICY_PRESETS.keys())
+            sel_preset = st.selectbox("One-Click Policy Package", preset_opts, index=0, key="sim_dist_preset")
+
+        d_row = model.district_n6_df[
+            (model.district_n6_df["state"] == sim_state) & (model.district_n6_df["district"] == sim_dist)
+        ].iloc[0]
+        means = model.policy_engine.means if model.policy_engine is not None else {}
+
+        preset_overrides: dict[str, float] = {}
+        if sel_preset != "Custom Sliders (No Preset)":
+            st.info(f"**{sel_preset}:** {POLICY_PRESETS[sel_preset]['description']}")
+            preset_overrides = _resolve_district_preset_overrides(model, d_row, sel_preset, year=sim_year)
+
+        st.markdown(f"#### Adjust NFHS-6 Policy Levers for **{sim_dist} ({sim_state})**")
+        overrides: dict[str, float] = {}
+        domains = ["Maternal Care", "Immunization", "Child Nutrition", "Socio-Demographic"]
+        cols = st.columns(2)
+        for d_idx, dom in enumerate(domains):
+            with cols[d_idx % 2]:
+                st.markdown(f"**{dom}**")
+                for lever in [lv for lv in POLICY_LEVERS if lv["domain"] == dom]:
+                    feat = str(lever["feature"])
+                    raw_val = d_row[feat] if feat in d_row.index else np.nan
+                    cur_val = float(raw_val) if pd.notna(raw_val) else float(means.get(feat, 50.0))
+                    min_v, max_v = float(lever["min"]), float(lever["max"])
+                    cur_val = float(np.clip(cur_val, min_v, max_v))
+                    default_val = float(np.clip(preset_overrides.get(feat, cur_val), min_v, max_v))
+                    sim_val = st.slider(
+                        f"{lever['label']} (baseline: {cur_val:.1f} {lever['unit']})",
+                        min_value=min_v,
+                        max_value=max_v,
+                        value=default_val,
+                        step=float(lever["step"]),
+                        key=f"dslider_{sim_state}_{sim_dist}_{sim_year}_{sel_preset}_{feat}",
+                    )
+                    if abs(sim_val - cur_val) > 1e-6:
+                        overrides[feat] = sim_val
+
+        d_sim = model.simulate_district_policy(sim_state, sim_dist, overrides=overrides, year=sim_year)
+        par_res = model.predict_region(sim_state, year=sim_year)
+        st.divider()
+        m1, m2, m3, m4 = st.columns(4)
+        m1.metric(f"{sim_dist} Baseline {sim_year} IMR", f"{d_sim['baseline_imr']:.2f}", delta=f"90% PI: {d_sim['baseline_lower90']:.1f}–{d_sim['baseline_upper90']:.1f}", delta_color="off")
+        m2.metric("Post-Policy District IMR", f"{d_sim['simulated_imr']:.2f}", delta=f"{d_sim['delta_imr']:+.2f} per 1,000", delta_color="inverse")
+        m3.metric("Lives Saved / 100k Births", f"{d_sim['lives_saved_per_100k']:,.0f}")
+        m4.metric(f"Parent State ({sim_state}) {sim_year}", f"{par_res['pred_imr']:.2f}", delta="Reconciled Canonical Scale", delta_color="off")
+
+        contribs = {k: v for k, v in d_sim["attributions"].items() if abs(v) > 0.01}
+        if contribs:
+            st.markdown("**Exact Additive District Policy Attribution Waterfall**")
+            sorted_diff = sorted(contribs.items(), key=lambda kv: abs(kv[1]), reverse=True)[:10]
+            labels = [k for k, _ in sorted_diff]
+            vals = [v for _, v in sorted_diff]
+            fig_dwf = go.Figure(
+                go.Waterfall(
+                    orientation="v",
+                    measure=["relative"] * len(labels) + ["total"],
+                    x=labels + ["Net IMR Change"],
+                    y=vals + [sum(vals)],
+                    decreasing=dict(marker=dict(color="#198754")),
+                    increasing=dict(marker=dict(color="#dc3545")),
+                    totals=dict(marker=dict(color="#0d6efd")),
+                )
+            )
+            fig_dwf.update_layout(yaxis_title="Change in District IMR (per 1,000 live births)", height=400, margin=dict(l=10, r=10, t=20, b=60))
+            st.plotly_chart(fig_dwf, use_container_width=True)
+        else:
+            st.info("Choose a **One-Click Policy Package** or move any slider above to simulate district-level IMR reduction.")
+        return
 
     s1, s2, s3, s4 = st.columns([1.2, 0.8, 0.8, 1.4])
     with s1:
@@ -761,15 +936,31 @@ def render_validation_tab(data: dict) -> None:
         fig_pd.update_layout(height=420)
         st.plotly_chart(fig_pd, use_container_width=True)
 
-    with st.expander("Unified v3.0 Architecture & Zero-Leakage Protocol", expanded=True):
+    with st.expander("Unified v4.0 Architecture, Progression Table & Zero-Leakage Protocol", expanded=True):
+        st_m = report["validation_h0_structural_zero_lag"]["state_core_metrics"]
+        d_m = report["validation_h0_structural_zero_lag"]["district_core_all34"]
+        a34_m = report["validation_unified_unseen_2024_all34"]["metrics"]
+        lh_15 = next(r for r in report["validation_long_horizon_to_2050"]["oot_2024_by_horizon"] if r["horizon_years"] == 15)
+        prog_df = pd.DataFrame(
+            [
+                {"Strict Out-of-Time Benchmark": "All-34 Near-Term Unseen 2024 R²", "v2.0": "93.08%", "v3.0": "93.15%", "v4.0 (Current)": f"{a34_m['unwt_r2_pct']:.2f}%"},
+                {"Strict Out-of-Time Benchmark": "Zero-Lag State Core (All-34 / Maj-22 2024 R²)", "v2.0": "75.79% / 83.22%", "v3.0": "75.79% / 83.22%", "v4.0 (Current)": f"{st_m['oot2024_all34_r2_pct']:.2f}% / {st_m['oot2024_maj22_r2_pct']:.2f}%"},
+                {"Strict Out-of-Time Benchmark": "Zero-Lag District Core (All-34 2024 R² / ρ)", "v2.0": "78.18% / 88.81%", "v3.0": "78.18% / 88.81%", "v4.0 (Current)": f"{d_m['unwt_r2_pct']:.2f}% / {d_m['spearman_rho_pct']:.2f}%"},
+                {"Strict Out-of-Time Benchmark": "NFHS-4 9-Year Out-of-Time (2015→2024 R² / WAPE)", "v2.0": "73.23% / 82.90%", "v3.0": "76.50% / 84.39%", "v4.0 (Current)": f"{lh_9['maj_unwt_r2_pct']:.2f}% / {lh_9['maj_unwt_wape_pct']:.2f}%"},
+                {"Strict Out-of-Time Benchmark": "15-Year Out-of-Time (2009→2024 R² / WAPE)", "v2.0": "64.29% / 80.50%", "v3.0": "68.59% / 82.53%", "v4.0 (Current)": f"{lh_15['maj_unwt_r2_pct']:.2f}% / {lh_15['maj_unwt_wape_pct']:.2f}%"},
+                {"Strict Out-of-Time Benchmark": "All-India 54-Yr Rolling 25-Yr (1975–2024 R² / WAPE)", "v2.0": "76.32% / 86.65%", "v3.0": "76.39% / 86.71%", "v4.0 (Current)": f"{lh_ind25['r2_pct']:.2f}% / {lh_ind25['wape_acc_pct']:.2f}%"},
+            ]
+        )
+        st.dataframe(prog_df, use_container_width=True, hide_index=True)
         st.markdown(
             f"""
-- **ONE Single Unified Model (`{ov['artifact_path']}`):** Covers **1971–2050** across all 36 States/UTs + All-India + 714 reconciled districts on India's official annual SRS-harmonized IMR scale.
-- **v3.0 Verified Upgrades (Zero Leakage):**
-  1. **Near-Term ML Refiners (`2015–2026`):** `h=1` (`{ov['components']['dynamic_h1_refiner']}`, **{h1_m['unwt_r2_pct']:.2f}% R² / {h1_m['popwt_r2_pct']:.2f}% PopWt R²**) and `h=2` (`{ov['components']['dynamic_h2_refiner']}`, **{h2_m['unwt_r2_pct']:.2f}% R²**).
-  2. **Blended UN IGME B3 + India Transitions + Causal NFHS Readiness (`2027–2050`):** Blends 88% pre-cutoff UN IGME peer transitions with 12% pre-cutoff Indian major-state transitions, population-adaptive Theil-Sen denoising, low-IMR biomedical frontier tapering (`floor = 1.8`), and strictly causal NFHS-3/4/5/6 health-readiness residuals.
-  3. **100% Monotone Policy Engine (`{ov['components'].get('policy_engine', 'SignConstrained_Monotone_Ridge_12Levers')}`):** Guarantees 12/12 strict medical monotonicity with exact analytical additive attribution and 2024–2050 cumulative infant lives saved.
-  4. **Exact Hierarchical Reconciliation:** All-India (`2015–2050`) is birth-weighted bottom-up across all 36 states; all 714 districts reconcile mathematically to their parent state (max gap = `{ov['district_parent_state_max_mean_gap']:.4f}`).
+- **ONE Single Unified Model (`{ov['artifact_path']}` v4.0):** Covers **1971–2050** across all 36 States/UTs + All-India + 714 reconciled districts on India's official annual SRS-harmonized IMR scale.
+- **v4.0 Verified Scientific Upgrades (Zero Leakage):**
+  1. **Near-Term ML Refiners (`2015–2026`):** `h=1` (`{ov['components']['dynamic_h1_refiner']}`, **{h1_m['unwt_r2_pct']:.2f}% R² / {h1_m['popwt_r2_pct']:.2f}% PopWt R²**) and **Hybrid Recursive `h=2`** (`{ov['components']['dynamic_h2_refiner']}`, 60% recursive `h=1→h=1` + 40% direct `h=2`, **{h2_m['unwt_r2_pct']:.2f}% Maj-22 R²**, All-34 Combined **{a34_m['unwt_r2_pct']:.2f}% R²**, eliminating `2025→2026` trajectory kinks across all 22 major states).
+  2. **Multi-Year Theil-Sen UN IGME B3 + Driver-Weighted Causal NFHS Readiness (`2027–2050`):** Blends 88% pre-cutoff UN IGME + 12% pre-cutoff Indian major-state transitions, multi-year pairwise Theil-Sen state ARR (`span ≥ 3 yr`), persistent driver-weighted causal NFHS-3/4/5/6 readiness (`ρ_nfhs = 0.96`), and low-IMR biomedical frontier tapering (`floor = 1.8`).
+  3. **Nonlinear Zero-Lag State & District Ensembles:** Fuses linear suites with `ExtraTreesRegressor` + `RBF KernelRidge` in $\\sqrt{{\\text{{IMR}}}}$ space — jumping zero-lag State R² to **{st_m['oot2024_maj22_r2_pct']:.2f}%** (All-34 **{st_m['oot2024_all34_r2_pct']:.2f}%**) and District R² to **{d_m['unwt_r2_pct']:.2f}%** (**Spearman ρ = {d_m['spearman_rho_pct']:.2f}%**).
+  4. **Heteroscedastic Sqrt-Scale Conformal 90% PIs:** Scales uncertainty smoothly with $\\sqrt{{\\widehat{{\\text{{IMR}}}}}}$ so low-IMR states (e.g., Kerala `[4.6, 8.6]`) receive sharper intervals than high-IMR states while keeping **100% Major-22 / 94.1% All-34 coverage**.
+  5. **100% Monotone State & District Policy Engine + Executive Briefs:** Supports all 36 States/UTs AND all 714 districts with guaranteed 12/12 clinical monotonicity, exact additive attribution, Rural–Urban equity tracking, and downloadable Markdown policy briefs (max district-parent gap = `{ov['district_parent_state_max_mean_gap']:.4f}`).
 """
         )
 
@@ -894,7 +1085,7 @@ def render_csv_upload_tab(model: UnifiedIMRModel) -> None:
 def main() -> None:
     st.title("🩺 Unified Indian Infant Mortality Rate (IMR) Predictor (1971–2050)")
     st.caption(
-        "ONE Single Unified Model v3.0 · 54-Year SRS History · NFHS-3/4/5/6 · 3-Scenario Forecasts to 2050 · 100% Monotone Policy Simulator · All 36 States/UTs & 714 Districts"
+        "ONE Single Unified Model v4.0 · 54-Year SRS History · NFHS-3/4/5/6 · 3-Scenario Forecasts to 2050 · 100% Monotone State & District Policy Simulator · Rural–Urban Equity · Executive Policy Briefs"
     )
 
     data = load_dashboard_data()

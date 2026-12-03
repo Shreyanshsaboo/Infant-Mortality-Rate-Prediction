@@ -209,14 +209,17 @@ def generate_unified_scenarios_and_sdg(
     model: UnifiedIMRModel,
     scenarios_path: Path = PREDICTIONS_DIR / "unified_scenarios_2024_2050.csv",
     sdg_path: Path = PREDICTIONS_DIR / "sdg_target_milestones.csv",
-) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Generate 3-scenario (Baseline, Accelerated SDG 3.2, Conservative) trajectories & SDG target years."""
+    equity_path: Path = PREDICTIONS_DIR / "rural_urban_equity_gap.csv",
+) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """Generate 3-scenario (Baseline, Accelerated SDG 3.2, Conservative) trajectories, SDG milestones & Rural-Urban equity."""
     scenarios_df = model.predict_all_scenarios(years=range(2024, MAX_SUPPORTED_YEAR + 1), include_india=True)
     sdg_df = model.compute_sdg_milestones(include_india=True)
+    equity_df = model.compute_rural_urban_equity(years=(2015, 2024, 2035, 2050), include_india=True)
     scenarios_path.parent.mkdir(parents=True, exist_ok=True)
     scenarios_df.to_csv(scenarios_path, index=False)
     sdg_df.to_csv(sdg_path, index=False)
-    return scenarios_df, sdg_df
+    equity_df.to_csv(equity_path, index=False)
+    return scenarios_df, sdg_df, equity_df
 
 
 def save_unified_metrics_and_reports(
@@ -224,6 +227,7 @@ def save_unified_metrics_and_reports(
     state_summary_df: pd.DataFrame,
     district_df: pd.DataFrame,
     sdg_df: pd.DataFrame | None = None,
+    equity_df: pd.DataFrame | None = None,
     metrics_dir: Path = METRICS_DIR,
 ) -> dict[str, Any]:
     """Persist short-horizon + 54-year long-horizon benchmark CSVs, explainability, and evaluation_report.json."""
@@ -285,10 +289,11 @@ def save_unified_metrics_and_reports(
             "components": {
                 "dynamic_h1_refiner": artifacts["h1_winner_name"],
                 "dynamic_h2_refiner": artifacts["h2_winner_name"],
-                "long_horizon_engine": "UN_IGME_B3_India_Blended_NFHS_Readiness_v3",
+                "long_horizon_engine": "UN_IGME_B3_India_Blended_TheilSen_WeightedNFHS_v4",
                 "policy_engine": "SignConstrained_Monotone_Ridge_12Levers",
                 "structural_state_core": artifacts["struct_winner_name"],
-                "structural_district_core": "ElasticNet_Sqrt",
+                "structural_district_core": "Unified_District_Ensemble",
+                "conformal_pi_mode": "Heteroscedastic_Sqrt_Conformal_NearTerm_LogExcess_LongHorizon",
             },
             "conformal_q90_halfwidths": {k: round(float(v), 3) for k, v in model.conformal_q90.items()},
             "long_horizon_log_excess_q90": lh["horizon_q90_log_excess"],
@@ -378,6 +383,11 @@ def save_unified_metrics_and_reports(
         "sdg_milestones_india": (
             sdg_df[sdg_df["state"] == "India"].iloc[0].to_dict()
             if sdg_df is not None and not sdg_df[sdg_df["state"] == "India"].empty
+            else {}
+        ),
+        "rural_urban_equity_india": (
+            equity_df[equity_df["state"] == "India"].iloc[0].to_dict()
+            if equity_df is not None and not equity_df[equity_df["state"] == "India"].empty
             else {}
         ),
         "top_10_features": artifacts["importance_df"].head(10).to_dict(orient="records"),
