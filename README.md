@@ -1,4 +1,4 @@
-# 🩺 India Infant Mortality Rate (IMR) Predictor (1971–2050)
+# India Infant Mortality Rate (IMR) Predictor (1971–2050)
 
 **One unified, easy-to-use AI platform that tracks 54 years of child survival across India and forecasts the next 26 years — for every state, every district, urban or rural area, three future policy scenarios, and any year from 1971 to 2050.**
 
@@ -9,7 +9,7 @@
 
 ---
 
-## 💡 Why Did We Build This?
+## Why Did We Build This?
 
 1. **Missing official numbers:** India's latest national health survey (**NFHS-6, 2023–24**) published rich health data — hospital births, prenatal checkups, child nutrition, vaccines, and women's education — but **left out infant mortality numbers**.
 2. **No single place to see the whole picture:** India's official annual government registry (**SRS**) tracks states back to 1971, but does not offer district-level numbers, 2050 forecasts, Rural–Urban equity tracking, UN SDG target countdowns, or interactive "what-if" policy testing.
@@ -17,20 +17,20 @@
 
 ---
 
-## ✨ What Can Anyone Do With This Tool?
+## What Can Anyone Do With This Tool?
 
-- **🗺️ Check any state & any year (1971–2050):** Pick any of India's **36 States & Union Territories** (or All-India), choose **Total, Rural, or Urban**, compare multiple states side-by-side, and track progress from **1971** and **NFHS-4 (2015)** all the way to **2050**.
-- **📄 Download One-Click Executive State Policy Briefs:** Generate a ready-to-share Markdown policy report for any State/UT (or All-India) summarizing 2015–2050 milestones, Rural–Urban gaps, SDG 3.2 countdown, policy package impact, and the **Top 5 Priority High-Risk Districts**.
-- **🏘️ Track the Rural–Urban Equity Gap (2015–2050):** See how the survival gap between rural and urban babies is narrowing across India (from **+12.5 deaths** in 2015 → **+7.3** in 2024 → **+1.7** by 2050 — a **76% gap reduction**).
-- **🎯 Explore 3 Future Scenarios & UN SDG Countdown:** Compare **Baseline**, **Accelerated SDG 3.2 (Universal Care)**, and **Conservative** paths through 2050 — and see the exact year each state crosses the UN child-survival benchmark (**IMR ≤ 12**).
-- **📍 Zoom into & Simulate Policies for all 714 Indian Districts:** Spot high-risk districts, see which local health factors drive risk, and run our **100% Medically Monotone Policy Simulator** for **any State/UT OR any individual district** — using **4 ready-made health packages** or 12 individual sliders with exact factor breakdowns and **cumulative baby lives saved through 2050**.
-- **📤 Upload your own spreadsheet (CSV) right in the browser:** Drop in any health indicators CSV for a new region and get instant IMR predictions, sharper safety ranges, and downloadable results.
+- **Check any state & any year (1971–2050):** Pick any of India's **36 States & Union Territories** (or All-India), choose **Total, Rural, or Urban**, compare multiple states side-by-side, and track progress from **1971** and **NFHS-4 (2015)** all the way to **2050**.
+- **Download One-Click Executive State Policy Briefs:** Generate a ready-to-share Markdown policy report for any State/UT (or All-India) summarizing 2015–2050 milestones, Rural–Urban gaps, SDG 3.2 countdown, policy package impact, and the **Top 5 Priority High-Risk Districts**.
+- **Track the Rural–Urban Equity Gap (2015–2050):** See how the survival gap between rural and urban babies is narrowing across India (from **+12.5 deaths** in 2015 → **+7.3** in 2024 → **+1.7** by 2050 — a **76% gap reduction**).
+- **Explore 3 Future Scenarios & UN SDG Countdown:** Compare **Baseline**, **Accelerated SDG 3.2 (Universal Care)**, and **Conservative** paths through 2050 — and see the exact year each state crosses the UN child-survival benchmark (**IMR ≤ 12**).
+- **Zoom into & Simulate Policies for all 714 Indian Districts:** Spot high-risk districts, see which local health factors drive risk, and run our **100% Medically Monotone Policy Simulator** for **any State/UT OR any individual district** — using **4 ready-made health packages** or 12 individual sliders with exact factor breakdowns and **cumulative baby lives saved through 2050**.
+- **Upload your own spreadsheet (CSV) right in the browser:** Drop in any health indicators CSV for a new region and get instant IMR predictions, sharper safety ranges, and downloadable results.
 
 ---
 
-## 📈 Where Is India Headed? (1971 → 2050, Scenarios & Equity)
+## Where Is India Headed? (1971 → 2050, Scenarios & Equity)
 
-In **1971**, India lost **129 babies** per 1,000 live births. Over the past 50+ years — thanks to vaccines, hospital deliveries, and better maternal care — that number fell by more than **80%**, reaching **24** in 2024. Our unified `v4.0` model projects India will drop to **9.5** by **2050** under current trends — or **7.2** with accelerated maternal & child care, hitting the UN SDG 3.2 target (**IMR ≤ 12**) **5 years earlier (2039 instead of 2044)**!
+In **1971**, India lost **129 babies** per 1,000 live births. Over the past 50+ years — thanks to vaccines, hospital deliveries, and better maternal care — that number fell by more than **80%**, reaching **24** in 2024. Our unified `v4.0` model projects India will drop to **9.5** by **2050** under current trends — or **7.2** with accelerated maternal & child care, hitting the UN SDG 3.2 target (**IMR ≤ 12**) **5 years earlier (2039 instead of 2044)**.
 
 ![3-Scenario Fan Chart and UN SDG 3.2 Countdown](outputs/figures/08_policy_scenarios_and_sdg_2050.png)
 
@@ -42,13 +42,13 @@ In **1971**, India lost **129 babies** per 1,000 live births. Over the past 50+ 
 | **Bihar** | — | 62 | 41.5 | 23.0 / **25.1** | 20.8 | **11.4** *(7.5 – 18.0)* | **2049** / **2042** *(-7 yrs)* |
 | **Kerala** | 58 | 14 | 11.0 | 8.0 / **6.4** | 6.4 | **3.6** *(2.9 – 4.8)* | **Achieved (≤2024)** |
 
-*(Even on **2024**, the model was never allowed to peek at 2024's real numbers — it predicted **23.9** for India vs real **24.0**, **35.8** for Madhya Pradesh vs real **36.0**, and **34.4** for Uttar Pradesh vs real **35.0**!)*
+*(Even on **2024**, the model was never allowed to peek at 2024's real numbers — it predicted **23.9** for India vs real **24.0**, **35.8** for Madhya Pradesh vs real **36.0**, and **34.4** for Uttar Pradesh vs real **35.0**.)*
 
 ![Rural–Urban Equity Gap Closing & Strict v2 -> v3 -> v4 Model Evolution](outputs/figures/09_rural_urban_equity_and_v4_ablation.png)
 
 ---
 
-## 🎯 How Accurate Is It? (Tested Fairly Without Peeking)
+## How Accurate Is It? (Tested Fairly Without Peeking)
 
 Because **2050 hasn't happened yet**, how do we know a 25-year forecast can be trusted?
 
@@ -68,11 +68,11 @@ We ran **time-machine tests**: we hid recent years from the model — pretending
 | **All-India 25-Year Test** *(1975–2024)* | 25 separate 25-year national tests | **87.1%** *(78.8% R²)* | **5.66 deaths** | — |
 | **Brand-New / Unseen Region** *(0 history)* | Accuracy on uploaded custom CSVs | **87.0%** *(86.0% R²)* | **2.70 deaths** | — |
 
-> **Plain-English Takeaway:** Across **every single horizon from 1 year to 25 years ahead**, the model achieves **84%–96% accuracy** (well above the 75% benchmark), and its realistic safety ranges scale with each state's mortality level — tighter for low-IMR states like Kerala (`4.6 – 8.6`) and appropriately wider for higher-IMR states — capturing the true outcome **90.3%–90.8%** of the time across 54 years of historical tests!
+> **Plain-English Takeaway:** Across **every single horizon from 1 year to 25 years ahead**, the model achieves **84%–96% accuracy** (well above the 75% benchmark), and its realistic safety ranges scale with each state's mortality level — tighter for low-IMR states like Kerala (`4.6 – 8.6`) and appropriately wider for higher-IMR states — capturing the true outcome **90.3%–90.8%** of the time across 54 years of historical tests.
 
 ---
 
-## 🧩 How the System Works (In Plain English)
+## How the System Works (In Plain English)
 
 ### 1. The Big Picture: From Raw Government Data to Live Predictions
 
@@ -141,12 +141,12 @@ sequenceDiagram
     AI-->>App: Returns exact baseline IMR + 2024–2050 trajectory
     You->>App: Adjust any of the 12 maternal, nutrition, vaccine, or schooling sliders
     App->>AI: Run 100% Monotone Policy Engine (12/12 verified clinical directions)
-    AI-->>App: Shows guaranteed-realistic IMR drop, exact breakdown & lives saved!
+    AI-->>App: Shows guaranteed-realistic IMR drop, exact breakdown & lives saved
 ```
 
 ---
 
-## 🚀 Try It Yourself in 3 Easy Steps
+## Try It Yourself in 3 Easy Steps
 
 ### Step 1: Install the required Python libraries
 ```bash
@@ -158,11 +158,11 @@ pip install -r requirements.txt
 streamlit run app/streamlit_app.py
 ```
 This opens a **5-tab web app** in your browser:
-1. **🗺️ India Explorer & 1971–2050 Scenarios:** Pick any state, drag the year slider from 1971 to 2050, toggle **3-Scenario Fan lines**, download a **One-Click Executive Policy Brief (.md)**, compare multiple states side-by-side, inspect the **Rural vs. Urban Equity Gap Tracker**, view the interactive India map, and check the **UN SDG 3.2 Target Year Table**.
-2. **📍 714-District Risk Explorer:** Filter districts by state, risk level, or name across 2024–2050.
-3. **🎛️ 100% Monotone Policy Simulator:** Switch seamlessly between **State / UT** and **Individual District (714 Districts)**, try **4 one-click health policy packages**, or move 12 individual sliders to see guaranteed-realistic IMR drops, exact breakdown charts, and **cumulative infant lives saved through 2050**.
-4. **🔬 Validation (1–25 Yr) & Diagnostics:** Inspect the **`v2.0 → v3.0 → v4.0` scientific progression table**, all 1-to-25-year time-machine tests, the **empirical 90% safety-range calibration audit**, and top health drivers.
-5. **📤 Upload Custom CSV & Predict:** Drag-and-drop your own health CSV (or download our 3-region sample template) to get instant canonical IMR predictions and downloadable CSV results.
+1. **India Explorer & 1971–2050 Scenarios:** Pick any state, drag the year slider from 1971 to 2050, toggle **3-Scenario Fan lines**, download a **One-Click Executive Policy Brief (.md)**, compare multiple states side-by-side, inspect the **Rural vs. Urban Equity Gap Tracker**, view the interactive India map, and check the **UN SDG 3.2 Target Year Table**.
+2. **714-District Risk Explorer:** Filter districts by state, risk level, or name across 2024–2050.
+3. **100% Monotone Policy Simulator:** Switch seamlessly between **State / UT** and **Individual District (714 Districts)**, try **4 one-click health policy packages**, or move 12 individual sliders to see guaranteed-realistic IMR drops, exact breakdown charts, and **cumulative infant lives saved through 2050**.
+4. **Validation (1–25 Yr) & Diagnostics:** Inspect the **`v2.0 → v3.0 → v4.0` scientific progression table**, all 1-to-25-year time-machine tests, the **empirical 90% safety-range calibration audit**, and top health drivers.
+5. **Upload Custom CSV & Predict:** Drag-and-drop your own health CSV (or download our 3-region sample template) to get instant canonical IMR predictions and downloadable CSV results.
 
 ### Step 3: Or Ask Quick Questions Directly in Your Terminal
 ```bash
@@ -182,7 +182,7 @@ PYTHONPATH=src python3 scripts/predict_dataset.py --state "India" --scenarios
 # View the UN SDG 3.2 Target Year Countdown across India & all 36 States/UTs
 PYTHONPATH=src python3 scripts/predict_dataset.py --sdg-milestones
 
-# Simulate a curated policy package for a State OR an individual District!
+# Simulate a curated policy package for a State OR an individual District
 PYTHONPATH=src python3 scripts/predict_dataset.py --state "Uttar Pradesh" --preset "Kerala Convergence Package"
 PYTHONPATH=src python3 scripts/predict_dataset.py --state "Uttar Pradesh" --district "Lucknow" --preset "NHM Maternal Care Boost"
 
@@ -192,7 +192,7 @@ PYTHONPATH=src python3 scripts/predict_dataset.py --input your_health_data.csv -
 
 ---
 
-## 🖼️ Ready-Made Visual Reports (`outputs/figures/`)
+## Ready-Made Visual Reports (`outputs/figures/`)
 
 1. **`01_unified_model_accuracy_overview.png`** — How accuracy holds above **84%** from 1 year out to 25 years out.
 2. **`02_unseen_2024_backtest_all34.png`** — Real vs. predicted 2024 IMR across all 34 SRS states (`93.8%` All-34 $R^2$).
@@ -207,13 +207,13 @@ PYTHONPATH=src python3 scripts/predict_dataset.py --input your_health_data.csv -
 ---
 
 <details>
-<summary><strong>🔬 For Data Scientists & Technical Reviewers (Click to expand full v4.0 methodology, metrics & folder structure)</strong></summary>
+<summary><strong>For Data Scientists & Technical Reviewers (Click to expand full v4.0 methodology, metrics & folder structure)</strong></summary>
 
 ### Model Components Inside `outputs/models/unified_imr_model.joblib` (`v4.0.0`)
 - **Canonical Target Scale:** India's official annual RGI SRS IMR (deaths per 1,000 live births). Rural/Urban structural training rows scale official annual SRS Total IMR by within-round NFHS-4/5 area-to-total ratios (`[0.45, 1.75]`), eliminating survey-vs-registry scale divergence.
 - **Near-Term Dynamic Refiners (`2015–2026`):**
   - `h=1` (`Unified_H1_Ensemble`: 45% `Ridge_K16` + 35% `Huber_K16` + 20% `BayesianRidge_K16`, selected via strictly causal `2021–2023` expanding-window CV): fuses 14 strictly pre-target spike-immune Theil-Sen/EMA/multi-lag SRS features + 16 NFHS-4/5/6 features. Untouched 2024 Major-22: **Unwt $R^2 = 98.57\%$**, **Pop-Wt $R^2 = 99.10\%$**, **WAPE = `96.40%`**, **MAE = `0.75`**, **100% within ±3 IMR**.
-  - `h=2` (`Unified_H2_Hybrid_Recursive`: 60% recursive `h=1 → h=1` rollout + 40% direct `Unified_H2_Ensemble`): Untouched 2024 Major-22 **Unwt $R^2 = 95.53\%$**, **Pop-Wt $R^2 = 96.84\%$**, **WAPE = `92.91%`**, **95.45% within ±3 IMR**, **All-34 `h=2` $R^2 = 92.19\%$** — boosting **Unified ALL-34 Combined 2024 $R^2$ from `93.15% → 93.82%`** (**WAPE `91.36%`**, **Pop-Wt $R^2 = 98.91\%$**) and cutting worst-case `2025 → 2026` transition step by **>5×** (`21/22` major states strictly non-increasing).
+  - `h=2` (`Unified_H2_Hybrid_Recursive`: 60% recursive `h=1 → h=1` rollout + 40% direct `Unified_H2_Ensemble`): Untouched 2024 Major-22 **Unwt $R^2 = 95.53\%$**, **Pop-Wt $R^2 = 96.84\%$**, **WAPE = `92.91%`**, **95.45% within ±3 IMR**, **All-34 `h=2` $R^2 = 92.19\%$** — boosting **Unified ALL-34 Combined 2024 $R^2$ from `93.15% → 93.82%`** (**WAPE `91.36%`**, **Pop-Wt $R^2 = 98.91\%$**) and cutting worst-case `2025 → 2026` transition step by **>5x** (`21/22` major states strictly non-increasing).
 - **Heteroscedastic Sqrt-Scale Conformal 90% PIs:**
   - Calibrates near-term split conformal residuals in $\sqrt{\text{IMR}}$ space ($[\max(\sqrt{\hat{y}} - q_{\sqrt{}}, 0.7)^2,\; (\sqrt{\hat{y}} + q_{\sqrt{}})^2]$), yielding sharper intervals for low-IMR states (e.g., Kerala 2024 `[4.61, 8.56]`, width `3.95` vs UP `[29.99, 39.14]`, width `9.15`) while maintaining **100.0% Major-22 / 94.1% All-34 empirical coverage**.
 - **Long-Horizon Demographic Engine (`UNIGMEDemographicForecaster v4`, `2027–2050` & `1971–2014`):**

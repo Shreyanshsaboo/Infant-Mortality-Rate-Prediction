@@ -38,7 +38,6 @@ from imr_predictor.unified_model import UnifiedIMRModel, load_unified_model  # n
 
 st.set_page_config(
     page_title="Unified Indian IMR Predictor (1971–2050)",
-    page_icon="🩺",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -270,7 +269,7 @@ def render_overview_tab(data: dict, model: UnifiedIMRModel) -> None:
         )
         brief_md = model.generate_state_policy_brief(q_state)
         st.download_button(
-            f"📄 Download {q_state} Executive Policy Brief (.md)",
+            f"Download {q_state} Executive Policy Brief (.md)",
             data=brief_md.encode("utf-8"),
             file_name=f"imr_policy_brief_{q_state.lower().replace(' ', '_')}.md",
             mime="text/markdown",
@@ -357,7 +356,7 @@ def render_overview_tab(data: dict, model: UnifiedIMRModel) -> None:
         st.plotly_chart(fig_tr, use_container_width=True)
 
     # Multi-State Side-by-Side Comparison (1971-2050)
-    with st.expander("📊 Compare Multiple States Side-by-Side (1971–2050)", expanded=False):
+    with st.expander("Compare Multiple States Side-by-Side (1971–2050)", expanded=False):
         cmp_col1, cmp_col2 = st.columns([2.2, 1.0])
         with cmp_col1:
             cmp_states = st.multiselect(
@@ -386,7 +385,7 @@ def render_overview_tab(data: dict, model: UnifiedIMRModel) -> None:
             st.plotly_chart(fig_cmp, use_container_width=True)
 
     # Rural vs Urban Equity Gap Tracker (2015 -> 2024 -> 2050)
-    with st.expander("🏘️ Rural vs. Urban Child-Survival Equity Gap Tracker (2015 → 2024 → 2050)", expanded=False):
+    with st.expander("Rural vs. Urban Child-Survival Equity Gap Tracker (2015 → 2024 → 2050)", expanded=False):
         ind_eq = report.get("rural_urban_equity_india", {})
         if ind_eq:
             eq1, eq2, eq3, eq4 = st.columns(4)
@@ -473,7 +472,7 @@ def render_overview_tab(data: dict, model: UnifiedIMRModel) -> None:
         st.plotly_chart(fig_rk, use_container_width=True)
 
     # UN SDG 3.2 Target Year Tracker Table
-    st.subheader("🎯 UN SDG 3.2 Target Year Countdown Across India & All 36 States/UTs")
+    st.subheader("UN SDG 3.2 Target Year Countdown Across India & All 36 States/UTs")
     st.caption(
         "Projected year each state reaches IMR ≤ 20, ≤ 15, and ≤ 12 (UN SDG 3.2 benchmark) under **Baseline** vs **Accelerated Universal Care**."
     )
@@ -966,7 +965,7 @@ def render_validation_tab(data: dict) -> None:
 
 
 def render_csv_upload_tab(model: UnifiedIMRModel) -> None:
-    st.subheader("📤 Upload Your Own Health Survey CSV & Predict Canonical IMR")
+    st.subheader("Upload Your Own Health Survey CSV & Predict Canonical IMR")
     st.markdown(
         "Upload **any wide or long-format health survey CSV** (new districts, custom regions, hypothetical health profiles, or NFHS tables). "
         "Even if your file only contains **5–10 core indicators**, the unified model automatically imputes missing columns, engineers composite health indices, and outputs canonical IMR with 90% prediction intervals."
@@ -1031,7 +1030,7 @@ def render_csv_upload_tab(model: UnifiedIMRModel) -> None:
         use_hist = st.checkbox("Fuse Known Indian State SRS History", value=False, key="csv_hist")
 
     st.download_button(
-        "⬇️ Download Sample Template CSV (3 Example Regions)",
+        "Download Sample Template CSV (3 Example Regions)",
         data=sample_df.to_csv(index=False).encode("utf-8"),
         file_name="sample_imr_input_template.csv",
         mime="text/csv",
@@ -1075,7 +1074,7 @@ def render_csv_upload_tab(model: UnifiedIMRModel) -> None:
     st.plotly_chart(fig_up, use_container_width=True)
 
     st.download_button(
-        "⬇️ Download Predictions CSV",
+        "Download Predictions CSV",
         data=preds_out.to_csv(index=False).encode("utf-8"),
         file_name="predicted_canonical_imr.csv",
         mime="text/csv",
@@ -1083,7 +1082,7 @@ def render_csv_upload_tab(model: UnifiedIMRModel) -> None:
 
 
 def main() -> None:
-    st.title("🩺 Unified Indian Infant Mortality Rate (IMR) Predictor (1971–2050)")
+    st.title("Unified Indian Infant Mortality Rate (IMR) Predictor (1971–2050)")
     st.caption(
         "ONE Single Unified Model v4.0 · 54-Year SRS History · NFHS-3/4/5/6 · 3-Scenario Forecasts to 2050 · 100% Monotone State & District Policy Simulator · Rural–Urban Equity · Executive Policy Briefs"
     )
@@ -1093,11 +1092,11 @@ def main() -> None:
 
     tab1, tab2, tab3, tab4, tab5 = st.tabs(
         [
-            "🗺️ India Explorer & 1971–2050 Scenarios",
-            "📍 714-District Risk Explorer",
-            "🎛️ 100% Monotone Policy Simulator",
-            "🔬 Validation (1–25 Yr) & Diagnostics",
-            "📤 Upload Custom CSV & Predict",
+            "India Explorer & 1971–2050 Scenarios",
+            "714-District Risk Explorer",
+            "100% Monotone Policy Simulator",
+            "Validation (1–25 Yr) & Diagnostics",
+            "Upload Custom CSV & Predict",
         ]
     )
 
