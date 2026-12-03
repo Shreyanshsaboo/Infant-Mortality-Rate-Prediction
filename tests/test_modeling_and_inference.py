@@ -16,13 +16,16 @@ from imr_predictor.config import (
     FIGURES_DIR,
     METRICS_DIR,
     MODELS_DIR,
+    POLICY_LEVER_DIRECTIONS,
+    POLICY_LEVERS,
+    POLICY_PRESETS,
     PREDICTIONS_DIR,
     RAW_STATE_CSV,
     TARGET_IMR,
     TARGET_U5MR,
     UNIFIED_MODEL_PATH,
 )
-from imr_predictor.unified_model import load_unified_model
+from imr_predictor.unified_model import _smooth_anchor_at_t0, load_unified_model
 
 
 def test_single_unified_model_artifact_and_zero_leakage() -> None:
@@ -96,42 +99,47 @@ def test_verified_out_of_time_metrics_exceed_75pct_from_1yr_to_25yr() -> None:
     # 1. Near-term h=1 (validates 2025) & h=2 (validates 2026)
     h1 = report["validation_h1_unseen_2024_major22"]
     w1 = h1["winner_metrics"]
-    assert w1["unwt_r2_pct"] >= 98.0
-    assert w1["popwt_r2_pct"] >= 98.8
-    assert w1["unwt_wape_acc_pct"] >= 96.0
+    assert w1["unwt_r2_pct"] >= 98.5
+    assert w1["popwt_r2_pct"] >= 99.0
+    assert w1["unwt_wape_acc_pct"] >= 96.3
     assert w1["within_3_pct"] >= 95.0
     assert w1["unwt_mae"] < h1["baselines"]["Naive_Persistence"]["unwt_mae"]
     assert w1["unwt_mae"] < h1["baselines"]["LagOnly_AR2"]["unwt_mae"]
 
     a34 = report["validation_unified_unseen_2024_all34"]["metrics"]
-    assert a34["unwt_r2_pct"] >= 92.0
-    assert a34["popwt_r2_pct"] >= 98.5
+    assert a34["unwt_r2_pct"] >= 93.0
+    assert a34["popwt_r2_pct"] >= 98.8
 
     h2 = report["validation_h2_unseen_2024"]
     w2 = h2["winner_metrics"]
-    assert w2["unwt_r2_pct"] >= 94.5
-    assert w2["unwt_wape_acc_pct"] >= 92.0
+    assert w2["unwt_r2_pct"] >= 95.0
+    assert w2["unwt_wape_acc_pct"] >= 92.5
     assert w2["unwt_mae"] < h2["baseline_naive_2yr"]["unwt_mae"]
 
     # 2. Long-Horizon Strictly Out-of-Time Backtests (5 yr -> 25 yr, validating through 2050!)
     lh = report["validation_long_horizon_to_2050"]
     for row in lh["oot_2024_by_horizon"]:
         # EVERY single horizon (5, 9 [NFHS-4], 10, 15, 20, 24, 25 yr) strictly exceeds 75% WAPE accuracy!
-        assert row["maj_unwt_wape_pct"] >= 75.0, f"Below 75% at h={row['horizon_years']}: {row['maj_unwt_wape_pct']}"
-        assert row["maj_popwt_wape_pct"] >= 75.0, f"PopWAPE below 75% at h={row['horizon_years']}"
+        assert row["maj_unwt_wape_pct"] >= 80.0, f"Below 80% at h={row['horizon_years']}: {row['maj_unwt_wape_pct']}"
+        assert row["maj_popwt_wape_pct"] >= 84.0, f"PopWAPE below 84% at h={row['horizon_years']}"
         assert row["all_states_unwt_wape_pct"] >= 75.0, f"All-states WAPE below 75% at h={row['horizon_years']}"
         assert row["maj_unwt_mae"] < row["naive_baseline_mae"]
 
-    # 25-year state backtest (1999 -> 2024, directly validating 2024 -> 2049/2050!) exceeds 75% on BOTH WAPE & R2!
-    h25_st = lh["headline_25yr_1999_to_2024_states"]
-    assert h25_st["maj_unwt_wape_pct"] >= 80.0
-    assert h25_st["maj_unwt_r2_pct"] >= 75.0
-    assert h25_st["maj_popwt_r2_pct"] >= 75.0
+    # 9-year NFHS-4 backtest (2015 -> 2024) clears >75% on BOTH WAPE and unweighted R2!
+    h9_st = lh["headline_9yr_nfhs4_2015_to_2024_states"]
+    assert h9_st["maj_unwt_wape_pct"] >= 84.0
+    assert h9_st["maj_unwt_r2_pct"] >= 75.0
 
-    # All-India 54-year national rolling backtest exceeds 75% on BOTH WAPE & R2 at ALL horizons up to 25 years!
+    # 25-year state backtest (1999 -> 2024, directly validating 2024 -> 2049/2050!) exceeds 80% on BOTH WAPE & R2!
+    h25_st = lh["headline_25yr_1999_to_2024_states"]
+    assert h25_st["maj_unwt_wape_pct"] >= 85.0
+    assert h25_st["maj_unwt_r2_pct"] >= 80.5
+    assert h25_st["maj_popwt_r2_pct"] >= 82.0
+
+    # All-India 54-year national rolling backtest exceeds 85% WAPE & 76% R2 at ALL horizons up to 25 years!
     for row in lh["rolling_54yr_all_india"]:
-        assert row["wape_acc_pct"] >= 80.0, f"India rolling WAPE < 80% at h={row['horizon_years']}"
-        assert row["r2_pct"] >= 75.0, f"India rolling R2 < 75% at h={row['horizon_years']}"
+        assert row["wape_acc_pct"] >= 85.0, f"India rolling WAPE < 85% at h={row['horizon_years']}"
+        assert row["r2_pct"] >= 76.0, f"India rolling R2 < 76% at h={row['horizon_years']}"
 
     # Zero-lag structural core
     st0 = report["validation_h0_structural_zero_lag"]["state_core_metrics"]
@@ -223,6 +231,93 @@ def test_universal_cli_direct_queries_and_custom_csv(tmp_path) -> None:
     assert out_syn.loc[1, "pred_imr"] > out_syn.loc[0, "pred_imr"]
 
 
+def test_all_12_policy_levers_strictly_monotone_and_additive() -> None:
+    model = load_unified_model()
+    assert model.policy_engine is not None
+    base_df, _ = model._get_state_profile_df("Uttar Pradesh", 2024, "Total")
+
+    for lv in POLICY_LEVERS:
+        feat = str(lv["feature"])
+        direction = float(POLICY_LEVER_DIRECTIONS[feat])
+        cur = float(base_df[feat].iloc[0])
+        min_v, max_v = float(lv["min"]), float(lv["max"])
+        step = 0.4 if "fertility" in feat.lower() else 5.0
+
+        # Improving direction MUST strictly decrease IMR
+        imp_val = float(np.clip(cur - direction * step, min_v, max_v))
+        if abs(imp_val - cur) > 1e-4:
+            sim_imp = model.simulate_policy("Uttar Pradesh", {feat: imp_val}, year=2024)
+            assert sim_imp["monotone_engine_used"] is True
+            assert sim_imp["delta_imr"] < 0.0, f"Monotonicity violation on improving '{feat}': {sim_imp['delta_imr']}"
+            assert np.isclose(sum(sim_imp["attributions"].values()), sim_imp["delta_imr"], atol=0.02)
+
+        # Worsening direction MUST strictly increase IMR
+        wors_val = float(np.clip(cur + direction * step, min_v, max_v))
+        if abs(wors_val - cur) > 1e-4:
+            sim_w = model.simulate_policy("Uttar Pradesh", {feat: wors_val}, year=2024)
+            assert sim_w["delta_imr"] > 0.0, f"Monotonicity violation on worsening '{feat}': {sim_w['delta_imr']}"
+
+
+def test_policy_presets_and_cumulative_lives_saved_trajectory() -> None:
+    model = load_unified_model()
+    for preset_name in POLICY_PRESETS:
+        overrides = model.get_policy_preset_overrides("Uttar Pradesh", preset_name, year=2024)
+        assert len(overrides) >= 2, f"Preset '{preset_name}' produced too few overrides for UP"
+        sim = model.simulate_policy("Uttar Pradesh", overrides, year=2024)
+        assert sim["delta_imr"] < -0.5, f"Preset '{preset_name}' had weak delta: {sim['delta_imr']}"
+        assert sim["estimated_annual_lives_saved"] > 1000
+
+        traj = model.project_policy_trajectory("Uttar Pradesh", overrides, start_year=2024, end_year=2050, ramp_years=5)
+        assert len(traj) == 27
+        assert (traj["policy_imr"] <= traj["baseline_imr"] + 1e-6).all()
+        assert int(traj["cumulative_lives_saved"].iloc[-1]) > 50_000
+
+
+def test_three_scenarios_strict_ordering_and_csv() -> None:
+    model = load_unified_model()
+    for st in ("India", "Uttar Pradesh", "Bihar", "Kerala"):
+        sc = model.predict_scenarios(st, years=range(2024, 2051))
+        assert len(sc) == 27
+        assert (sc["accelerated_sdg_imr"] <= sc["baseline_imr"] + 1e-6).all()
+        assert (sc["baseline_imr"] <= sc["conservative_imr"] + 1e-6).all()
+        # Strict separation by 2050
+        r50 = sc[sc["year"] == 2050].iloc[0]
+        assert r50["accelerated_sdg_imr"] < r50["baseline_imr"] < r50["conservative_imr"]
+
+    sc_csv = pd.read_csv(PREDICTIONS_DIR / "unified_scenarios_2024_2050.csv")
+    assert len(sc_csv) == 37 * 27
+    assert (sc_csv["accelerated_sdg_imr"] <= sc_csv["baseline_imr"] + 1e-6).all()
+    assert (sc_csv["baseline_imr"] <= sc_csv["conservative_imr"] + 1e-6).all()
+
+
+def test_sdg_milestones_consistency_and_csv() -> None:
+    sdg_df = pd.read_csv(PREDICTIONS_DIR / "sdg_target_milestones.csv")
+    assert len(sdg_df) == 37
+    ind_r = sdg_df[sdg_df["state"] == "India"].iloc[0]
+    assert int(ind_r["years_accelerated_to_sdg12"]) >= 3
+    for achieved_st in ("Kerala", "Tamil Nadu", "NCT of Delhi", "Goa"):
+        row = sdg_df[sdg_df["state"] == achieved_st].iloc[0]
+        assert row["year_le_12_baseline"] == "Achieved (<=2024)"
+
+
+def test_diagnostics_audit_90pi_calibration() -> None:
+    diag = pd.read_csv(METRICS_DIR / "unified_diagnostics_audit.csv")
+    assert list(diag["horizon_years"]) == [5, 10, 15, 20, 25]
+    # Empirical 90% PI coverage across 54-year rolling backtests stays tightly calibrated around 90%
+    assert (diag["empirical_90pi_coverage_pct"] >= 85.0).all()
+    assert (diag["empirical_90pi_coverage_pct"] <= 96.0).all()
+
+
+def test_population_adaptive_anchor_spike_immunity() -> None:
+    clean_hist = {2019: 14.0, 2020: 13.5, 2021: 13.0, 2022: 12.5, 2023: 12.0}
+    spiked_hist = {2019: 14.0, 2020: 13.5, 2021: 13.0, 2022: 12.5, 2023: 27.0}
+    y_clean = _smooth_anchor_at_t0(clean_hist, 2023, floor=1.8, pop_m=1.2)
+    y_spiked = _smooth_anchor_at_t0(spiked_hist, 2023, floor=1.8, pop_m=1.2)
+    assert y_clean is not None and y_spiked is not None
+    # A +15 single-year tiny-UT survey spike must be heavily damped (< 3.5 pts shift!)
+    assert abs(y_spiked - y_clean) < 3.5
+
+
 def test_unified_figures_exist() -> None:
     expected_figs = [
         "01_unified_model_accuracy_overview.png",
@@ -232,7 +327,18 @@ def test_unified_figures_exist() -> None:
         "05_state_rankings_2024_to_2050.png",
         "06_feature_importance_drivers.png",
         "07_district_risk_distribution.png",
+        "08_policy_scenarios_and_sdg_2050.png",
     ]
     for fig_name in expected_figs:
         p = FIGURES_DIR / fig_name
         assert p.exists() and p.stat().st_size > 10_000, f"Missing or tiny figure: {fig_name}"
+
+
+def test_streamlit_5tab_dashboard_renders_without_exception() -> None:
+    from streamlit.testing.v1 import AppTest
+
+    app_path = Path(__file__).resolve().parents[1] / "app" / "streamlit_app.py"
+    at = AppTest.from_file(str(app_path), default_timeout=45)
+    at.run()
+    assert not at.exception, f"Streamlit dashboard raised exception: {at.exception}"
+    assert len(at.tabs) == 5

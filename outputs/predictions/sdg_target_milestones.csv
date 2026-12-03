@@ -1,0 +1,38 @@
+state,imr_2024,imr_2030_baseline,imr_2030_accelerated,imr_2050_baseline,imr_2050_accelerated,imr_2050_conservative,year_le_20_baseline,year_le_20_accelerated,year_le_15_baseline,year_le_15_accelerated,year_le_12_baseline,year_le_12_accelerated,years_accelerated_to_sdg12
+Madhya Pradesh,35.83,27.83,25.61,12.32,9.1,15.92,2038,2035,2045,2040,>2050,2045,6
+Chhattisgarh,34.83,27.47,25.29,12.18,9.02,15.73,2038,2035,2045,2040,>2050,2044,7
+Uttar Pradesh,34.41,27.77,25.56,12.51,9.25,16.17,2039,2035,2046,2041,>2050,2045,6
+Assam,29.7,23.41,21.57,10.76,8.08,13.85,2034,2032,2042,2037,2048,2042,6
+Odisha,29.56,22.03,20.31,9.98,7.53,12.81,2033,2031,2040,2036,2045,2040,5
+Rajasthan,29.53,23.55,21.7,10.78,8.1,13.87,2034,2032,2042,2037,2048,2042,6
+Meghalaya,26.18,23.73,21.88,11.13,8.42,14.28,2035,2032,2042,2038,2048,2043,5
+Jharkhand,25.98,20.74,19.13,9.96,7.54,12.77,2031,2030,2039,2035,2045,2040,5
+Bihar,25.1,20.68,19.08,9.91,7.52,12.68,2031,2030,2039,2035,2045,2040,5
+Haryana,24.47,17.49,16.15,8.2,6.3,10.34,2028,2027,2034,2032,2040,2036,4
+India,23.88,19.1,17.63,9.08,6.89,11.53,2029,2028,2037,2034,2042,2038,4
+Uttarakhand,20.66,16.99,15.71,7.99,6.19,9.93,2025,2025,2033,2031,2039,2035,4
+Gujarat,20.07,16.15,14.93,7.92,6.13,9.87,2025,2025,2032,2030,2038,2035,3
+Andhra Pradesh,18.22,13.66,12.65,6.83,5.32,8.43,Achieved (<=2024),Achieved (<=2024),2028,2028,2034,2031,3
+Arunachal Pradesh,16.96,15.68,14.52,7.88,6.13,9.74,Achieved (<=2024),Achieved (<=2024),2032,2030,2038,2034,4
+Telangana,16.65,12.84,11.9,6.57,5.13,8.08,Achieved (<=2024),Achieved (<=2024),2027,2026,2032,2030,2
+Ladakh,16.64,13.15,12.18,6.84,5.33,8.43,Achieved (<=2024),Achieved (<=2024),2027,2026,2033,2031,2
+Punjab,16.59,13.24,12.27,6.63,5.19,8.15,Achieved (<=2024),Achieved (<=2024),2028,2027,2033,2031,2
+Dadra & Nagar Haveli and Daman & Diu,16.27,10.28,9.53,5.71,4.46,7.03,Achieved (<=2024),Achieved (<=2024),2025,2025,2025,2025,0
+Mizoram,15.93,10.41,9.65,5.89,4.6,7.25,Achieved (<=2024),Achieved (<=2024),2025,2025,2026,2026,0
+West Bengal,15.91,12.5,11.59,6.56,5.13,8.07,Achieved (<=2024),Achieved (<=2024),2026,2025,2032,2030,2
+Karnataka,15.45,12.51,11.6,6.48,5.08,7.95,Achieved (<=2024),Achieved (<=2024),2026,2026,2032,2030,2
+Tripura,14.38,12.17,11.29,6.64,5.19,8.16,Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),2031,2029,2
+Jammu and Kashmir,14.25,12.86,11.95,6.48,5.1,7.93,Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),2032,2030,2
+Himachal Pradesh,14.1,10.15,9.43,5.49,4.32,6.72,Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),2027,2026,1
+Maharashtra,13.67,11.11,10.33,6.02,4.73,7.37,Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),2029,2028,1
+NCT of Delhi,11.81,9.8,9.14,5.53,4.37,6.76,Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),0
+Tamil Nadu,11.29,9.31,8.69,5.22,4.15,6.37,Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),0
+Sikkim,10.26,7.51,7.02,4.43,3.55,5.4,Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),0
+Chandigarh,10.14,7.7,7.2,4.63,3.69,5.65,Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),0
+Lakshadweep,9.14,6.24,5.84,3.92,3.16,4.77,Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),0
+Andaman and Nicobar Islands,9.08,8.48,7.94,4.98,4.02,6.06,Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),0
+Nagaland,7.96,9.32,8.74,5.51,4.48,6.7,Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),0
+Goa,7.67,6.89,6.47,4.16,3.45,4.99,Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),0
+Puducherry,6.87,6.3,5.93,3.86,3.26,4.55,Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),0
+Kerala,6.43,6.58,6.2,4.03,3.42,4.73,Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),0
+Manipur,2.8,2.83,2.75,2.37,2.21,2.55,Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),Achieved (<=2024),0

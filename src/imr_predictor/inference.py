@@ -205,10 +205,25 @@ def generate_unified_district_estimates(
     return merged
 
 
+def generate_unified_scenarios_and_sdg(
+    model: UnifiedIMRModel,
+    scenarios_path: Path = PREDICTIONS_DIR / "unified_scenarios_2024_2050.csv",
+    sdg_path: Path = PREDICTIONS_DIR / "sdg_target_milestones.csv",
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Generate 3-scenario (Baseline, Accelerated SDG 3.2, Conservative) trajectories & SDG target years."""
+    scenarios_df = model.predict_all_scenarios(years=range(2024, MAX_SUPPORTED_YEAR + 1), include_india=True)
+    sdg_df = model.compute_sdg_milestones(include_india=True)
+    scenarios_path.parent.mkdir(parents=True, exist_ok=True)
+    scenarios_df.to_csv(scenarios_path, index=False)
+    sdg_df.to_csv(sdg_path, index=False)
+    return scenarios_df, sdg_df
+
+
 def save_unified_metrics_and_reports(
     artifacts: dict[str, Any],
     state_summary_df: pd.DataFrame,
     district_df: pd.DataFrame,
+    sdg_df: pd.DataFrame | None = None,
     metrics_dir: Path = METRICS_DIR,
 ) -> dict[str, Any]:
     """Persist short-horizon + 54-year long-horizon benchmark CSVs, explainability, and evaluation_report.json."""
@@ -224,6 +239,7 @@ def save_unified_metrics_and_reports(
     lh["oot_2024_long_horizon_df"].to_csv(metrics_dir / "unified_long_horizon_2024_backtest.csv", index=False)
     lh["rolling_state_long_horizon_df"].to_csv(metrics_dir / "unified_rolling_54yr_state_backtest.csv", index=False)
     lh["rolling_india_54yr_df"].to_csv(metrics_dir / "unified_rolling_54yr_india_backtest.csv", index=False)
+    lh["diagnostics_audit_df"].to_csv(metrics_dir / "unified_diagnostics_audit.csv", index=False)
     lh["backtest_25yr_1999_to_2024_df"].to_csv(metrics_dir / "unified_backtest_25yr_1999_to_2024.csv", index=False)
     lh["backtest_20yr_2004_to_2024_df"].to_csv(metrics_dir / "unified_backtest_20yr_2004_to_2024.csv", index=False)
     lh["backtest_nfhs4_2015_to_2024_df"].to_csv(metrics_dir / "unified_backtest_nfhs4_2015_to_2024.csv", index=False)
@@ -269,7 +285,8 @@ def save_unified_metrics_and_reports(
             "components": {
                 "dynamic_h1_refiner": artifacts["h1_winner_name"],
                 "dynamic_h2_refiner": artifacts["h2_winner_name"],
-                "long_horizon_engine": "UN_IGME_B3_NonParametric_Hierarchical_Convergence",
+                "long_horizon_engine": "UN_IGME_B3_India_Blended_NFHS_Readiness_v3",
+                "policy_engine": "SignConstrained_Monotone_Ridge_12Levers",
                 "structural_state_core": artifacts["struct_winner_name"],
                 "structural_district_core": "ElasticNet_Sqrt",
             },
@@ -356,6 +373,13 @@ def save_unified_metrics_and_reports(
             "kerala_2050_pred": float(kl_row["pred_2050_imr"]),
         },
         "district_risk_tier_counts_2024": district_df["risk_tier"].value_counts().to_dict(),
+        "policy_engine_monotone_12_levers": artifacts.get("policy_engine_metrics", {}),
+        "diagnostics_audit_by_horizon": lh["diagnostics_audit_df"].to_dict(orient="records"),
+        "sdg_milestones_india": (
+            sdg_df[sdg_df["state"] == "India"].iloc[0].to_dict()
+            if sdg_df is not None and not sdg_df[sdg_df["state"] == "India"].empty
+            else {}
+        ),
         "top_10_features": artifacts["importance_df"].head(10).to_dict(orient="records"),
     }
 

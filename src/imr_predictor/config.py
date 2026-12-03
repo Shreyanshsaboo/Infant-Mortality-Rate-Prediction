@@ -424,3 +424,76 @@ FUSION_NFHS_FEATURES: list[str] = [
 FUSION_CORE_FEATURES: list[str] = FUSION_LAG_FEATURES + FUSION_NFHS_FEATURES
 
 ALL_INDIA_STATES_36: list[str] = sorted(STATE_POP_MILLIONS.keys())
+
+# Epidemiological direction for each policy lever:
+#   -1.0 = protective intervention (higher coverage -> LOWER IMR)
+#   +1.0 = risk factor (higher prevalence -> HIGHER IMR)
+POLICY_LEVER_DIRECTIONS: dict[str, float] = {
+    "ANC: 4+ visits (%)": -1.0,
+    "ANC visit in first trimester (%)": -1.0,
+    "Institutional births (%)": -1.0,
+    "Mother took IFA 100+ days (%)": -1.0,
+    "PNC for mother within 2 days (%)": -1.0,
+    "Child received BCG (%)": -1.0,
+    "Child received measles/MCV 1st dose (%)": -1.0,
+    "Children under 5 stunted (%)": +1.0,
+    "Children under 5 underweight (%)": +1.0,
+    "Women (15-49) with 10+ years schooling (%)": -1.0,
+    "Women 20-24 married before age 18 (%)": +1.0,
+    "Total fertility rate (children per woman)": +1.0,
+}
+
+# One-click curated Indian public-health intervention packages for the Policy Simulator
+POLICY_PRESETS: dict[str, dict[str, object]] = {
+    "NHM Maternal Care Boost": {
+        "description": "Scale 4+ ANC visits, 1st-trimester checkups, institutional deliveries, IFA 100+ days, and 2-day postnatal care to high-performing NHM targets.",
+        "targets": {
+            "ANC: 4+ visits (%)": 85.0,
+            "ANC visit in first trimester (%)": 85.0,
+            "Institutional births (%)": 96.0,
+            "Mother took IFA 100+ days (%)": 70.0,
+            "PNC for mother within 2 days (%)": 90.0,
+        },
+    },
+    "Poshan Abhiyaan Nutrition": {
+        "description": "Cut child stunting and underweight prevalence by 10 percentage points (toward national Poshan 2.0 nutrition goals) and boost maternal IFA intake.",
+        "deltas": {
+            "Children under 5 stunted (%)": -10.0,
+            "Children under 5 underweight (%)": -10.0,
+            "Mother took IFA 100+ days (%)": +20.0,
+        },
+    },
+    "Girls' Education & Delayed Marriage": {
+        "description": "Raise women's 10+ years schooling by 15 percentage points, halve underage marriage (<18 yrs), and bring TFR toward replacement (<= 2.0).",
+        "deltas": {
+            "Women (15-49) with 10+ years schooling (%)": +15.0,
+            "Women 20-24 married before age 18 (%)": -10.0,
+            "Total fertility rate (children per woman)": -0.3,
+        },
+    },
+    "Kerala Convergence Package": {
+        "description": "Converge all 12 maternal, immunization, nutrition, and female education levers to Kerala's benchmark NFHS-6 profile.",
+        "reference_state": "Kerala",
+    },
+}
+
+# Long-horizon 2025-2050 scenario trajectory profiles (excess-IMR ARR shifts)
+SCENARIO_PROFILES: dict[str, dict[str, object]] = {
+    "baseline": {
+        "label": "Baseline (Current Trajectory)",
+        "arr_shift": 0.0,
+        "description": "Continuation of India's empirical UN IGME B3 + NFHS-6 convergence curve.",
+    },
+    "accelerated_sdg": {
+        "label": "Accelerated SDG 3.2 (Universal Care)",
+        "arr_shift": +0.015,
+        "description": "Accelerated +1.5%/yr excess-IMR decline matching top-performing Asian peers via universal ANC, nutrition, and female schooling.",
+    },
+    "conservative": {
+        "label": "Conservative (Slower Progress)",
+        "arr_shift": -0.012,
+        "description": "Slower -1.2%/yr decline reflecting stalled health investment or regional implementation bottlenecks.",
+    },
+}
+
+SDG_MILESTONE_THRESHOLDS: tuple[float, ...] = (20.0, 15.0, 12.0)

@@ -1,4 +1,4 @@
-"""Generate 7 publication-grade figures for the Single Unified Indian IMR Platform (1971-2050)."""
+"""Generate 8 publication-grade figures for the Single Unified Indian IMR Platform (1971-2050)."""
 
 from __future__ import annotations
 
@@ -26,9 +26,11 @@ def generate_unified_figures(
     traj_80yr_df: pd.DataFrame,
     state_summary_df: pd.DataFrame,
     district_df: pd.DataFrame,
+    scenarios_df: pd.DataFrame | None = None,
+    sdg_df: pd.DataFrame | None = None,
     figures_dir: Path = FIGURES_DIR,
 ) -> list[Path]:
-    """Generate 7 publication-grade PNG charts covering 1-to-25-year validation and 1971-2050 forecasts."""
+    """Generate 8 publication-grade PNG charts covering 1-to-25-year validation, 1971-2050 forecasts & SDG scenarios."""
     figures_dir.mkdir(parents=True, exist_ok=True)
     for stale in (
         "03_unseen_2024_h2_validation.png",
@@ -255,5 +257,81 @@ def generate_unified_figures(
     fig.savefig(p7, dpi=180)
     plt.close(fig)
     saved.append(p7)
+
+    # 8. 3-Scenario Fan Chart (2024-2050) + UN SDG 3.2 Target Year Countdown (IMR <= 12)
+    if scenarios_df is not None and not scenarios_df.empty and sdg_df is not None and not sdg_df.empty:
+        fig, axes = plt.subplots(1, 2, figsize=(13.4, 5.8))
+        sc_colors = {"India": "#111111", "Uttar Pradesh": "#dc3545", "Madhya Pradesh": "#fd7e14"}
+        for st, col in sc_colors.items():
+            sub_s = scenarios_df[scenarios_df["state"] == st].sort_values("year")
+            if sub_s.empty:
+                continue
+            axes[0].fill_between(
+                sub_s["year"],
+                sub_s["accelerated_sdg_imr"],
+                sub_s["conservative_imr"],
+                color=col,
+                alpha=0.14,
+            )
+            axes[0].plot(
+                sub_s["year"],
+                sub_s["baseline_imr"],
+                "-",
+                color=col,
+                linewidth=2.3,
+                label=f"{st} Baseline ({sub_s.iloc[0]['baseline_imr']:.1f} -> {sub_s.iloc[-1]['baseline_imr']:.1f})",
+            )
+            axes[0].plot(
+                sub_s["year"],
+                sub_s["accelerated_sdg_imr"],
+                "--",
+                color=col,
+                linewidth=1.5,
+                alpha=0.85,
+            )
+        axes[0].axhline(12.0, color="#198754", linestyle=":", linewidth=1.8, label="UN SDG 3.2 Benchmark (IMR <= 12)")
+        axes[0].set_xlim(2024, 2050)
+        axes[0].set_ylim(0, 46)
+        axes[0].set_xlabel("Year (2024–2050)")
+        axes[0].set_ylabel("Infant Mortality Rate (per 1,000 live births)")
+        axes[0].set_title("3-Scenario Fan (2024–2050)\nSolid=Baseline · Dashed=Accelerated SDG · Band=Conservative–SDG", fontsize=10.5)
+        axes[0].legend(loc="upper right", fontsize=8.0)
+
+        # Right panel: High-burden states + India year reaching IMR <= 12 (Baseline vs Accelerated)
+        focus_sts = ["Madhya Pradesh", "Chhattisgarh", "Uttar Pradesh", "Assam", "Odisha", "Bihar", "Rajasthan", "India", "Jharkhand", "Gujarat"]
+        sdg_sub = sdg_df[sdg_df["state"].isin(focus_sts)].copy()
+
+        def _parse_yr(val: object) -> float:
+            s = str(val)
+            if "Achieved" in s:
+                return 2024.0
+            if s.startswith(">"):
+                return 2052.0
+            return float(s)
+
+        sdg_sub["b_yr"] = sdg_sub["year_le_12_baseline"].map(_parse_yr)
+        sdg_sub["a_yr"] = sdg_sub["year_le_12_accelerated"].map(_parse_yr)
+        sdg_sub = sdg_sub.sort_values("b_yr", ascending=True).reset_index(drop=True)
+        y_pos = np.arange(len(sdg_sub))
+        axes[1].hlines(y_pos, sdg_sub["a_yr"], sdg_sub["b_yr"], color="#adb5bd", linewidth=2.5, zorder=1)
+        axes[1].scatter(sdg_sub["b_yr"], y_pos, color="#dc3545", s=60, zorder=3, label="Baseline Year Reaching IMR <= 12")
+        axes[1].scatter(sdg_sub["a_yr"], y_pos, color="#198754", s=65, marker="D", zorder=4, label="Accelerated SDG 3.2 Year Reaching IMR <= 12")
+        for i, (_, r) in enumerate(sdg_sub.iterrows()):
+            saved_y = int(r["years_accelerated_to_sdg12"])
+            if saved_y > 0:
+                axes[1].annotate(f"-{saved_y} yrs", (r["a_yr"], i), xytext=(-6, 0), textcoords="offset points", ha="right", va="center", fontsize=8.0, fontweight="bold", color="#198754")
+        axes[1].axvline(2030, color="#0d6efd", linestyle="--", linewidth=1.3, label="UN SDG 2030 Target")
+        axes[1].set_yticks(y_pos)
+        axes[1].set_yticklabels(sdg_sub["state"], fontsize=8.8)
+        axes[1].set_xlim(2023, 2054)
+        axes[1].set_xlabel("Projected Year Crossing IMR <= 12 (Deaths per 1,000 Live Births)")
+        axes[1].set_title("UN SDG 3.2 Countdown: Years Saved by Accelerated Universal Care")
+        axes[1].legend(loc="lower right", fontsize=8.0)
+
+        plt.tight_layout()
+        p8 = figures_dir / "08_policy_scenarios_and_sdg_2050.png"
+        fig.savefig(p8, dpi=180)
+        plt.close(fig)
+        saved.append(p8)
 
     return saved

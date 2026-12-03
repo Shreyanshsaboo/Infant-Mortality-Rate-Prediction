@@ -190,6 +190,21 @@ def main() -> int:
     parser.add_argument("--round", dest="round_filter", default=None, help="Optional round filter for NFHS CSVs")
     parser.add_argument("--target-col", default=TARGET_IMR, help="Optional ground-truth IMR column in CSV for evaluation")
     parser.add_argument(
+        "--scenarios",
+        action="store_true",
+        help="Output 3-scenario projections (Baseline, Accelerated SDG 3.2, Conservative) for --state",
+    )
+    parser.add_argument(
+        "--sdg-milestones",
+        action="store_true",
+        help="Output UN SDG 3.2 target-year countdown (IMR <= 20, <= 15, <= 12) across India & 36 States/UTs",
+    )
+    parser.add_argument(
+        "--preset",
+        default=None,
+        help="Run a curated monotone policy preset simulation (e.g. 'Kerala Convergence Package', 'NHM Maternal Care Boost')",
+    )
+    parser.add_argument(
         "--use-history",
         action="store_true",
         help="In CSV mode, fuse known Indian state rows with pre-target SRS history for maximum accuracy",
@@ -214,10 +229,52 @@ def main() -> int:
             print(out.head(15).to_string(index=False))
         return 0
 
-    if args.state is None and args.district is None:
-        parser.error("Provide either --state / --district (direct query) OR --input <file.csv>.")
-
     model = load_unified_model(UNIFIED_MODEL_PATH)
+    if args.sdg_milestones:
+        sdg_df = model.compute_sdg_milestones(include_india=True)
+        if args.output is not None:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            sdg_df.to_csv(args.output, index=False)
+        print(
+            sdg_df[
+                [
+                    "state",
+                    "imr_2024",
+                    "imr_2030_baseline",
+                    "imr_2050_baseline",
+                    "year_le_12_baseline",
+                    "year_le_12_accelerated",
+                    "years_accelerated_to_sdg12",
+                ]
+            ].to_string(index=False)
+        )
+        return 0
+
+    if args.state is None and args.district is None:
+        parser.error("Provide --state / --district, --sdg-milestones, OR --input <file.csv>.")
+
+    if args.preset is not None:
+        st_q = args.state or "India"
+        overrides = model.get_policy_preset_overrides(st_q, args.preset, year=args.year, area=args.area_filter)
+        sim = model.simulate_policy(st_q, overrides, year=args.year, area=args.area_filter)
+        traj_p = model.project_policy_trajectory(st_q, overrides, start_year=max(args.year, 2024), end_year=2050, area=args.area_filter)
+        sim["preset_name"] = args.preset
+        sim["cumulative_lives_saved_to_2050"] = int(traj_p["cumulative_lives_saved"].iloc[-1])
+        if args.output is not None:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            traj_p.to_csv(args.output, index=False)
+        print(json.dumps(sim, indent=2, default=str))
+        return 0
+
+    if args.scenarios and args.district is None:
+        yr_list = _parse_years_range(args.years) if args.years is not None else list(range(2024, 2051))
+        sc_df = model.predict_scenarios(args.state or "India", years=yr_list, area=args.area_filter)
+        if args.output is not None:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            sc_df.to_csv(args.output, index=False)
+        print(sc_df.to_string(index=False))
+        return 0
+
     if args.years is not None and args.district is None:
         yr_list = _parse_years_range(args.years)
         traj = model.predict_state_trajectory(args.state or "India", years=yr_list, area=args.area_filter)

@@ -1,6 +1,19 @@
-"""Unified Indian Infant Mortality Rate (IMR) Predictor package (2015-2026)."""
+"""Unified Indian Infant Mortality Rate (IMR) Predictor package (1971-2050)."""
 
-from imr_predictor.unified_model import UnifiedIMRModel, load_unified_model, train_unified_imr_model
+from imr_predictor.unified_model import (
+    MonotonePolicyEngine,
+    UNIGMEDemographicForecaster,
+    UnifiedIMRModel,
+    load_unified_model,
+    train_unified_imr_model,
+)
 
-__version__ = "2.0.0"
-__all__ = ["UnifiedIMRModel", "load_unified_model", "train_unified_imr_model", "__version__"]
+__version__ = "3.0.0"
+__all__ = [
+    "UnifiedIMRModel",
+    "UNIGMEDemographicForecaster",
+    "MonotonePolicyEngine",
+    "load_unified_model",
+    "train_unified_imr_model",
+    "__version__",
+]
