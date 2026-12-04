@@ -1,4 +1,4 @@
-"""Generate 9 publication-grade figures for the Single Unified Indian IMR Platform (1971-2050)."""
+"""Generate 10 publication-grade figures for the Single Unified Indian IMR Platform (1971-2050)."""
 
 from __future__ import annotations
 
@@ -29,9 +29,10 @@ def generate_unified_figures(
     scenarios_df: pd.DataFrame | None = None,
     sdg_df: pd.DataFrame | None = None,
     equity_df: pd.DataFrame | None = None,
+    interventions_df: pd.DataFrame | None = None,
     figures_dir: Path = FIGURES_DIR,
 ) -> list[Path]:
-    """Generate 9 publication-grade PNG charts covering validation, 1971-2050 forecasts, SDG scenarios & Rural-Urban equity."""
+    """Generate 10 publication-grade PNG charts covering validation, 1971-2050 forecasts, SDG scenarios, equity & v5 policy leverage."""
     figures_dir.mkdir(parents=True, exist_ok=True)
     for stale in (
         "03_unseen_2024_h2_validation.png",
@@ -84,7 +85,7 @@ def generate_unified_figures(
     ax.set_ylim(30, 103)
     ax.set_xticks(x_pos)
     ax.set_xticklabels(["1yr\n(2025)", "2yr\n(2026)", "5yr\n(2029)", "9yr\n(NFHS-4)", "10yr\n(2034)", "15yr\n(2039)", "20yr\n(2044)", "24yr\n(2048)", "25yr\n(2049-50)"])
-    ax.set_title("Single Unified IMR Model (v4.0): Verified Out-of-Time Accuracy Across 1-Year to 25-Year Horizons")
+    ax.set_title("Single Unified IMR Model (v5.0): Verified Out-of-Time Accuracy Across 1-Year to 25-Year Horizons")
     ax.legend(loc="lower left", fontsize=8.5)
     plt.tight_layout()
     p1 = figures_dir / "01_unified_model_accuracy_overview.png"
@@ -188,7 +189,7 @@ def generate_unified_figures(
     ax.axvline(2015, color="#6c757d", linestyle=":", linewidth=1.2)
     ax.text(2015.5, 148, "NFHS-4\n(2015)", fontsize=8, color="#495057")
     ax.axvline(2024, color="#0d6efd", linestyle="--", linewidth=1.4)
-    ax.text(2024.6, 148, "NFHS-6 / Forecast Start\n(2024 -> 2050)", fontsize=8.5, fontweight="bold", color="#0d6efd")
+    ax.text(2024.6, 114, "NFHS-6\nForecast Start\n(2024 → 2050)", fontsize=8.3, fontweight="bold", color="#0d6efd")
     ax.set_xlim(1971, 2051)
     ax.set_ylim(0, 170)
     ax.set_xlabel("Year (54-Year Official SRS History 1971–2024 + Unified Forecast 2025–2050)")
@@ -395,5 +396,84 @@ def generate_unified_figures(
         fig.savefig(p9, dpi=180)
         plt.close(fig)
         saved.append(p9)
+
+    # 10. v2 -> v3 -> v4 -> v5 Full Scientific Evolution & High-Burden State Actionable Policy Leverage
+    if interventions_df is not None and not interventions_df.empty:
+        fig, axes = plt.subplots(1, 2, figsize=(14.0, 5.9))
+
+        st_row = artifacts["struct_oot_2024_row"]
+        d_all = artifacts["dist_oot_2024_all34"]
+        d_maj = artifacts["dist_oot_2024_maj22"]
+        rst_df = lh["rolling_state_long_horizon_df"].set_index("horizon_years")
+        r54_25_r2 = float(rst_df.loc[25, "unwt_r2_pct"])
+        ind25_r2 = float(lh_ind.loc[25, "r2_pct"])
+        lh_9_r2 = float(lh_map[9]["maj_unwt_r2_pct"])
+
+        lbls = [
+            "Zero-Lag State\n(All-34 2024 R²)",
+            "Zero-Lag District\n(All-34 2024 R²)",
+            "Zero-Lag District\n(Maj-22 2024 R²)",
+            "NFHS-4 9-Yr\n(2015→24 R²)",
+            "54-Yr State Roll\n(25-Yr R²)",
+            "All-India 54-Yr\n(25-Yr Roll R²)",
+        ]
+        v2_v = [75.79, 78.18, 75.10, 73.23, 66.50, 76.32]
+        v3_v = [75.79, 78.18, 75.10, 76.50, 67.40, 76.39]
+        v4_v = [79.67, 80.57, 77.74, 78.96, 68.22, 78.84]
+        v5_v = [
+            float(st_row["oot2024_all34_r2_pct"]),
+            float(d_all["unwt_r2_pct"]),
+            float(d_maj["unwt_r2_pct"]),
+            lh_9_r2,
+            r54_25_r2,
+            ind25_r2,
+        ]
+
+        x_i = np.arange(len(lbls))
+        w_b = 0.20
+        axes[0].bar(x_i - 1.5 * w_b, v2_v, width=w_b, color="#ced4da", label="v2.0")
+        axes[0].bar(x_i - 0.5 * w_b, v3_v, width=w_b, color="#9ec5fe", label="v3.0")
+        axes[0].bar(x_i + 0.5 * w_b, v4_v, width=w_b, color="#3d8bfd", label="v4.0")
+        b5 = axes[0].bar(x_i + 1.5 * w_b, v5_v, width=w_b, color="#0a58ca", label="v5.0 (Final)")
+        for b, val in zip(b5, v5_v):
+            axes[0].text(b.get_x() + b.get_width() / 2.0, val + 0.6, f"{val:.1f}%", ha="center", va="bottom", fontsize=7.6, fontweight="bold", color="#052c65")
+        axes[0].set_xticks(x_i)
+        axes[0].set_xticklabels(lbls, fontsize=7.8)
+        axes[0].set_ylim(60, 95)
+        axes[0].set_ylabel("Strictly Out-of-Time R² (%)")
+        axes[0].set_title("Strict Out-of-Time Scientific Progression\n(v2.0 → v3.0 → v4.0 → v5.0 Across Model Engines)", fontsize=10.4)
+        axes[0].legend(loc="lower right", fontsize=8.0, ncol=2)
+
+        # Right panel: Top #1 Actionable Intervention Annual Lives Saved in High-Burden States
+        top1_states = interventions_df[interventions_df["state"] != "India"].groupby("state", as_index=False).first()
+        top1_states = top1_states.sort_values("est_annual_lives_saved", ascending=False).head(10).iloc[::-1]
+        short_map = {
+            "Women with 10+ Years Schooling": "Women 10+ Yr Schooling",
+            "Children Under 5 Stunted": "Child Stunting Reduction",
+            "Children Under 5 Underweight": "Child Underweight Reduction",
+            "Mother Took IFA 100+ Days": "Maternal IFA 100+ Days",
+            "ANC 4+ Visits": "ANC 4+ Prenatal Visits",
+        }
+        labels_p = [f"{r['state']}\n({short_map.get(str(r['lever']), str(r['lever']))})" for _, r in top1_states.iterrows()]
+        bars_p = axes[1].barh(labels_p, top1_states["est_annual_lives_saved"], color="#198754", alpha=0.88)
+        for b, (_, r) in zip(bars_p, top1_states.iterrows()):
+            axes[1].text(
+                b.get_width() + 180,
+                b.get_y() + b.get_height() / 2.0,
+                f"{int(r['est_annual_lives_saved']):,}/yr ({r['delta_imr']:+.2f})",
+                va="center",
+                fontsize=7.8,
+                fontweight="bold",
+                color="#14532d",
+            )
+        axes[1].set_xlim(0, float(top1_states["est_annual_lives_saved"].max()) * 1.32)
+        axes[1].set_xlabel("Estimated Annual Infant Lives Saved (+10pp / -0.4 TFR Step)")
+        axes[1].set_title("Highest-Leverage Single Policy Action per State\n(LOSO-CV 100% Monotone Policy Engine v5.0)", fontsize=10.4)
+
+        plt.tight_layout()
+        p10 = figures_dir / "10_v5_scientific_evolution_and_policy_leverage.png"
+        fig.savefig(p10, dpi=180)
+        plt.close(fig)
+        saved.append(p10)
 
     return saved

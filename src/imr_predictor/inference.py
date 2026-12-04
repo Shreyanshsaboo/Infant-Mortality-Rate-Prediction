@@ -196,6 +196,7 @@ def generate_unified_district_estimates(
         "boundary_change_single_round",
         "missing_feature_count",
         "top_risk_driver",
+        "secondary_risk_driver",
     ]
     ordered = front + [c for c in merged.columns if c not in front]
     merged = merged[ordered].sort_values("est_imr_2024", ascending=False).reset_index(drop=True)
@@ -220,6 +221,22 @@ def generate_unified_scenarios_and_sdg(
     sdg_df.to_csv(sdg_path, index=False)
     equity_df.to_csv(equity_path, index=False)
     return scenarios_df, sdg_df, equity_df
+
+
+def generate_top_state_interventions(
+    model: UnifiedIMRModel,
+    save_path: Path = PREDICTIONS_DIR / "top_state_interventions.csv",
+    top_k: int = 3,
+) -> pd.DataFrame:
+    """Export top highest-leverage actionable public-health interventions for India & all 36 States/UTs."""
+    frames = [
+        model.recommend_top_interventions(st, year=2024, area="Total", step_pp=10.0, top_k=top_k)
+        for st in ["India"] + list(ALL_INDIA_STATES_36)
+    ]
+    out_df = pd.concat(frames, ignore_index=True)
+    save_path.parent.mkdir(parents=True, exist_ok=True)
+    out_df.to_csv(save_path, index=False)
+    return out_df
 
 
 def save_unified_metrics_and_reports(
@@ -289,10 +306,16 @@ def save_unified_metrics_and_reports(
             "components": {
                 "dynamic_h1_refiner": artifacts["h1_winner_name"],
                 "dynamic_h2_refiner": artifacts["h2_winner_name"],
-                "long_horizon_engine": "UN_IGME_B3_India_Blended_TheilSen_WeightedNFHS_v4",
-                "policy_engine": "SignConstrained_Monotone_Ridge_12Levers",
+                "long_horizon_engine": model.model_metadata.get(
+                    "long_horizon_engine", "UN_IGME_B3_LevelAdaptive_RegionalPeers_TheilSen_WeightedNFHS_v5"
+                ),
+                "policy_engine": model.model_metadata.get(
+                    "policy_engine", "LOSOCV_SignConstrained_Monotone_Ridge_12Levers_v5"
+                ),
                 "structural_state_core": artifacts["struct_winner_name"],
-                "structural_district_core": "Unified_District_Ensemble",
+                "structural_district_core": model.model_metadata.get(
+                    "structural_district_winner", "Unified_District_Ensemble_SVR_v5"
+                ),
                 "conformal_pi_mode": "Heteroscedastic_Sqrt_Conformal_NearTerm_LogExcess_LongHorizon",
             },
             "conformal_q90_halfwidths": {k: round(float(v), 3) for k, v in model.conformal_q90.items()},

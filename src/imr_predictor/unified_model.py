@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 from scipy.optimize import lsq_linear
 from sklearn.base import BaseEstimator, RegressorMixin, clone
-from sklearn.ensemble import ExtraTreesRegressor
+from sklearn.ensemble import ExtraTreesRegressor, RandomForestRegressor
 from sklearn.feature_selection import SelectKBest, f_regression
 from sklearn.impute import SimpleImputer
 from sklearn.inspection import partial_dependence, permutation_importance
@@ -20,6 +20,7 @@ from sklearn.linear_model import BayesianRidge, ElasticNet, HuberRegressor, Ridg
 from sklearn.model_selection import GroupKFold, LeaveOneGroupOut
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
+from sklearn.svm import SVR
 
 from imr_predictor.config import (
     ALL_INDIA_STATES_36,
@@ -68,6 +69,10 @@ from imr_predictor.modeling import (
 UN_IGME_TRANSITION_PEERS: set[str] = {
     "JPN", "KOR", "SGP", "LKA", "THA", "MYS", "CHN", "VNM", "IDN", "BGD", "NPL", "BTN",
     "CHL", "CRI", "BRA", "MEX", "TUR", "IRN", "EGY", "TUN", "OMN", "SAU", "COL", "PER", "PHL", "IND",
+}
+# Regional South & Southeast Asian peers upweighted strictly at extreme historical mortality (IMR > 100)
+SOUTH_SE_ASIA_REGIONAL_PEERS: set[str] = {
+    "IND", "BGD", "NPL", "LKA", "BTN", "THA", "IDN", "VNM", "PHL", "MYS",
 }
 
 
@@ -166,51 +171,108 @@ class MonotonePolicyEngine:
     def fit_from_canonical_panel(
         cls,
         struct_df: pd.DataFrame,
-        ridge_lambda: float = 140.0,
-        min_weight: float = 0.025,
+        ridge_lambda: float | None = None,
+        min_weight: float = 0.030,
         floor: float = 1.8,
     ) -> "MonotonePolicyEngine":
         pol_df = struct_df[
             (struct_df["area"] == "Total") & (struct_df["is_major_22"].astype(bool))
         ].copy().reset_index(drop=True)
         feats = [str(lv["feature"]) for lv in POLICY_LEVERS]
-        X = pol_df[feats].copy()
-        X = X.fillna(X.median())
-        means_s = X.mean()
-        stds_s = X.std().replace(0.0, 1.0)
         signs = np.array([float(POLICY_LEVER_DIRECTIONS[f]) for f in feats], dtype=float)
-        Z_signed = (((X - means_s) / stds_s).to_numpy(dtype=float)) * signs[None, :]
-        yr_c = (pol_df["year"].to_numpy(dtype=float) - 2020.0) / 5.0
-        y = pol_df["canonical_imr"].to_numpy(dtype=float)
-        pw = pol_df["pop_m"].to_numpy(dtype=float)
-        w = np.sqrt(np.log1p(pw) + 1.0)
-        w = w / np.mean(w)
-        yt = np.sqrt(np.clip(y, 0.5, None))
-
         n_f = len(feats)
-        A_data = np.column_stack([w, yr_c * w, Z_signed * w[:, None]])
-        b_data = yt * w
-        A_reg = np.zeros((n_f, n_f + 2))
-        A_reg[:, 2:] = np.sqrt(ridge_lambda) * np.eye(n_f)
-        b_reg = np.zeros(n_f)
-        lb = np.array([-np.inf, -2.0] + [min_weight] * n_f)
-        ub = np.array([np.inf, 0.05] + [1.5] * n_f)
-        sol = lsq_linear(np.vstack([A_data, A_reg]), np.concatenate([b_data, b_reg]), bounds=(lb, ub))
-        lin = sol.x[0] + sol.x[1] * yr_c + Z_signed @ sol.x[2:]
+
+        def _solve_on_frame(df_in: pd.DataFrame, lam: float):
+            X_in = df_in[feats].copy()
+            X_in = X_in.fillna(X_in.median())
+            ms = X_in.mean()
+            ss = X_in.std().replace(0.0, 1.0)
+            Zs = (((X_in - ms) / ss).to_numpy(dtype=float)) * signs[None, :]
+            yc = (df_in["year"].to_numpy(dtype=float) - 2020.0) / 5.0
+            y_in = df_in["canonical_imr"].to_numpy(dtype=float)
+            pw_in = df_in["pop_m"].to_numpy(dtype=float)
+            w_in = np.sqrt(np.log1p(pw_in) + 1.0)
+            w_in = w_in / np.mean(w_in)
+            yt_in = np.sqrt(np.clip(y_in, 0.5, None))
+            Ad = np.column_stack([w_in, yc * w_in, Zs * w_in[:, None]])
+            bd = yt_in * w_in
+            Ar = np.zeros((n_f, n_f + 2))
+            Ar[:, 2:] = np.sqrt(float(lam)) * np.eye(n_f)
+            br = np.zeros(n_f)
+            lb = np.array([-np.inf, -2.0] + [min_weight] * n_f)
+            ub = np.array([np.inf, 0.05] + [1.5] * n_f)
+            sol_in = lsq_linear(np.vstack([Ad, Ar]), np.concatenate([bd, br]), bounds=(lb, ub))
+            return sol_in.x, ms, ss
+
+        # Strictly causal Leave-One-State-Out CV on <=2022 to select optimal ridge_lambda automatically
+        loso_metrics: dict[str, float] = {}
+        oot24_metrics: dict[str, float] = {}
+        selected_lam = float(ridge_lambda) if ridge_lambda is not None else 35.0
+        tr_pre = pol_df[pol_df["year"] <= 2022].reset_index(drop=True)
+        te_24 = pol_df[pol_df["year"] == 2024].reset_index(drop=True)
+
+        if ridge_lambda is None and len(tr_pre) >= 40:
+            logo_p = LeaveOneGroupOut()
+            best_score = -np.inf
+            best_lam = 35.0
+            best_loso_m: dict[str, float] = {}
+            for cand_lam in (25.0, 35.0, 50.0, 80.0, 110.0, 140.0):
+                oof_p = np.zeros(len(tr_pre), dtype=float)
+                for ti, vi in logo_p.split(tr_pre, tr_pre["canonical_imr"], tr_pre["state"]):
+                    sub_tr = tr_pre.iloc[ti]
+                    sub_va = tr_pre.iloc[vi]
+                    x_sol, ms_f, ss_f = _solve_on_frame(sub_tr, cand_lam)
+                    X_va = sub_va[feats].fillna(ms_f)
+                    Z_va = (((X_va - ms_f) / ss_f).to_numpy(dtype=float)) * signs[None, :]
+                    yc_va = (sub_va["year"].to_numpy(dtype=float) - 2020.0) / 5.0
+                    oof_p[vi] = np.square(np.clip(x_sol[0] + x_sol[1] * yc_va + Z_va @ x_sol[2:], 0.5, None))
+                mc = _compute_fusion_eval_metrics(tr_pre["canonical_imr"].to_numpy(dtype=float), oof_p, tr_pre["pop_m"].to_numpy(dtype=float))
+                sc = 0.5 * mc["unwt_r2_pct"] + 0.5 * mc["unwt_wape_acc_pct"]
+                if sc > best_score:
+                    best_score = sc
+                    best_lam = cand_lam
+                    best_loso_m = mc
+            selected_lam = float(best_lam)
+            loso_metrics = {
+                "loso_pre2023_r2_pct": best_loso_m["unwt_r2_pct"],
+                "loso_pre2023_wape_pct": best_loso_m["unwt_wape_acc_pct"],
+                "loso_pre2023_mae": best_loso_m["unwt_mae"],
+            }
+            if not te_24.empty:
+                x_tr, ms_tr, ss_tr = _solve_on_frame(tr_pre, selected_lam)
+                X_24 = te_24[feats].fillna(ms_tr)
+                Z_24 = (((X_24 - ms_tr) / ss_tr).to_numpy(dtype=float)) * signs[None, :]
+                yc_24 = (te_24["year"].to_numpy(dtype=float) - 2020.0) / 5.0
+                yp_24 = np.square(np.clip(x_tr[0] + x_tr[1] * yc_24 + Z_24 @ x_tr[2:], 0.5, None))
+                m24 = _compute_fusion_eval_metrics(te_24["canonical_imr"].to_numpy(dtype=float), yp_24, te_24["pop_m"].to_numpy(dtype=float))
+                oot24_metrics = {
+                    "oot2024_r2_pct": m24["unwt_r2_pct"],
+                    "oot2024_wape_pct": m24["unwt_wape_acc_pct"],
+                    "oot2024_mae": m24["unwt_mae"],
+                }
+
+        sol_x, means_s, stds_s = _solve_on_frame(pol_df, selected_lam)
+        X_full = pol_df[feats].fillna(means_s)
+        Z_full = (((X_full - means_s) / stds_s).to_numpy(dtype=float)) * signs[None, :]
+        yr_c = (pol_df["year"].to_numpy(dtype=float) - 2020.0) / 5.0
+        lin = sol_x[0] + sol_x[1] * yr_c + Z_full @ sol_x[2:]
         yhat = np.square(np.clip(lin, 0.5, None))
-        fit_m = _compute_fusion_eval_metrics(y, yhat, pw)
+        fit_m = _compute_fusion_eval_metrics(pol_df["canonical_imr"].to_numpy(dtype=float), yhat, pol_df["pop_m"].to_numpy(dtype=float))
 
         return cls(
             feature_names=feats,
             directions={f: float(POLICY_LEVER_DIRECTIONS[f]) for f in feats},
             means={f: float(means_s[f]) for f in feats},
             stds={f: float(stds_s[f]) for f in feats},
-            weights_std={f: float(sol.x[2 + i]) for i, f in enumerate(feats)},
+            weights_std={f: float(sol_x[2 + i]) for i, f in enumerate(feats)},
             floor=floor,
             fit_metrics={
+                "selected_ridge_lambda": selected_lam,
                 "maj22_r2_pct": fit_m["unwt_r2_pct"],
                 "maj22_wape_pct": fit_m["unwt_wape_acc_pct"],
                 "maj22_mae": fit_m["unwt_mae"],
+                **loso_metrics,
+                **oot24_metrics,
                 "monotone_levers_verified": len(feats),
             },
         )
@@ -408,8 +470,15 @@ def _fit_igme_forecaster_strict(
     india_weight: float = 0.12,
     taper_start: float = 11.0,
     taper_min: float = 0.58,
+    sa_high_imr_boost: float = 1.40,
+    sa_imr_midpoint: float = 102.0,
+    sa_imr_scale: float = 10.0,
 ) -> UNIGMEDemographicForecaster:
-    """Fit UN IGME B3 kernel curve strictly on peer country + Indian state transitions with year <= max_year."""
+    """Fit UN IGME B3 kernel curve strictly on peer country + Indian state transitions with year <= max_year.
+
+    Level-adaptive regional peer weighting smoothly upweights South/Southeast Asian peers strictly at
+    extreme historical mortality (IMR > 100) while preserving the full global transition cohort at modern IMR levels.
+    """
     sub = countries_df[
         (countries_df["Code"].isin(UN_IGME_TRANSITION_PEERS))
         & (countries_df["Year"] <= max_year)
@@ -417,8 +486,9 @@ def _fit_igme_forecaster_strict(
     ].sort_values(["Code", "Year"])
 
     obs_y, obs_r, obs_w = [], [], []
-    for _, grp in sub.groupby("Code"):
+    for code, grp in sub.groupby("Code"):
         y_map = dict(zip(grp["Year"].to_numpy(), grp["imr"].to_numpy()))
+        is_sa = str(code) in SOUTH_SE_ASIA_REGIONAL_PEERS
         for y1 in y_map:
             y2 = y1 + 5
             if y2 in y_map and y2 <= max_year:
@@ -426,9 +496,15 @@ def _fit_igme_forecaster_strict(
                 if v1 > floor + 1.2 and v2 > floor + 0.8:
                     arr = -(np.log(v2 - floor) - np.log(v1 - floor)) / 5.0
                     if -0.01 <= arr <= 0.12:
-                        obs_y.append(0.5 * (v1 + v2))
+                        y_mid = 0.5 * (v1 + v2)
+                        p_mult = (
+                            1.0 + sa_high_imr_boost / (1.0 + float(np.exp(-(y_mid - sa_imr_midpoint) / sa_imr_scale)))
+                            if (is_sa and sa_high_imr_boost > 0.0)
+                            else 1.0
+                        )
+                        obs_y.append(y_mid)
                         obs_r.append(arr)
-                        obs_w.append(np.exp(-0.02 * (max_year - y2)))
+                        obs_w.append(p_mult * np.exp(-0.02 * (max_year - y2)))
 
     igme_w_sum = max(float(np.sum(obs_w)), 1.0)
     if india_weight > 0.0 and srs_history and major_22_states:
@@ -564,7 +640,7 @@ def _evaluate_long_horizon_backtests(
     panel_df: pd.DataFrame | None = None,
     floor: float = 1.8,
     india_weight: float = 0.12,
-    nfhs_readiness_coef: float = 0.014,
+    nfhs_readiness_coef: float = 0.015,
 ) -> dict[str, Any]:
     """Run 100% strictly leak-free multi-horizon backtests (5 to 25 years ahead) across 1971-2024."""
     state_keys = [s for s in sorted(srs_history.keys()) if s != "India"]
@@ -816,7 +892,7 @@ def _sqrt_conformal_interval(pred: float, q_sqrt: float, min_imr: float = 0.5) -
 
 
 def _build_structural_candidates(random_state: int = 42) -> dict[str, Any]:
-    """Candidate zero-lag structural models trained on the canonical SRS-harmonized IMR scale."""
+    """Candidate zero-lag structural models trained on the canonical SRS-harmonized IMR scale (v5.0)."""
     r60_sq = WeightedTargetModel(Ridge(alpha=60.0), target_transform="sqrt")
     r80_sq = WeightedTargetModel(Ridge(alpha=80.0), target_transform="sqrt")
     r60_lg = WeightedTargetModel(Ridge(alpha=60.0), target_transform="log1p")
@@ -830,11 +906,23 @@ def _build_structural_candidates(random_state: int = 42) -> dict[str, Any]:
     )
     bayes_sq = WeightedTargetModel(BayesianRidge(), target_transform="sqrt")
     et_sq = WeightedTargetModel(
-        ExtraTreesRegressor(n_estimators=140, max_depth=5, min_samples_leaf=4, random_state=random_state),
+        ExtraTreesRegressor(n_estimators=120, max_depth=5, min_samples_leaf=4, random_state=random_state),
         target_transform="sqrt",
     )
-    krr_sq = WeightedTargetModel(
+    rf_sq = WeightedTargetModel(
+        RandomForestRegressor(n_estimators=140, max_depth=6, min_samples_leaf=3, max_features=0.65, random_state=random_state),
+        target_transform="sqrt",
+    )
+    krr_rbf = WeightedTargetModel(
         KernelRidge(alpha=2.0, kernel="rbf", gamma=0.008),
+        target_transform="sqrt",
+    )
+    krr_lap = WeightedTargetModel(
+        KernelRidge(alpha=1.0, kernel="laplacian", gamma=0.014),
+        target_transform="sqrt",
+    )
+    svr_sq = WeightedTargetModel(
+        SVR(C=3.5, epsilon=0.10, gamma=0.008, kernel="rbf"),
         target_transform="sqrt",
     )
     linear_blend = ClippedBlender(
@@ -846,20 +934,25 @@ def _build_structural_candidates(random_state: int = 42) -> dict[str, Any]:
         ],
         weights=[0.25, 0.35, 0.20, 0.20],
     )
-    # v4.0 Nonlinear Structural Ensemble (65% Regularized Linear Suite + 20% ExtraTrees + 15% RBF KernelRidge)
+    # v5.0 Nonlinear Structural Ensemble (50% Linear Suite + 15% RF + 12% RBF KRR + 13% Laplacian KRR + 10% RBF SVR)
     struct_ens = ClippedBlender(
         estimators=[
             ("linear_suite", clone(linear_blend)),
-            ("extratrees_sq", clone(et_sq)),
-            ("krr_rbf_sq", clone(krr_sq)),
+            ("rf_sq", clone(rf_sq)),
+            ("krr_rbf_sq", clone(krr_rbf)),
+            ("krr_lap_sq", clone(krr_lap)),
+            ("svr_rbf_sq", clone(svr_sq)),
         ],
-        weights=[0.65, 0.20, 0.15],
+        weights=[0.50, 0.15, 0.12, 0.13, 0.10],
     )
     return {
         "Unified_Structural_Ensemble": struct_ens,
         "Linear_Structural_Blend": linear_blend,
+        "RandomForest_Sqrt": rf_sq,
         "ExtraTrees_Sqrt": et_sq,
-        "KernelRidge_RBF_Sqrt": krr_sq,
+        "KernelRidge_RBF_Sqrt": krr_rbf,
+        "KernelRidge_Lap_Sqrt": krr_lap,
+        "SVR_RBF_Sqrt": svr_sq,
         "ElasticNet_Sqrt": en_sq,
         "Ridge60_Sqrt": r60_sq,
         "Ridge80_Sqrt": r80_sq,
@@ -870,15 +963,16 @@ def _build_structural_candidates(random_state: int = 42) -> dict[str, Any]:
 
 
 def _build_district_ensemble(random_state: int = 42) -> ClippedBlender:
-    """v4.0 Nonlinear District Ecological Ensemble (55% ElasticNet + 20% ExtraTrees + 25% RBF KernelRidge)."""
+    """v5.0 Nonlinear District Ecological Ensemble (35% SVR_Log + 30% SVR_Sqrt + 15% ET + 10% RBF KRR + 10% EN)."""
     return ClippedBlender(
         estimators=[
             (
-                "en_sq",
-                WeightedTargetModel(
-                    ElasticNet(alpha=0.08, l1_ratio=0.35, max_iter=3500, random_state=random_state),
-                    target_transform="sqrt",
-                ),
+                "svr_lg",
+                WeightedTargetModel(SVR(C=2.8, epsilon=0.05, gamma=0.008, kernel="rbf"), target_transform="log1p"),
+            ),
+            (
+                "svr_sq",
+                WeightedTargetModel(SVR(C=3.5, epsilon=0.10, gamma=0.008, kernel="rbf"), target_transform="sqrt"),
             ),
             (
                 "et_sq",
@@ -891,8 +985,15 @@ def _build_district_ensemble(random_state: int = 42) -> ClippedBlender:
                 "krr_sq",
                 WeightedTargetModel(KernelRidge(alpha=2.0, kernel="rbf", gamma=0.008), target_transform="sqrt"),
             ),
+            (
+                "en_sq",
+                WeightedTargetModel(
+                    ElasticNet(alpha=0.08, l1_ratio=0.35, max_iter=3500, random_state=random_state),
+                    target_transform="sqrt",
+                ),
+            ),
         ],
-        weights=[0.55, 0.20, 0.25],
+        weights=[0.35, 0.30, 0.15, 0.10, 0.10],
     )
 
 
@@ -927,6 +1028,28 @@ def _build_h2_candidates(random_state: int = 42) -> dict[str, Any]:
     }
 
 
+def _make_lean_boot_copy(est: Any, boot_trees: int = 35) -> Any:
+    """Build a compact bootstrap replicate (Linear + lean Forest) to estimate epistemic variance cleanly & compactly."""
+    m = clone(est)
+    if isinstance(m, ClippedBlender):
+        kept = []
+        kept_w = []
+        w_list = list(m.weights) if m.weights is not None else [1.0] * len(m.estimators)
+        for (nm, sub), wt in zip(m.estimators, w_list):
+            if isinstance(sub, WeightedTargetModel) and isinstance(sub.regressor, (KernelRidge, SVR)):
+                continue
+            kept.append((nm, _make_lean_boot_copy(sub, boot_trees=boot_trees)))
+            kept_w.append(float(wt))
+        if kept:
+            s_w = sum(kept_w)
+            m.estimators = kept
+            m.weights = [w / s_w for w in kept_w]
+    elif isinstance(m, WeightedTargetModel) and hasattr(m.regressor, "n_estimators"):
+        m.regressor = clone(m.regressor)
+        m.regressor.set_params(n_estimators=min(int(m.regressor.n_estimators), boot_trees))
+    return m
+
+
 def _fit_boot_structural(
     est: Any,
     X: pd.DataFrame,
@@ -946,7 +1069,7 @@ def _fit_boot_structural(
         for _ in range(n_boot):
             sampled = rng.choice(uniq, size=len(uniq), replace=True)
             idx = np.concatenate([state_idx[s] for s in sampled])
-            m = clone(est)
+            m = _make_lean_boot_copy(est, boot_trees=40)
             sw = sample_weight[idx] / np.mean(sample_weight[idx])
             _fit_with_weight(m, X.iloc[idx], y[idx], sample_weight=sw)
             models.append(m)
@@ -998,6 +1121,7 @@ class UnifiedIMRModel(RegressorMixin, BaseEstimator):
         district_n6_ratios: dict[tuple[str, str], float] | None = None,
         district_n5_ratios: dict[tuple[str, str], float] | None = None,
         district_top_drivers: dict[tuple[str, str], str] | None = None,
+        district_secondary_drivers: dict[tuple[str, str], str] | None = None,
         conformal_q90: dict[str, float] | None = None,
         model_metadata: dict[str, Any] | None = None,
     ):
@@ -1025,6 +1149,7 @@ class UnifiedIMRModel(RegressorMixin, BaseEstimator):
         self.district_n6_ratios = district_n6_ratios or {}
         self.district_n5_ratios = district_n5_ratios or {}
         self.district_top_drivers = district_top_drivers or {}
+        self.district_secondary_drivers = district_secondary_drivers or {}
         self.conformal_q90 = conformal_q90 or {}
         self.model_metadata = model_metadata or {}
 
@@ -1631,6 +1756,7 @@ class UnifiedIMRModel(RegressorMixin, BaseEstimator):
                 "boundary_change_single_round": bool(r["boundary_change_single_round"]),
                 "missing_feature_count": int(r["missing_feature_count"]),
                 "top_risk_driver": self.district_top_drivers.get((st, dist), "N/A"),
+                "secondary_risk_driver": getattr(self, "district_secondary_drivers", {}).get((st, dist), "N/A"),
             }
             for c in key_dist_cols:
                 if c in d6.columns:
@@ -2049,6 +2175,137 @@ class UnifiedIMRModel(RegressorMixin, BaseEstimator):
             "monotone_engine_used": True,
         }
 
+    def project_district_policy_trajectory(
+        self,
+        state: str,
+        district: str,
+        overrides: dict[str, float],
+        start_year: int = 2024,
+        end_year: int = MAX_SUPPORTED_YEAR,
+        ramp_years: int = 5,
+    ) -> pd.DataFrame:
+        """Project Baseline vs Policy-Intervention IMR across start_year..end_year for any of India's 714 districts."""
+        y0 = self._validate_year(start_year)
+        y1 = self._validate_year(end_year)
+        if y1 < y0:
+            raise ValueError("end_year must be >= start_year.")
+        sim_0 = self.simulate_district_policy(state=state, district=district, overrides=overrides, year=y0)
+        st_name = str(sim_0["state"])
+        dist_name = str(sim_0["district"])
+        rel_factor = float(sim_0["simulated_imr"]) / max(float(sim_0["baseline_imr"]), 0.5)
+        floor_v = self.demographic_forecaster.floor if self.demographic_forecaster is not None else 1.8
+
+        rows: list[dict[str, Any]] = []
+        for yr in range(y0, y1 + 1):
+            base_d = self.predict_region(state=st_name, district=dist_name, year=yr)
+            b_imr = float(base_d["pred_imr"])
+            phase = 1.0 if ramp_years <= 0 else min(float(yr - y0 + 1) / float(ramp_years), 1.0)
+            eff_ratio = 1.0 + (rel_factor - 1.0) * phase
+            p_imr = max(floor_v, floor_v + (b_imr - floor_v) * eff_ratio)
+            p_imr = min(p_imr, b_imr) if rel_factor <= 1.0 else max(p_imr, b_imr)
+            rows.append(
+                {
+                    "state": st_name,
+                    "district": dist_name,
+                    "year": yr,
+                    "baseline_imr": round(b_imr, 2),
+                    "policy_imr": round(p_imr, 2),
+                    "delta_imr": round(p_imr - b_imr, 2),
+                    "lives_saved_per_100k": round(max(b_imr - p_imr, 0.0) * 100.0, 0),
+                }
+            )
+        return pd.DataFrame(rows)
+
+    def recommend_top_interventions(
+        self,
+        state: str,
+        district: str | None = None,
+        year: int = 2024,
+        area: str = "Total",
+        step_pp: float = 10.0,
+        top_k: int = 5,
+    ) -> pd.DataFrame:
+        """Rank the highest-leverage actionable public-health interventions for any State/UT or District.
+
+        Evaluates each of the 12 clinically monotone levers under a standardized realistic improvement
+        (default +10 percentage points for protective levers, -10 pp for risk levers, -0.4 children for TFR,
+        clipped to feasible bounds) and ranks levers by guaranteed IMR reduction and lives saved.
+        """
+        yr = self._validate_year(year)
+        if self.policy_engine is None:
+            raise RuntimeError("Monotone policy_engine is required for recommend_top_interventions().")
+
+        if district is not None:
+            base_d = self.predict_region(state=state, district=district, year=yr)
+            st_name = str(base_d["state"])
+            dist_name = str(base_d["district"])
+            if self.district_n6_df is None:
+                raise RuntimeError("District profiles are required for district intervention recommendations.")
+            d_row = self.district_n6_df[
+                (self.district_n6_df["state"] == st_name) & (self.district_n6_df["district"] == dist_name)
+            ].iloc[0]
+            rows: list[dict[str, Any]] = []
+            for lv in POLICY_LEVERS:
+                feat = str(lv["feature"])
+                if feat not in d_row.index or pd.isna(d_row[feat]):
+                    continue
+                cur = float(d_row[feat])
+                lo, hi = float(lv["min"]), float(lv["max"])
+                direction = float(POLICY_LEVER_DIRECTIONS[feat])
+                step = 0.4 if "fertility" in feat.lower() else float(step_pp)
+                target = float(np.clip(cur - direction * step, lo, hi))
+                if abs(target - cur) < 0.05:
+                    continue
+                sim = self.simulate_district_policy(st_name, dist_name, overrides={feat: target}, year=yr)
+                rows.append(
+                    {
+                        "state": st_name,
+                        "district": dist_name,
+                        "year": yr,
+                        "domain": str(lv["domain"]),
+                        "lever": str(lv["label"]),
+                        "feature": feat,
+                        "current_value": round(cur, 1),
+                        "target_value": round(target, 1),
+                        "delta_imr": round(float(sim["delta_imr"]), 2),
+                        "lives_saved_per_100k": int(round(float(sim["lives_saved_per_100k"]))),
+                    }
+                )
+            return pd.DataFrame(rows).sort_values("delta_imr", ascending=True).head(top_k).reset_index(drop=True)
+
+        st_name = self._resolve_state(state)
+        ar = self._resolve_area(area)
+        base_df, _ = self._get_state_profile_df(st_name, min(yr, 2024), ar)
+        ref_meds = self.X_ref_state.median() if self.X_ref_state is not None else pd.Series(dtype=float)
+        rows = []
+        for lv in POLICY_LEVERS:
+            feat = str(lv["feature"])
+            raw_v = base_df[feat].iloc[0] if feat in base_df.columns else np.nan
+            cur = float(raw_v) if pd.notna(raw_v) else float(ref_meds.get(feat, self.policy_engine.means.get(feat, 50.0)))
+            lo, hi = float(lv["min"]), float(lv["max"])
+            direction = float(POLICY_LEVER_DIRECTIONS[feat])
+            step = 0.4 if "fertility" in feat.lower() else float(step_pp)
+            target = float(np.clip(cur - direction * step, lo, hi))
+            if abs(target - cur) < 0.05:
+                continue
+            sim = self.simulate_policy(st_name, overrides={feat: target}, year=yr, area=ar, compute_shapley=False)
+            rows.append(
+                {
+                    "state": st_name,
+                    "area": ar,
+                    "year": yr,
+                    "domain": str(lv["domain"]),
+                    "lever": str(lv["label"]),
+                    "feature": feat,
+                    "current_value": round(cur, 1),
+                    "target_value": round(target, 1),
+                    "delta_imr": round(float(sim["delta_imr"]), 2),
+                    "lives_saved_per_100k": int(round(float(sim["lives_saved_per_100k"]))),
+                    "est_annual_lives_saved": int(sim["estimated_annual_lives_saved"]),
+                }
+            )
+        return pd.DataFrame(rows).sort_values("delta_imr", ascending=True).head(top_k).reset_index(drop=True)
+
     def compute_rural_urban_equity(
         self,
         years: tuple[int, ...] = (2015, 2024, 2035, 2050),
@@ -2101,7 +2358,7 @@ class UnifiedIMRModel(RegressorMixin, BaseEstimator):
 
         lines = [
             f"# Executive Child Survival & IMR Policy Brief: {st_name}",
-            f"*Generated by Unified Indian IMR Platform v4.0 (`unified_imr_model.joblib`, Canonical RGI SRS Scale)*",
+            f"*Generated by Unified Indian IMR Platform v5.0 (`unified_imr_model.joblib`, Canonical RGI SRS Scale)*",
             "",
             "## 1. Historical Progress & Long-Horizon Outlook (2015–2050)",
             f"- **2015 (NFHS-4 Start):** `{r15['pred_imr']:.1f}` per 1,000 live births",
@@ -2121,16 +2378,28 @@ class UnifiedIMRModel(RegressorMixin, BaseEstimator):
             f"- **Kerala Convergence Package:** Lowers 2024 IMR `{ker_sim['baseline_imr']:.1f} → {ker_sim['simulated_imr']:.1f}` (`{ker_sim['delta_imr']:+.2f}` pts) · Est. **`{ker_cum:,}`** cumulative infant lives saved (2024–2050).",
         ]
 
+        if self.policy_engine is not None:
+            rec_df = self.recommend_top_interventions(st_name, year=2024, step_pp=10.0, top_k=3)
+            if not rec_df.empty:
+                lines.append("")
+                lines.append("## 4. Top 3 Highest-Leverage Individual Interventions (+10pp / -0.4 TFR Step)")
+                for _, rr in rec_df.iterrows():
+                    lines.append(
+                        f"- **{rr['lever']} ({rr['domain']}):** `{rr['current_value']:.1f} → {rr['target_value']:.1f}` "
+                        f"reduces IMR by **`{rr['delta_imr']:+.2f}`** pts (~`{int(rr['est_annual_lives_saved']):,}` annual infant lives saved)"
+                    )
+
         if st_name != "India" and self.district_n6_df is not None:
             d_all = self.predict_all_districts(year=2024)
             sub_d = d_all[d_all["state"] == st_name].sort_values("unified_est_imr", ascending=False).head(5)
             if not sub_d.empty:
                 lines.append("")
-                lines.append(f"## 4. Top {len(sub_d)} Priority High-Risk Districts in {st_name} (2024)")
+                lines.append(f"## 5. Top {len(sub_d)} Priority High-Risk Districts in {st_name} (2024)")
                 for _, dr in sub_d.iterrows():
+                    sec_str = f", Secondary: *{dr['secondary_risk_driver']}*" if dr.get("secondary_risk_driver") not in (None, "N/A") else ""
                     lines.append(
                         f"- **{dr['district']}:** IMR `{dr['unified_est_imr']:.1f}` (90% PI: `{dr['imr_lower90']:.1f}–{dr['imr_upper90']:.1f}`, "
-                        f"Tier: {dr['risk_tier']}, Top Driver: *{dr['top_risk_driver']}*)"
+                        f"Tier: {dr['risk_tier']}, Top Actionable Driver: *{dr['top_risk_driver']}*{sec_str})"
                     )
         return "\n".join(lines) + "\n"
 
@@ -2496,7 +2765,7 @@ def train_unified_imr_model(
     h2_rows: list[dict[str, Any]] = []
     h2_oot_models: dict[str, Any] = {}
     h2_oot_preds: dict[str, np.ndarray] = {}
-    h2_rec_weight = 0.60
+    h2_rec_weight = 0.65
 
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
@@ -2750,7 +3019,9 @@ def train_unified_imr_model(
                     "gkf_pre2023_unwt_wape_pct": gkf_m["unwt_wape_acc_pct"],
                     "gkf_pre2023_unwt_r2_pct": gkf_m["unwt_r2_pct"],
                     "gkf_pre2023_popwt_r2_pct": gkf_m["popwt_r2_pct"],
-                    "gkf_selection_score": round(0.5 * gkf_m["unwt_wape_acc_pct"] + 0.5 * gkf_m["unwt_r2_pct"], 2),
+                    "gkf_selection_score": round(
+                        (gkf_m["unwt_wape_acc_pct"] + gkf_m["unwt_r2_pct"] + gkf_m["popwt_r2_pct"]) / 3.0, 2
+                    ),
                     "oot2024_all34_r2_pct": m34_s["unwt_r2_pct"],
                     "oot2024_all34_wape_pct": m34_s["unwt_wape_acc_pct"],
                     "oot2024_all34_mae": m34_s["unwt_mae"],
@@ -2864,7 +3135,7 @@ def train_unified_imr_model(
         panel_df=panel_df,
         floor=1.8,
         india_weight=0.12,
-        nfhs_readiness_coef=0.014,
+        nfhs_readiness_coef=0.015,
     )
 
     # Fit production 2024 UN IGME B3 + India demographic forecaster + multi-year Theil-Sen EB deltas + weighted NFHS-6 readiness
@@ -2895,15 +3166,15 @@ def train_unified_imr_model(
         hmap = srs_history.get(st, {})
         state_deltas[st] = prod_demo_fc.estimate_state_delta(hmap, max_year=2024, pop_m=float(STATE_POP_MILLIONS.get(st, 1.0)))
         # Strictly validated weighted NFHS-6 health-readiness residual nudge (identical formula to 5-25yr backtests)
-        nfhs_nudges[st] = float(np.clip(readiness_2024.get(st, 0.0) * 0.014, -0.020, 0.020))
+        nfhs_nudges[st] = float(np.clip(readiness_2024.get(st, 0.0) * 0.015, -0.020, 0.020))
     prod_demo_fc.state_deltas = state_deltas
     prod_demo_fc.nfhs_nudges = nfhs_nudges
 
-    # Fit 100% Epidemiologically Monotone Policy Elasticity Engine over the 12 official policy levers
-    policy_engine = MonotonePolicyEngine.fit_from_canonical_panel(struct_df, ridge_lambda=140.0, min_weight=0.025, floor=1.8)
+    # Fit LOSO-CV auto-tuned 100% Epidemiologically Monotone Policy Elasticity Engine over the 12 official policy levers
+    policy_engine = MonotonePolicyEngine.fit_from_canonical_panel(struct_df, ridge_lambda=None, min_weight=0.030, floor=1.8)
 
     # =========================================================================
-    # 7. PRECOMPUTED PARENT-STATE-RECONCILED 714-DISTRICT RATIOS
+    # 7. PRECOMPUTED PARENT-STATE-RECONCILED 714-DISTRICT RATIOS & CLINICAL RISK DRIVERS
     # =========================================================================
     def _compute_district_ratios(d_df: pd.DataFrame) -> dict[tuple[str, str], float]:
         raw_scores = np.clip(dist_final_model.predict(d_df[d_feats]), 1.0, None)
@@ -2921,23 +3192,22 @@ def train_unified_imr_model(
     dist_n5_ratios = _compute_district_ratios(district_n5)
 
     X_ref_dist = struct_tot_d[d_feats].copy()
-    ref_means_d = X_ref_dist[DISTRICT_BASE_FEATURES].mean()
-    ref_stds_d = X_ref_dist[DISTRICT_BASE_FEATURES].std().replace(0.0, 1.0)
-    elast_map = dict(zip(importance_df["feature"], importance_df["log_std_coef"]))
+    # v5.0 Clinically Validated Actionable District Risk Drivers via MonotonePolicyEngine (eliminates confounded proxies!)
+    clinical_dist_levers = [f for f in policy_engine.feature_names if f in district_n6.columns]
     dist_top_drivers: dict[tuple[str, str], str] = {}
+    dist_secondary_drivers: dict[tuple[str, str], str] = {}
     for _, row in district_n6.iterrows():
-        best_feat = "N/A"
-        best_score = -np.inf
-        for feat in DISTRICT_BASE_FEATURES:
+        scored: list[tuple[float, str]] = []
+        for feat in clinical_dist_levers:
             val = row[feat]
             if pd.isna(val):
                 continue
-            z = (float(val) - float(ref_means_d[feat])) / float(ref_stds_d[feat])
-            sc = z * float(elast_map.get(feat, 0.0))
-            if sc > best_score:
-                best_score = sc
-                best_feat = feat
-        dist_top_drivers[(str(row["state"]), str(row["district"]))] = best_feat
+            z = (float(val) - float(policy_engine.means[feat])) / float(policy_engine.stds[feat])
+            sc = z * float(policy_engine.directions[feat]) * float(policy_engine.weights_std[feat])
+            scored.append((sc, feat))
+        scored.sort(reverse=True)
+        dist_top_drivers[(str(row["state"]), str(row["district"]))] = scored[0][1] if scored else "N/A"
+        dist_secondary_drivers[(str(row["state"]), str(row["district"]))] = scored[1][1] if len(scored) >= 2 else "N/A"
 
     # Assemble ONE single UnifiedIMRModel covering 1971 - 2050
     unified_model = UnifiedIMRModel(
@@ -2965,6 +3235,7 @@ def train_unified_imr_model(
         district_n6_ratios=dist_n6_ratios,
         district_n5_ratios=dist_n5_ratios,
         district_top_drivers=dist_top_drivers,
+        district_secondary_drivers=dist_secondary_drivers,
         conformal_q90={
             "h1_major": float(q90_h1_major),
             "h1_all": float(q90_h1_all),
@@ -2979,16 +3250,16 @@ def train_unified_imr_model(
             "dist_ecological": float(min(q90_struct_dist * 0.55, 3.0)),
         },
         model_metadata={
-            "model_version": "4.0.0",
+            "model_version": "5.0.0",
             "canonical_scale": "India Official Annual SRS-Harmonized IMR (per 1,000 live births)",
             "supported_years": [MIN_SUPPORTED_YEAR, MAX_SUPPORTED_YEAR],
             "nfhs4_start_year": NFHS4_START_YEAR,
             "h1_winner": h1_win_name,
             "h2_winner": h2_win_name,
-            "long_horizon_engine": "UN_IGME_B3_India_Blended_TheilSen_WeightedNFHS_v4",
-            "policy_engine": "SignConstrained_Monotone_Ridge_12Levers",
+            "long_horizon_engine": "UN_IGME_B3_LevelAdaptive_RegionalPeers_TheilSen_WeightedNFHS_v5",
+            "policy_engine": "LOSOCV_SignConstrained_Monotone_Ridge_12Levers_v5",
             "structural_state_winner": struct_win_name,
-            "structural_district_winner": "Unified_District_Ensemble",
+            "structural_district_winner": "Unified_District_Ensemble_SVR_v5",
             "conformal_pi_mode": "Heteroscedastic_Sqrt_Conformal_NearTerm_LogExcess_LongHorizon",
             "n_states_covered": len(ALL_INDIA_STATES_36),
             "n_districts_covered": int(len(district_n6)),

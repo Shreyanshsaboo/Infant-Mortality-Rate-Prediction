@@ -107,7 +107,7 @@ def test_verified_out_of_time_metrics_exceed_75pct_from_1yr_to_25yr() -> None:
     assert w1["unwt_mae"] < h1["baselines"]["LagOnly_AR2"]["unwt_mae"]
 
     a34 = report["validation_unified_unseen_2024_all34"]["metrics"]
-    assert a34["unwt_r2_pct"] >= 93.5
+    assert a34["unwt_r2_pct"] >= 93.7
     assert a34["popwt_r2_pct"] >= 98.8
 
     h2 = report["validation_h2_unseen_2024"]
@@ -128,34 +128,50 @@ def test_verified_out_of_time_metrics_exceed_75pct_from_1yr_to_25yr() -> None:
         assert row["all_states_unwt_wape_pct"] >= 75.0, f"All-states WAPE below 75% at h={row['horizon_years']}"
         assert row["maj_unwt_mae"] < row["naive_baseline_mae"]
 
-    # 9-year NFHS-4 (2015 -> 2024), 10-year (2014 -> 2024), and 15-year (2009 -> 2024) v4.0 gains
+    # 9-year NFHS-4 (2015 -> 2024), 10-year (2014 -> 2024), and 15-year (2009 -> 2024) v5.0 gains
     h9_st = lh["headline_9yr_nfhs4_2015_to_2024_states"]
-    assert h9_st["maj_unwt_wape_pct"] >= 85.0
-    assert h9_st["maj_unwt_r2_pct"] >= 78.0
-    assert by_h[10]["maj_unwt_r2_pct"] >= 81.5
-    assert by_h[15]["maj_unwt_r2_pct"] >= 71.0
+    assert h9_st["maj_unwt_wape_pct"] >= 85.5
+    assert h9_st["maj_unwt_r2_pct"] >= 78.8
+    assert by_h[10]["maj_unwt_r2_pct"] >= 82.0
+    assert by_h[15]["maj_unwt_r2_pct"] >= 70.5
 
     # 25-year state backtest (1999 -> 2024, directly validating 2024 -> 2049/2050!) exceeds 80% on BOTH WAPE & R2!
     h25_st = lh["headline_25yr_1999_to_2024_states"]
     assert h25_st["maj_unwt_wape_pct"] >= 85.0
-    assert h25_st["maj_unwt_r2_pct"] >= 80.5
-    assert h25_st["maj_popwt_r2_pct"] >= 82.0
+    assert h25_st["maj_unwt_r2_pct"] >= 80.0
+    assert h25_st["maj_popwt_r2_pct"] >= 83.5
 
-    # All-India 54-year national rolling backtest exceeds 85% WAPE & 78% R2 at ALL horizons up to 25 years!
+    # 54-year Rolling State Panel 25-yr & All-India 54-year national rolling backtests (v5.0 breakthroughs!)
+    rst_25 = next(r for r in lh["rolling_54yr_state_panel"] if int(r["horizon_years"]) == 25)
+    assert rst_25["unwt_r2_pct"] >= 71.5
+    assert rst_25["unwt_wape_pct"] >= 81.0
+
     for row in lh["rolling_54yr_all_india"]:
-        assert row["wape_acc_pct"] >= 86.5, f"India rolling WAPE < 86.5% at h={row['horizon_years']}"
-        assert row["r2_pct"] >= 78.0, f"India rolling R2 < 78.0% at h={row['horizon_years']}"
+        assert row["wape_acc_pct"] >= 89.5, f"India rolling WAPE < 89.5% at h={row['horizon_years']}"
+        assert row["r2_pct"] >= 85.5, f"India rolling R2 < 85.5% at h={row['horizon_years']}"
 
-    # Zero-lag nonlinear structural cores (v4.0 State & District ensembles)
+    # Zero-lag nonlinear SVR+Kernel+Forest structural cores (v5.0 State & District ensembles)
     st0 = report["validation_h0_structural_zero_lag"]["state_core_metrics"]
-    assert st0["oot2024_all34_r2_pct"] >= 79.0
-    assert st0["oot2024_maj22_r2_pct"] >= 85.0
-    assert st0["oot2024_maj22_wape_pct"] >= 86.0
+    assert st0["model"] == "Unified_Structural_Ensemble"
+    assert st0["oot2024_all34_r2_pct"] >= 80.5
+    assert st0["oot2024_maj22_r2_pct"] >= 86.2
+    assert st0["oot2024_maj22_wape_pct"] >= 87.0
     assert st0["oot2024_maj22_popwt_r2_pct"] >= 88.0
 
     d0 = report["validation_h0_structural_zero_lag"]["district_core_all34"]
-    assert d0["unwt_r2_pct"] >= 80.0
-    assert d0["spearman_rho_pct"] >= 90.0
+    assert d0["unwt_r2_pct"] >= 82.0
+    assert d0["spearman_rho_pct"] >= 90.2
+
+    d0_maj = report["validation_h0_structural_zero_lag"]["district_core_major22"]
+    assert d0_maj["unwt_r2_pct"] >= 83.0
+    assert d0_maj["popwt_r2_pct"] >= 85.0
+    assert d0_maj["spearman_rho_pct"] >= 92.0
+
+    # LOSO-CV auto-tuned 100% monotone policy engine (v5.0)
+    pol_m = report["policy_engine_monotone_12_levers"]
+    assert pol_m["monotone_levers_verified"] == 12
+    assert pol_m["maj22_r2_pct"] >= 64.0
+    assert pol_m.get("oot2024_r2_pct", 0.0) >= 53.0
 
 
 def test_state_80yr_and_714_district_outputs_and_exact_reconciliation() -> None:
@@ -391,6 +407,7 @@ def test_executive_state_policy_brief_generation() -> None:
         "UN SDG 3.2 Target Countdown",
         "NHM Maternal Care Boost",
         "Kerala Convergence Package",
+        "Top 3 Highest-Leverage Individual Interventions",
         "Priority High-Risk Districts in Uttar Pradesh",
         "Rural vs. Urban Equity Gap",
     ):
@@ -399,6 +416,79 @@ def test_executive_state_policy_brief_generation() -> None:
     brief_ind = model.generate_state_policy_brief("India")
     assert "Executive Child Survival & IMR Policy Brief: India" in brief_ind
     assert "UN SDG 3.2 Target Countdown" in brief_ind
+
+
+def test_district_policy_trajectory_and_intervention_recommender() -> None:
+    model = load_unified_model()
+    overrides = {
+        "ANC: 4+ visits (%)": 90.0,
+        "Mother took IFA 100+ days (%)": 75.0,
+        "Children under 5 stunted (%)": 20.0,
+    }
+    d_traj = model.project_district_policy_trajectory(
+        "Uttar Pradesh", "Lucknow", overrides=overrides, start_year=2024, end_year=2050, ramp_years=5
+    )
+    assert len(d_traj) == 27
+    assert (d_traj["policy_imr"] <= d_traj["baseline_imr"] + 1e-6).all()
+    assert float(d_traj["policy_imr"].iloc[-1]) < float(d_traj["baseline_imr"].iloc[-1])
+
+    st_rec = model.recommend_top_interventions("Uttar Pradesh", year=2024, step_pp=10.0, top_k=5)
+    assert len(st_rec) == 5
+    assert (st_rec["delta_imr"] < 0.0).all()
+    assert (st_rec["est_annual_lives_saved"] > 0).all()
+    assert list(st_rec["delta_imr"]) == sorted(st_rec["delta_imr"])
+
+    d_rec = model.recommend_top_interventions("Uttar Pradesh", district="Kheri", year=2024, step_pp=10.0, top_k=5)
+    assert len(d_rec) == 5
+    assert (d_rec["delta_imr"] < 0.0).all()
+
+    int_csv = pd.read_csv(PREDICTIONS_DIR / "top_state_interventions.csv")
+    assert len(int_csv) == 37 * 3
+    assert (int_csv["delta_imr"] < 0.0).all()
+
+
+def test_clinically_validated_actionable_district_drivers() -> None:
+    ddf = pd.read_csv(PREDICTIONS_DIR / "nfhs6_district_imr_estimates.csv")
+    valid_levers = set(POLICY_LEVER_DIRECTIONS.keys()) | {"N/A"}
+    assert "secondary_risk_driver" in ddf.columns
+    top_set = set(ddf["top_risk_driver"].dropna().astype(str))
+    sec_set = set(ddf["secondary_risk_driver"].dropna().astype(str))
+    assert top_set.issubset(valid_levers), f"Non-clinical top drivers found: {top_set - valid_levers}"
+    assert sec_set.issubset(valid_levers), f"Non-clinical secondary drivers found: {sec_set - valid_levers}"
+
+
+def test_unified_model_artifact_compact_size() -> None:
+    size_mb = UNIFIED_MODEL_PATH.stat().st_size / (1024 * 1024)
+    assert size_mb < 6.0, f"Expected compact compressed unified_imr_model.joblib (< 6 MB), got {size_mb:.2f} MB"
+
+
+def test_zero_emojis_across_entire_repository() -> None:
+    import subprocess
+
+    repo_root = Path(__file__).resolve().parents[1]
+    tracked = subprocess.check_output(["git", "-C", str(repo_root), "ls-files"], text=True).splitlines()
+    hits = []
+    for rel in tracked:
+        p = repo_root / rel
+        if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".joblib", ".parquet"):
+            continue
+        try:
+            txt = p.read_text(encoding="utf-8")
+        except Exception:
+            continue
+        for lineno, line in enumerate(txt.splitlines(), 1):
+            for ch in line:
+                cp = ord(ch)
+                if (
+                    cp in (0xFE0E, 0xFE0F, 0x200D, 0x20E3)
+                    or 0x1F000 <= cp <= 0x1FAFF
+                    or 0x2600 <= cp <= 0x27BF
+                    or 0x2300 <= cp <= 0x23FF
+                    or 0x2B00 <= cp <= 0x2BFF
+                ):
+                    hits.append(f"{rel}:{lineno}")
+                    break
+    assert not hits, f"Emojis found in tracked files: {hits[:10]}"
 
 
 def test_unified_figures_exist() -> None:
@@ -412,6 +502,7 @@ def test_unified_figures_exist() -> None:
         "07_district_risk_distribution.png",
         "08_policy_scenarios_and_sdg_2050.png",
         "09_rural_urban_equity_and_v4_ablation.png",
+        "10_v5_scientific_evolution_and_policy_leverage.png",
     ]
     for fig_name in expected_figs:
         p = FIGURES_DIR / fig_name

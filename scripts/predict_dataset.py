@@ -212,7 +212,12 @@ def main() -> int:
     parser.add_argument(
         "--brief",
         action="store_true",
-        help="Generate an Executive Markdown Health Policy Brief for --state (including SDG countdown, equity, top districts & lives saved)",
+        help="Generate an Executive Markdown Health Policy Brief for --state (including SDG countdown, equity, top interventions, top districts & lives saved)",
+    )
+    parser.add_argument(
+        "--recommend",
+        action="store_true",
+        help="Rank top 5 highest-leverage actionable public-health interventions for --state (or --state + --district)",
     )
     parser.add_argument(
         "--use-history",
@@ -280,8 +285,23 @@ def main() -> int:
         print(brief_md)
         return 0
 
+    if args.recommend:
+        rec_df = model.recommend_top_interventions(
+            state=args.state or "India",
+            district=args.district,
+            year=args.year,
+            area=args.area_filter,
+            step_pp=10.0,
+            top_k=5,
+        )
+        if args.output is not None:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            rec_df.to_csv(args.output, index=False)
+        print(rec_df.to_string(index=False))
+        return 0
+
     if args.state is None and args.district is None:
-        parser.error("Provide --state / --district, --sdg-milestones, --equity, --brief, OR --input <file.csv>.")
+        parser.error("Provide --state / --district, --sdg-milestones, --equity, --brief, --recommend, OR --input <file.csv>.")
 
     if args.preset is not None:
         st_q = args.state or "India"

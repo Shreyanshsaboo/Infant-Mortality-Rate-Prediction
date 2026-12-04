@@ -1,0 +1,112 @@
+state,area,year,domain,lever,feature,current_value,target_value,delta_imr,lives_saved_per_100k,est_annual_lives_saved
+India,Total,2024,Socio-Demographic,Women with 10+ Years Schooling,Women (15-49) with 10+ years schooling (%),46.4,56.4,-3.51,351,75605
+India,Total,2024,Immunization,Child BCG Vaccination,Child received BCG (%),95.0,100.0,-1.15,115,24689
+India,Total,2024,Maternal Care,4+ Antenatal Care (ANC) Visits,ANC: 4+ visits (%),65.2,75.2,-0.71,71,15266
+Andaman and Nicobar Islands,Total,2024,Socio-Demographic,Women with 10+ Years Schooling,Women (15-49) with 10+ years schooling (%),65.0,75.0,-2.05,205,9
+Andaman and Nicobar Islands,Total,2024,Immunization,Child BCG Vaccination,Child received BCG (%),95.1,100.0,-0.67,67,3
+Andaman and Nicobar Islands,Total,2024,Maternal Care,4+ Antenatal Care (ANC) Visits,ANC: 4+ visits (%),45.4,55.4,-0.42,42,2
+Andhra Pradesh,Total,2024,Socio-Demographic,Women with 10+ Years Schooling,Women (15-49) with 10+ years schooling (%),48.4,58.4,-3.05,305,2325
+Andhra Pradesh,Total,2024,Immunization,Child BCG Vaccination,Child received BCG (%),96.6,100.0,-0.68,68,521
+Andhra Pradesh,Total,2024,Maternal Care,4+ Antenatal Care (ANC) Visits,ANC: 4+ visits (%),85.5,95.5,-0.62,62,472
+Arunachal Pradesh,Total,2024,Socio-Demographic,Women with 10+ Years Schooling,Women (15-49) with 10+ years schooling (%),50.4,60.4,-2.99,299,54
+Arunachal Pradesh,Total,2024,Immunization,Child BCG Vaccination,Child received BCG (%),89.3,99.3,-1.93,193,35
+Arunachal Pradesh,Total,2024,Maternal Care,4+ Antenatal Care (ANC) Visits,ANC: 4+ visits (%),46.0,56.0,-0.61,61,11
+Assam,Total,2024,Socio-Demographic,Women with 10+ Years Schooling,Women (15-49) with 10+ years schooling (%),37.1,47.1,-3.93,393,1760
+Assam,Total,2024,Immunization,Child BCG Vaccination,Child received BCG (%),94.0,100.0,-1.53,153,686
+Assam,Total,2024,Maternal Care,4+ Antenatal Care (ANC) Visits,ANC: 4+ visits (%),51.4,61.4,-0.79,79,354
+Bihar,Total,2024,Socio-Demographic,Women with 10+ Years Schooling,Women (15-49) with 10+ years schooling (%),33.1,43.1,-3.6,360,9641
+Bihar,Total,2024,Immunization,Child BCG Vaccination,Child received BCG (%),95.3,100.0,-1.1,110,2959
+Bihar,Total,2024,Maternal Care,4+ Antenatal Care (ANC) Visits,ANC: 4+ visits (%),37.6,47.6,-0.73,73,1945
+Chandigarh,Total,2024,Socio-Demographic,Women with 10+ Years Schooling,Women (15-49) with 10+ years schooling (%),70.1,80.1,-2.2,220,38
+Chandigarh,Total,2024,Immunization,Child BCG Vaccination,Child received BCG (%),95.1,100.0,-0.72,72,12
+Chandigarh,Total,2024,Maternal Care,4+ Antenatal Care (ANC) Visits,ANC: 4+ visits (%),55.8,65.8,-0.45,45,8
+Chhattisgarh,Total,2024,Socio-Demographic,Women with 10+ Years Schooling,Women (15-49) with 10+ years schooling (%),41.9,51.9,-4.26,426,1945
+Chhattisgarh,Total,2024,Immunization,Child BCG Vaccination,Child received BCG (%),93.2,100.0,-1.88,188,856
+Chhattisgarh,Total,2024,Maternal Care,4+ Antenatal Care (ANC) Visits,ANC: 4+ visits (%),68.8,78.8,-0.86,86,391
+Dadra & Nagar Haveli and Daman & Diu,Total,2024,Socio-Demographic,Women with 10+ Years Schooling,Women (15-49) with 10+ years schooling (%),44.8,54.8,-2.89,289,43
+Dadra & Nagar Haveli and Daman & Diu,Total,2024,Maternal Care,4+ Antenatal Care (ANC) Visits,ANC: 4+ visits (%),83.2,93.2,-0.59,59,9
+Dadra & Nagar Haveli and Daman & Diu,Total,2024,Child Nutrition,Child Stunting (<5 yrs),Children under 5 stunted (%),37.1,27.1,-0.37,37,5
+Goa,Total,2024,Socio-Demographic,Women with 10+ Years Schooling,Women (15-49) with 10+ years schooling (%),66.5,76.5,-1.84,184,38
+Goa,Total,2024,Immunization,Child BCG Vaccination,Child received BCG (%),95.1,100.0,-0.6,60,12
+Goa,Total,2024,Maternal Care,4+ Antenatal Care (ANC) Visits,ANC: 4+ visits (%),88.0,98.0,-0.38,38,8
+Gujarat,Total,2024,Socio-Demographic,Women with 10+ Years Schooling,Women (15-49) with 10+ years schooling (%),38.6,48.6,-3.2,320,3409
+Gujarat,Total,2024,Immunization,Child BCG Vaccination,Child received BCG (%),95.7,100.0,-0.9,90,962
+Gujarat,Total,2024,Maternal Care,4+ Antenatal Care (ANC) Visits,ANC: 4+ visits (%),82.3,92.3,-0.65,65,690
+Haryana,Total,2024,Socio-Demographic,Women with 10+ Years Schooling,Women (15-49) with 10+ years schooling (%),55.2,65.2,-3.55,355,1648
+Haryana,Total,2024,Immunization,Child BCG Vaccination,Child received BCG (%),94.2,100.0,-1.34,134,623
+Haryana,Total,2024,Maternal Care,4+ Antenatal Care (ANC) Visits,ANC: 4+ visits (%),79.0,89.0,-0.72,72,333
+Himachal Pradesh,Total,2024,Socio-Demographic,Women with 10+ Years Schooling,Women (15-49) with 10+ years schooling (%),72.1,82.1,-2.66,266,284
+Himachal Pradesh,Total,2024,Maternal Care,4+ Antenatal Care (ANC) Visits,ANC: 4+ visits (%),83.2,93.2,-0.54,54,58
+Himachal Pradesh,Total,2024,Immunization,Child BCG Vaccination,Child received BCG (%),97.9,100.0,-0.37,37,40
+Jammu and Kashmir,Total,2024,Socio-Demographic,Women with 10+ Years Schooling,Women (15-49) with 10+ years schooling (%),50.1,60.1,-2.68,268,501
+Jammu and Kashmir,Total,2024,Maternal Care,4+ Antenatal Care (ANC) Visits,ANC: 4+ visits (%),90.6,100.0,-0.51,51,96
+Jammu and Kashmir,Total,2024,Immunization,Child BCG Vaccination,Child received BCG (%),97.5,100.0,-0.44,44,83
+Jharkhand,Total,2024,Socio-Demographic,Women with 10+ Years Schooling,Women (15-49) with 10+ years schooling (%),39.5,49.5,-3.66,366,2515
+Jharkhand,Total,2024,Immunization,Child BCG Vaccination,Child received BCG (%),94.9,100.0,-1.22,122,837
+Jharkhand,Total,2024,Maternal Care,4+ Antenatal Care (ANC) Visits,ANC: 4+ visits (%),59.0,69.0,-0.74,74,507
+Karnataka,Total,2024,Socio-Demographic,Women with 10+ Years Schooling,Women (15-49) with 10+ years schooling (%),57.6,67.6,-2.79,279,2696
+Karnataka,Total,2024,Immunization,Child BCG Vaccination,Child received BCG (%),96.4,100.0,-0.66,66,641
+Karnataka,Total,2024,Maternal Care,4+ Antenatal Care (ANC) Visits,ANC: 4+ visits (%),84.5,94.5,-0.57,57,549
+Kerala,Total,2024,Socio-Demographic,Women with 10+ Years Schooling,Women (15-49) with 10+ years schooling (%),86.6,96.6,-1.75,175,884
+Kerala,Total,2024,Immunization,Child BCG Vaccination,Child received BCG (%),96.8,100.0,-0.38,38,191
+Kerala,Total,2024,Maternal Care,4+ Antenatal Care (ANC) Visits,ANC: 4+ visits (%),88.6,98.6,-0.36,36,184
+Ladakh,Total,2024,Socio-Demographic,Women with 10+ Years Schooling,Women (15-49) with 10+ years schooling (%),58.2,68.2,-2.73,273,10
+Ladakh,Total,2024,Child Nutrition,Child Stunting (<5 yrs),Children under 5 stunted (%),26.0,16.0,-0.35,35,1
+Ladakh,Total,2024,Maternal Care,4+ Antenatal Care (ANC) Visits,ANC: 4+ visits (%),94.6,100.0,-0.3,30,1
+Lakshadweep,Total,2024,Socio-Demographic,Women with 10+ Years Schooling,Women (15-49) with 10+ years schooling (%),78.1,88.1,-2.1,210,3
+Lakshadweep,Total,2024,Immunization,Child BCG Vaccination,Child received BCG (%),95.1,100.0,-0.68,68,1
+Lakshadweep,Total,2024,Maternal Care,4+ Antenatal Care (ANC) Visits,ANC: 4+ visits (%),89.0,99.0,-0.43,43,1
+Madhya Pradesh,Total,2024,Socio-Demographic,Women with 10+ Years Schooling,Women (15-49) with 10+ years schooling (%),33.7,43.7,-4.33,433,6180
+Madhya Pradesh,Total,2024,Immunization,Child BCG Vaccination,Child received BCG (%),95.7,100.0,-1.21,121,1729
+Madhya Pradesh,Total,2024,Maternal Care,4+ Antenatal Care (ANC) Visits,ANC: 4+ visits (%),69.5,79.5,-0.87,87,1241
+Maharashtra,Total,2024,Socio-Demographic,Women with 10+ Years Schooling,Women (15-49) with 10+ years schooling (%),55.4,65.4,-2.62,262,4678
+Maharashtra,Total,2024,Immunization,Child BCG Vaccination,Child received BCG (%),94.7,100.0,-0.91,91,1632
+Maharashtra,Total,2024,Maternal Care,4+ Antenatal Care (ANC) Visits,ANC: 4+ visits (%),77.5,87.5,-0.53,53,954
+Manipur,Total,2024,Socio-Demographic,Women with 10+ Years Schooling,Women (15-49) with 10+ years schooling (%),48.1,58.1,-1.0,100,56
+Manipur,Total,2024,Immunization,Child BCG Vaccination,Child received BCG (%),95.4,100.0,-0.35,35,20
+Manipur,Total,2024,Maternal Care,4+ Antenatal Care (ANC) Visits,ANC: 4+ visits (%),79.4,89.4,-0.24,24,13
+Meghalaya,Total,2024,Socio-Demographic,Women with 10+ Years Schooling,Women (15-49) with 10+ years schooling (%),37.5,47.5,-3.72,372,216
+Meghalaya,Total,2024,Immunization,Child BCG Vaccination,Child received BCG (%),90.4,100.0,-2.3,230,134
+Meghalaya,Total,2024,Maternal Care,4+ Antenatal Care (ANC) Visits,ANC: 4+ visits (%),53.2,63.2,-0.75,75,44
+Mizoram,Total,2024,Socio-Demographic,Women with 10+ Years Schooling,Women (15-49) with 10+ years schooling (%),54.7,64.7,-2.8,280,43
+Mizoram,Total,2024,Immunization,Child BCG Vaccination,Child received BCG (%),92.6,100.0,-1.35,135,21
+Mizoram,Total,2024,Maternal Care,4+ Antenatal Care (ANC) Visits,ANC: 4+ visits (%),72.1,82.1,-0.57,57,9
+NCT of Delhi,Total,2024,Socio-Demographic,Women with 10+ Years Schooling,Women (15-49) with 10+ years schooling (%),64.0,74.0,-2.43,243,621
+NCT of Delhi,Total,2024,Immunization,Child BCG Vaccination,Child received BCG (%),87.3,97.3,-1.57,157,403
+NCT of Delhi,Total,2024,Maternal Care,4+ Antenatal Care (ANC) Visits,ANC: 4+ visits (%),85.8,95.8,-0.5,50,127
+Nagaland,Total,2024,Socio-Demographic,Women with 10+ Years Schooling,Women (15-49) with 10+ years schooling (%),46.3,56.3,-1.96,196,69
+Nagaland,Total,2024,Immunization,Child BCG Vaccination,Child received BCG (%),86.0,96.0,-1.28,128,45
+Nagaland,Total,2024,Maternal Care,4+ Antenatal Care (ANC) Visits,ANC: 4+ visits (%),32.5,42.5,-0.41,41,14
+Odisha,Total,2024,Socio-Demographic,Women with 10+ Years Schooling,Women (15-49) with 10+ years schooling (%),43.9,53.9,-3.92,392,2451
+Odisha,Total,2024,Immunization,Child BCG Vaccination,Child received BCG (%),95.3,100.0,-1.2,120,751
+Odisha,Total,2024,Maternal Care,4+ Antenatal Care (ANC) Visits,ANC: 4+ visits (%),73.6,83.6,-0.79,79,493
+Puducherry,Total,2024,Socio-Demographic,Women with 10+ Years Schooling,Women (15-49) with 10+ years schooling (%),75.1,85.1,-1.65,165,34
+Puducherry,Total,2024,Immunization,Child BCG Vaccination,Child received BCG (%),95.8,100.0,-0.47,47,10
+Puducherry,Total,2024,Child Nutrition,Child Stunting (<5 yrs),Children under 5 stunted (%),16.6,6.6,-0.22,22,4
+Punjab,Total,2024,Socio-Demographic,Women with 10+ Years Schooling,Women (15-49) with 10+ years schooling (%),60.6,70.6,-2.9,290,1114
+Punjab,Total,2024,Maternal Care,4+ Antenatal Care (ANC) Visits,ANC: 4+ visits (%),72.0,82.0,-0.59,59,226
+Punjab,Total,2024,Immunization,Child BCG Vaccination,Child received BCG (%),97.8,100.0,-0.42,42,162
+Rajasthan,Total,2024,Socio-Demographic,Women with 10+ Years Schooling,Women (15-49) with 10+ years schooling (%),38.7,48.7,-3.92,392,5197
+Rajasthan,Total,2024,Immunization,Child BCG Vaccination,Child received BCG (%),92.9,100.0,-1.8,180,2392
+Rajasthan,Total,2024,Maternal Care,4+ Antenatal Care (ANC) Visits,ANC: 4+ visits (%),61.0,71.0,-0.79,79,1046
+Sikkim,Total,2024,Socio-Demographic,Women with 10+ Years Schooling,Women (15-49) with 10+ years schooling (%),58.4,68.4,-2.16,216,16
+Sikkim,Total,2024,Immunization,Child BCG Vaccination,Child received BCG (%),96.2,100.0,-0.55,55,4
+Sikkim,Total,2024,Maternal Care,4+ Antenatal Care (ANC) Visits,ANC: 4+ visits (%),73.6,83.6,-0.44,44,3
+Tamil Nadu,Total,2024,Socio-Demographic,Women with 10+ Years Schooling,Women (15-49) with 10+ years schooling (%),64.2,74.2,-2.37,237,2448
+Tamil Nadu,Total,2024,Immunization,Child BCG Vaccination,Child received BCG (%),95.0,100.0,-0.78,78,809
+Tamil Nadu,Total,2024,Maternal Care,4+ Antenatal Care (ANC) Visits,ANC: 4+ visits (%),87.6,97.6,-0.49,49,502
+Telangana,Total,2024,Socio-Demographic,Women with 10+ Years Schooling,Women (15-49) with 10+ years schooling (%),51.1,61.1,-2.91,291,1678
+Telangana,Total,2024,Immunization,Child BCG Vaccination,Child received BCG (%),95.1,100.0,-0.94,94,540
+Telangana,Total,2024,Maternal Care,4+ Antenatal Care (ANC) Visits,ANC: 4+ visits (%),80.3,90.3,-0.59,59,341
+Tripura,Total,2024,Socio-Demographic,Women with 10+ Years Schooling,Women (15-49) with 10+ years schooling (%),32.9,42.9,-2.67,267,149
+Tripura,Total,2024,Immunization,Child BCG Vaccination,Child received BCG (%),87.0,97.0,-1.73,173,96
+Tripura,Total,2024,Maternal Care,4+ Antenatal Care (ANC) Visits,ANC: 4+ visits (%),49.6,59.6,-0.54,54,30
+Uttar Pradesh,Total,2024,Socio-Demographic,Women with 10+ Years Schooling,Women (15-49) with 10+ years schooling (%),42.5,52.5,-4.24,424,17231
+Uttar Pradesh,Total,2024,Immunization,Child BCG Vaccination,Child received BCG (%),94.3,100.0,-1.57,157,6376
+Uttar Pradesh,Total,2024,Maternal Care,4+ Antenatal Care (ANC) Visits,ANC: 4+ visits (%),51.8,61.8,-0.85,85,3461
+Uttarakhand,Total,2024,Socio-Demographic,Women with 10+ Years Schooling,Women (15-49) with 10+ years schooling (%),56.1,66.1,-3.25,325,544
+Uttarakhand,Total,2024,Maternal Care,4+ Antenatal Care (ANC) Visits,ANC: 4+ visits (%),68.3,78.3,-0.66,66,110
+Uttarakhand,Total,2024,Immunization,Child BCG Vaccination,Child received BCG (%),97.9,100.0,-0.45,45,75
+West Bengal,Total,2024,Socio-Demographic,Women with 10+ Years Schooling,Women (15-49) with 10+ years schooling (%),40.0,50.0,-2.84,284,3559
+West Bengal,Total,2024,Maternal Care,4+ Antenatal Care (ANC) Visits,ANC: 4+ visits (%),64.5,74.5,-0.58,58,724
+West Bengal,Total,2024,Immunization,Child BCG Vaccination,Child received BCG (%),97.3,100.0,-0.51,51,636
