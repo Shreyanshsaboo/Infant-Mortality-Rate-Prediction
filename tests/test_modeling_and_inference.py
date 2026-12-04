@@ -462,21 +462,24 @@ def test_unified_model_artifact_compact_size() -> None:
     assert size_mb < 6.0, f"Expected compact compressed unified_imr_model.joblib (< 6 MB), got {size_mb:.2f} MB"
 
 
-def test_zero_emojis_across_entire_repository() -> None:
+def test_zero_emojis_and_em_dashes_across_entire_repository() -> None:
     import subprocess
 
     repo_root = Path(__file__).resolve().parents[1]
     tracked = subprocess.check_output(["git", "-C", str(repo_root), "ls-files"], text=True).splitlines()
-    hits = []
+    emoji_hits = []
+    emdash_hits = []
     for rel in tracked:
         p = repo_root / rel
-        if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".joblib", ".parquet"):
+        if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".joblib", ".parquet", ".geojson"):
             continue
         try:
             txt = p.read_text(encoding="utf-8")
         except Exception:
             continue
         for lineno, line in enumerate(txt.splitlines(), 1):
+            if "\u2014" in line:
+                emdash_hits.append(f"{rel}:{lineno}")
             for ch in line:
                 cp = ord(ch)
                 if (
@@ -486,9 +489,10 @@ def test_zero_emojis_across_entire_repository() -> None:
                     or 0x2300 <= cp <= 0x23FF
                     or 0x2B00 <= cp <= 0x2BFF
                 ):
-                    hits.append(f"{rel}:{lineno}")
+                    emoji_hits.append(f"{rel}:{lineno}")
                     break
-    assert not hits, f"Emojis found in tracked files: {hits[:10]}"
+    assert not emoji_hits, f"Emojis found in tracked files: {emoji_hits[:10]}"
+    assert not emdash_hits, f"Em-dashes found in tracked files: {emdash_hits[:10]}"
 
 
 def test_unified_figures_exist() -> None:

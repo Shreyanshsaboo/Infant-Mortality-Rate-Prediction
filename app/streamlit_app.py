@@ -233,7 +233,7 @@ def render_overview_tab(data: dict, model: UnifiedIMRModel) -> None:
     m_col, chart_col = st.columns([0.9, 1.65])
     with m_col:
         st.metric(
-            f"{q_state} ({q_area}) — {q_year} Unified IMR",
+            f"{q_state} ({q_area}): {q_year} Unified IMR",
             f"{res['pred_imr']:.2f} per 1,000",
             delta=f"90% PI: {res['lower_90']:.1f} – {res['upper_90']:.1f}",
             delta_color="off",
@@ -431,7 +431,7 @@ def render_overview_tab(data: dict, model: UnifiedIMRModel) -> None:
 
     col_map, col_rank = st.columns([1.1, 1.0])
     with col_map:
-        st.subheader(f"All 36 States/UTs Map — {map_year} Unified IMR ({map_area})")
+        st.subheader(f"All 36 States/UTs Map: {map_year} Unified IMR ({map_area})")
         fig_map = px.choropleth(
             map_df,
             geojson=geojson,
@@ -988,7 +988,7 @@ def render_validation_tab(data: dict) -> None:
                 {"Strict Out-of-Time Benchmark": "NFHS-4 9-Year Out-of-Time (2015→2024 R² / WAPE)", "v2.0": "73.23% / 82.90%", "v3.0": "76.50% / 84.39%", "v4.0": "78.96% / 85.82%", "v5.0 (Current)": f"{lh_9['maj_unwt_r2_pct']:.2f}% / {lh_9['maj_unwt_wape_pct']:.2f}%"},
                 {"Strict Out-of-Time Benchmark": "54-Yr Rolling State 25-Yr (1971–2024 R² / WAPE)", "v2.0": "66.50% / 79.10%", "v3.0": "67.40% / 79.50%", "v4.0": "68.22% / 79.91%", "v5.0 (Current)": f"{rst_25['unwt_r2_pct']:.2f}% / {rst_25['unwt_wape_pct']:.2f}%"},
                 {"Strict Out-of-Time Benchmark": "All-India 54-Yr Rolling 25-Yr (1975–2024 R² / WAPE)", "v2.0": "76.32% / 86.65%", "v3.0": "76.39% / 86.71%", "v4.0": "78.84% / 87.09%", "v5.0 (Current)": f"{lh_ind25['r2_pct']:.2f}% / {lh_ind25['wape_acc_pct']:.2f}%"},
-                {"Strict Out-of-Time Benchmark": "100% Monotone Policy Engine (Maj-22 R² / OOT24 R²)", "v2.0": "—", "v3.0": "61.10% / 48.71%", "v4.0": "61.10% / 48.71%", "v5.0 (Current)": f"{pol_m['maj22_r2_pct']:.2f}% / {pol_m.get('oot2024_r2_pct', 54.0):.2f}%"},
+                {"Strict Out-of-Time Benchmark": "100% Monotone Policy Engine (Maj-22 R² / OOT24 R²)", "v2.0": "N/A", "v3.0": "61.10% / 48.71%", "v4.0": "61.10% / 48.71%", "v5.0 (Current)": f"{pol_m['maj22_r2_pct']:.2f}% / {pol_m.get('oot2024_r2_pct', 54.0):.2f}%"},
             ]
         )
         st.dataframe(prog_df, use_container_width=True, hide_index=True)

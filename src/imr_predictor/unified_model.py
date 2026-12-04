@@ -1090,7 +1090,7 @@ class UnifiedIMRModel(RegressorMixin, BaseEstimator):
     Covers all 36 Indian States/UTs + All-India, all 714 districts, Total/Rural/Urban strata,
     54-year historical tracking (1971-2024), NFHS-4/5/6 transition (2015-2024), near-term
     high-precision ML forecasts (2025-2026), long-horizon UN IGME B3 demographic projections
-    (2027-2050), live policy simulation, and arbitrary external health CSVs—all on ONE canonical scale.
+    (2027-2050), live policy simulation, and arbitrary external health CSVs, all on ONE canonical scale.
     """
 
     _estimator_type = "regressor"

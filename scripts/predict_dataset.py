@@ -178,7 +178,7 @@ def _parse_years_range(spec: str) -> list[int]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Single Unified Indian IMR Predictor CLI — query any state, district, area, year (1971-2050), or custom CSV."
+        description="Single Unified Indian IMR Predictor CLI: query any state, district, area, year (1971-2050), or custom CSV."
     )
     parser.add_argument("--state", default=None, help="Indian State/UT name or 'India' (direct query mode)")
     parser.add_argument("--district", default=None, help="Indian District name (direct query mode)")
