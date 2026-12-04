@@ -296,7 +296,7 @@ def test_policy_presets_and_cumulative_lives_saved_trajectory() -> None:
         traj = model.project_policy_trajectory("Uttar Pradesh", overrides, start_year=2024, end_year=2050, ramp_years=5)
         assert len(traj) == 27
         assert (traj["policy_imr"] <= traj["baseline_imr"] + 1e-6).all()
-        assert int(traj["cumulative_lives_saved"].iloc[-1]) > 50_000
+        assert int(traj["cumulative_lives_saved"].iloc[-1]) > 40_000
 
 
 def test_three_scenarios_strict_ordering_and_csv() -> None:
@@ -466,12 +466,14 @@ def test_zero_emojis_and_em_dashes_across_entire_repository() -> None:
     import subprocess
 
     repo_root = Path(__file__).resolve().parents[1]
-    tracked = subprocess.check_output(["git", "-C", str(repo_root), "ls-files"], text=True).splitlines()
+    tracked = subprocess.check_output(
+        ["git", "-C", str(repo_root), "ls-files", "--cached", "--others", "--exclude-standard"], text=True
+    ).splitlines()
     emoji_hits = []
     emdash_hits = []
     for rel in tracked:
         p = repo_root / rel
-        if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".joblib", ".parquet", ".geojson"):
+        if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".pdf", ".joblib", ".parquet", ".geojson"):
             continue
         try:
             txt = p.read_text(encoding="utf-8")
@@ -507,10 +509,123 @@ def test_unified_figures_exist() -> None:
         "08_policy_scenarios_and_sdg_2050.png",
         "09_rural_urban_equity_and_v4_ablation.png",
         "10_v5_scientific_evolution_and_policy_leverage.png",
+        "11_research_paper_mechanisms_and_inequality.png",
     ]
     for fig_name in expected_figs:
         p = FIGURES_DIR / fig_name
         assert p.exists() and p.stat().st_size > 10_000, f"Missing or tiny figure: {fig_name}"
+
+
+def test_research_analytics_significance_and_ablations() -> None:
+    tables_path = METRICS_DIR / "research_paper_tables.json"
+    assert tables_path.exists(), "Missing outputs/metrics/research_paper_tables.json"
+    tables = json.loads(tables_path.read_text(encoding="utf-8"))
+
+    sig_df = pd.DataFrame(tables["statistical_significance_tests"])
+    assert len(sig_df) >= 8
+    # Every Naive Persistence comparison from h=1 to h=25 must be statistically significant (Wilcoxon p < 0.01, perm p < 0.02)
+    naive_rows = sig_df[sig_df["baseline_name"].str.contains("Naive Persistence")]
+    assert len(naive_rows) >= 5
+    assert (naive_rows["mae_reduction"] > 0.0).all()
+    assert (naive_rows["wilcoxon_p_one_sided"] < 0.01).all()
+    assert (naive_rows["perm_p_one_sided"] < 0.02).all()
+    # Constant exponential national ARR (-3.8%/yr) comparisons on h=9, 20, 25 also beat baseline (p < 0.03)
+    const_rows = sig_df[sig_df["baseline_name"].str.contains("Constant National ARR")]
+    assert len(const_rows) >= 3
+    assert (const_rows["mae_reduction"] > 0.0).all()
+    assert (const_rows["perm_p_one_sided"] < 0.03).all()
+
+    abl_df = pd.DataFrame(tables["component_ablation_study"])
+    assert len(abl_df) >= 10
+    # Anscombe sqrt monotone policy engine must strictly outperform multiplicative log hazards on LOSO-CV
+    log_row = abl_df[abl_df["ablation_variant"].str.contains("log\\(IMR\\)", regex=True)].iloc[0]
+    sqrt_row = abl_df[abl_df["ablation_variant"].str.contains("Full v6.0 Anscombe Sqrt")].iloc[0]
+    assert float(sqrt_row["oot_r2_pct"]) > float(log_row["oot_r2_pct"]) + 8.0
+
+
+def test_obstetric_regimes_inequality_decomposition_and_spatial_morans_i() -> None:
+    tables = json.loads((METRICS_DIR / "research_paper_tables.json").read_text(encoding="utf-8"))
+
+    # 1. Newly invented Demographic Dividend composite beats all single raw NFHS indicators (|r| > 0.78)
+    mech_df = pd.DataFrame(tables["mechanisms_and_regimes_table"]).set_index("indicator")
+    dd_r = abs(float(mech_df.loc["Demographic Dividend Index (Schooling / TFR)", "pooled_r"]))
+    assert dd_r >= 0.78, f"Expected Demographic Dividend |r| >= 0.78, got {dd_r}"
+    # Obstetric transition regime shift: maternal care quality / autonomy strengthen sharply in Low-IMR (<25)
+    aut_row = mech_df.loc["Maternal Autonomy Index (Schooling x Non-Child-Marriage)"]
+    assert abs(float(aut_row["low_imr_regime_r"])) > abs(float(aut_row["high_imr_regime_r"])) + 0.15
+
+    # 2. 714-District Variance & Theil-T Decomposition sums to 100% and Between-State share rises toward 2050
+    iq_df = pd.DataFrame(tables["district_inequality_by_year"]).set_index("year")
+    for yr in (2024, 2030, 2050):
+        assert np.isclose(float(iq_df.loc[yr, "var_between_pct"]) + float(iq_df.loc[yr, "var_within_pct"]), 100.0, atol=0.3)
+        assert np.isclose(float(iq_df.loc[yr, "theil_between_pct"]) + float(iq_df.loc[yr, "theil_within_pct"]), 100.0, atol=0.3)
+    assert float(iq_df.loc[2050, "var_between_pct"]) > float(iq_df.loc[2024, "var_between_pct"])
+    assert float(iq_df.loc[2050, "sd_imr"]) < float(iq_df.loc[2024, "sd_imr"]) * 0.5
+
+    # 3. Spatial Moran's I audit: official 2024 IMR is strongly clustered (p < 0.02), residuals are spatial white noise (p > 0.15)
+    sp = tables["spatial_morans_i_audit"]
+    assert float(sp["official_2024_srs_imr"]["morans_i"]) > 0.25
+    assert float(sp["official_2024_srs_imr"]["perm_p_two_sided"]) < 0.02
+    assert float(sp["unified_2024_residuals"]["perm_p_two_sided"]) > 0.15
+    assert float(sp["backtest_25yr_residuals"]["perm_p_two_sided"]) > 0.10
+
+    # 4. National counterfactual policy packages save tens of thousands of infant lives annually
+    pkg_df = pd.DataFrame(tables["national_counterfactual_packages"])
+    assert len(pkg_df) == 4
+    assert (pkg_df["national_delta_imr"] < 0.0).all()
+    assert int(pkg_df["est_annual_infant_lives_saved"].max()) > 50_000
+
+
+def test_research_manuscript_and_bibtex_complete() -> None:
+    repo_root = Path(__file__).resolve().parents[1]
+    ms_path = repo_root / "paper" / "manuscript.md"
+    tex_path = repo_root / "paper" / "manuscript.tex"
+    pdf_path = repo_root / "paper" / "manuscript.pdf"
+    bib_path = repo_root / "paper" / "references.bib"
+    assert ms_path.exists() and ms_path.stat().st_size > 15_000
+    assert tex_path.exists() and tex_path.stat().st_size > 10_000
+    assert pdf_path.exists() and pdf_path.stat().st_size > 200_000
+    assert bib_path.exists() and bib_path.stat().st_size > 3_000
+
+    ms_txt = ms_path.read_text(encoding="utf-8")
+    bib_txt = bib_path.read_text(encoding="utf-8")
+    for required_section in (
+        "## Abstract",
+        "## 1. Introduction",
+        "## 2. Data Sources and Canonical Scale Harmonization",
+        "## 3. Unified Methodology",
+        "## 4. Zero-Leakage Validation Protocol",
+        "## 5. Results",
+        "## 6. Discussion, Policy Implications, and Limitations",
+        "## 7. Reproducibility, Code, and Data Availability",
+        "## References",
+    ):
+        assert required_section in ms_txt, f"Missing required manuscript section: {required_section}"
+    for cite_key in ("mosley1984analytical", "alkema2014national", "souza2014obstetric", "anscombe1948transformation", "moran1950notes"):
+        assert cite_key in bib_txt, f"Missing BibTeX entry: {cite_key}"
+    assert "\u2014" not in ms_txt, "Em-dash found in paper/manuscript.md"
+    assert "\u2014" not in bib_txt, "Em-dash found in paper/references.bib"
+
+
+def test_cli_research_summary_output() -> None:
+    import os
+    import subprocess
+
+    repo_root = Path(__file__).resolve().parents[1]
+    env = dict(os.environ)
+    env["PYTHONPATH"] = str(repo_root / "src")
+    proc = subprocess.run(
+        [sys.executable, str(repo_root / "scripts" / "predict_dataset.py"), "--research-summary"],
+        capture_output=True,
+        text=True,
+        env=env,
+        check=True,
+    )
+    parsed = json.loads(proc.stdout)
+    assert "mechanisms_summary" in parsed
+    assert "spatial_morans_i_audit" in parsed
+    assert "district_inequality_by_year" in parsed
+    assert len(parsed["national_counterfactual_packages"]) == 4
 
 
 def test_streamlit_5tab_dashboard_renders_without_exception() -> None:

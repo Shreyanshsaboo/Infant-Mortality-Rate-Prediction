@@ -12,10 +12,10 @@
     "components": {
       "dynamic_h1_refiner": "Unified_H1_Ensemble",
       "dynamic_h2_refiner": "Unified_H2_Hybrid_Recursive",
-      "long_horizon_engine": "UN_IGME_B3_LevelAdaptive_RegionalPeers_TheilSen_WeightedNFHS_v5",
-      "policy_engine": "LOSOCV_SignConstrained_Monotone_Ridge_12Levers_v5",
+      "long_horizon_engine": "UN_IGME_B3_LevelAdaptive_RegionalPeers_TheilSen_WeightedNFHS_v6",
+      "policy_engine": "LOSOCV_AnscombeSqrt_Monotone_Ridge_12Levers_v6",
       "structural_state_core": "Unified_Structural_Ensemble",
-      "structural_district_core": "Unified_District_Ensemble_SVR_v5",
+      "structural_district_core": "Unified_District_Ensemble_SVR_v6",
       "conformal_pi_mode": "Heteroscedastic_Sqrt_Conformal_NearTerm_LogExcess_LongHorizon"
     },
     "conformal_q90_halfwidths": {
@@ -597,16 +597,16 @@
     "Critical (>=35)": 97
   },
   "policy_engine_monotone_12_levers": {
-    "selected_ridge_lambda": 25.0,
-    "maj22_r2_pct": 64.41,
-    "maj22_wape_pct": 80.74,
-    "maj22_mae": 5.022,
-    "loso_pre2023_r2_pct": 46.8,
-    "loso_pre2023_wape_pct": 77.47,
-    "loso_pre2023_mae": 6.152,
-    "oot2024_r2_pct": 54.16,
-    "oot2024_wape_pct": 79.4,
-    "oot2024_mae": 4.27,
+    "selected_ridge_lambda": 16.0,
+    "maj22_r2_pct": 66.27,
+    "maj22_wape_pct": 81.2,
+    "maj22_mae": 4.902,
+    "loso_pre2023_r2_pct": 48.85,
+    "loso_pre2023_wape_pct": 77.91,
+    "loso_pre2023_mae": 6.031,
+    "oot2024_r2_pct": 54.12,
+    "oot2024_wape_pct": 79.25,
+    "oot2024_mae": 4.3,
     "monotone_levers_verified": 12
   },
   "diagnostics_audit_by_horizon": [

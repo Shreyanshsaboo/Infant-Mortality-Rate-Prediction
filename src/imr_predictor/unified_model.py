@@ -172,7 +172,7 @@ class MonotonePolicyEngine:
         cls,
         struct_df: pd.DataFrame,
         ridge_lambda: float | None = None,
-        min_weight: float = 0.030,
+        min_weight: float = 0.020,
         floor: float = 1.8,
     ) -> "MonotonePolicyEngine":
         pol_df = struct_df[
@@ -216,7 +216,7 @@ class MonotonePolicyEngine:
             best_score = -np.inf
             best_lam = 35.0
             best_loso_m: dict[str, float] = {}
-            for cand_lam in (25.0, 35.0, 50.0, 80.0, 110.0, 140.0):
+            for cand_lam in (8.0, 12.0, 16.0, 22.0, 30.0, 50.0, 80.0):
                 oof_p = np.zeros(len(tr_pre), dtype=float)
                 for ti, vi in logo_p.split(tr_pre, tr_pre["canonical_imr"], tr_pre["state"]):
                     sub_tr = tr_pre.iloc[ti]
@@ -3171,7 +3171,7 @@ def train_unified_imr_model(
     prod_demo_fc.nfhs_nudges = nfhs_nudges
 
     # Fit LOSO-CV auto-tuned 100% Epidemiologically Monotone Policy Elasticity Engine over the 12 official policy levers
-    policy_engine = MonotonePolicyEngine.fit_from_canonical_panel(struct_df, ridge_lambda=None, min_weight=0.030, floor=1.8)
+    policy_engine = MonotonePolicyEngine.fit_from_canonical_panel(struct_df, ridge_lambda=None, min_weight=0.020, floor=1.8)
 
     # =========================================================================
     # 7. PRECOMPUTED PARENT-STATE-RECONCILED 714-DISTRICT RATIOS & CLINICAL RISK DRIVERS
@@ -3250,16 +3250,16 @@ def train_unified_imr_model(
             "dist_ecological": float(min(q90_struct_dist * 0.55, 3.0)),
         },
         model_metadata={
-            "model_version": "5.0.0",
+            "model_version": "6.0.0",
             "canonical_scale": "India Official Annual SRS-Harmonized IMR (per 1,000 live births)",
             "supported_years": [MIN_SUPPORTED_YEAR, MAX_SUPPORTED_YEAR],
             "nfhs4_start_year": NFHS4_START_YEAR,
             "h1_winner": h1_win_name,
             "h2_winner": h2_win_name,
-            "long_horizon_engine": "UN_IGME_B3_LevelAdaptive_RegionalPeers_TheilSen_WeightedNFHS_v5",
-            "policy_engine": "LOSOCV_SignConstrained_Monotone_Ridge_12Levers_v5",
+            "long_horizon_engine": "UN_IGME_B3_LevelAdaptive_RegionalPeers_TheilSen_WeightedNFHS_v6",
+            "policy_engine": "LOSOCV_AnscombeSqrt_Monotone_Ridge_12Levers_v6",
             "structural_state_winner": struct_win_name,
-            "structural_district_winner": "Unified_District_Ensemble_SVR_v5",
+            "structural_district_winner": "Unified_District_Ensemble_SVR_v6",
             "conformal_pi_mode": "Heteroscedastic_Sqrt_Conformal_NearTerm_LogExcess_LongHorizon",
             "n_states_covered": len(ALL_INDIA_STATES_36),
             "n_districts_covered": int(len(district_n6)),
@@ -3306,6 +3306,7 @@ def train_unified_imr_model(
         "dist_oot_2024_maj22": dist_oot_maj22,
         "importance_df": importance_df,
         "partial_dependence": pd_curves,
+        "structural_panel_df": struct_df,
     }
 
 

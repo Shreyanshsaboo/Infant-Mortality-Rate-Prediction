@@ -1,0 +1,14 @@
+engine,ablation_variant,oot_r2_pct,oot_wape_pct,oot_mae,delta_r2_vs_full,finding
+Near-Term h=1 (2024 Maj-22),Naive Persistence (No Model),96.49,93.86,1.273,-2.08,Baseline lag-only persistence misses annual mortality decline.
+Near-Term h=1 (2024 Maj-22),Full v6.0 Winner (Unified_H1_Ensemble),98.57,96.4,0.746,0.0,Theil-Sen trend + NFHS structural fusion achieves 98.57% OOT R2 (0.75 MAE).
+Near-Term h=2 (2022->2024 Maj-22),Direct-Only h=2 (Huber_K16_Sqrt),93.78,91.89,1.68,-1.73,Direct h=2 misses recursive annual drift stability.
+Near-Term h=2 (2022->2024 Maj-22),Full v6.0 Hybrid Recursive+Direct (Unified_H2_Hybrid_Recursive),95.51,92.88,1.475,0.0,Hybrid recursive+direct fusion maximizes 2-year accuracy (validates 2026).
+Zero-Lag State Core (2024 All-34),Linear-Only Structural Blend (No Kernel/SVR/Tree),75.79,80.57,3.36,-4.98,Omitting nonlinear manifolds loses R2 on cross-state extremes.
+Zero-Lag State Core (2024 All-34),Tree-Only (RandomForest Sqrt),74.4,78.16,3.778,-6.37,Pure trees suffer weaker extrapolation on low-IMR southern states.
+Zero-Lag State Core (2024 All-34),Standalone SVR-RBF Sqrt,66.75,75.82,4.183,-14.02,Strong individual kernel learner capturing nonlinear care interactions.
+Zero-Lag State Core (2024 All-34),Full v6.0 Nonlinear Ensemble (Unified_Structural_Ensemble),80.77,81.57,3.187,0.0,Linear + RF + Laplacian KernelRidge + SVR-RBF achieves 80.77% All-34 / 86.49% Maj-22 R2.
+Monotone Policy Engine (LOSO <=2022),Multiplicative log(IMR) Hazards (lam=16),36.43,76.2,6.498,-12.42,Log transform over-amplifies low-IMR variance (OOT24 R2=49.34%).
+Monotone Policy Engine (LOSO <=2022),"v5.0 Sqrt Monotone Ridge (lam=25, minW=0.030)",46.8,77.47,6.152,-2.05,Grid boundary lambda=25 constrained elasticity spread (OOT24 R2=54.16%).
+Monotone Policy Engine (LOSO <=2022),"Full v6.0 Anscombe Sqrt LOSO-CV (lam=16, minW=0.020)",48.85,77.91,6.031,0.0,Anscombe variance-stabilizing sqrt interior optimum (+12.4pp LOSO R2 over log; OOT24 R2=54.12%).
+Long-Horizon B3 (54-Yr Rolling 25-Yr),v4.0 Uniform Global B3 Peers (No Level-Adaptive Weighting),68.22,79.42,10.12,-4.17,Uniform global peers underestimate historical Indian decline above IMR=100 (India 25-yr R2=78.84%).
+Long-Horizon B3 (54-Yr Rolling 25-Yr),Full v6.0 Level-Adaptive South/SE Asian Peer B3,72.39,81.39,5.987,0.0,Upweighting South/SE Asian cohorts at IMR>100 boosts 54-yr state 25-yr R2 (+4.17pp) and All-India 25-yr R2 to 86.70%.

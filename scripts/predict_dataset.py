@@ -1,4 +1,4 @@
-"""Universal CLI for the Single Unified Indian IMR Model (any state, district, area, year < 2027, or custom CSV)."""
+"""Universal CLI for the Single Unified Indian IMR Model (any state, district, area, year 1971-2050, or custom CSV)."""
 
 from __future__ import annotations
 
@@ -18,6 +18,7 @@ if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
 from imr_predictor.config import (  # noqa: E402
+    METRICS_DIR,
     SRS_PANEL_CSV,
     STATE_POP_MILLIONS,
     TARGET_IMR,
@@ -220,6 +221,11 @@ def main() -> int:
         help="Rank top 5 highest-leverage actionable public-health interventions for --state (or --state + --district)",
     )
     parser.add_argument(
+        "--research-summary",
+        action="store_true",
+        help="Print reproducible research paper statistical proofs, ablations, 714-district inequality & Moran's I spatial audit",
+    )
+    parser.add_argument(
         "--use-history",
         action="store_true",
         help="In CSV mode, fuse known Indian state rows with pre-target SRS history for maximum accuracy",
@@ -300,8 +306,22 @@ def main() -> int:
         print(rec_df.to_string(index=False))
         return 0
 
+    if args.research_summary:
+        res_path = METRICS_DIR / "research_paper_tables.json"
+        if not res_path.exists():
+            raise FileNotFoundError(f"Research analytics table not found at {res_path}. Run scripts/run_pipeline.py first.")
+        tables = json.loads(res_path.read_text(encoding="utf-8"))
+        summary_out = {
+            "mechanisms_summary": tables["mechanisms_and_regimes_summary"],
+            "spatial_morans_i_audit": tables["spatial_morans_i_audit"],
+            "district_inequality_by_year": tables["district_inequality_by_year"],
+            "national_counterfactual_packages": tables["national_counterfactual_packages"],
+        }
+        print(json.dumps(summary_out, indent=2))
+        return 0
+
     if args.state is None and args.district is None:
-        parser.error("Provide --state / --district, --sdg-milestones, --equity, --brief, --recommend, OR --input <file.csv>.")
+        parser.error("Provide --state / --district, --sdg-milestones, --equity, --brief, --recommend, --research-summary, OR --input <file.csv>.")
 
     if args.preset is not None:
         st_q = args.state or "India"
