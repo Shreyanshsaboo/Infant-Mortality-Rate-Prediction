@@ -1,16 +1,16 @@
-indicator,domain,pooled_r,pooled_p,cross_sec_2024_r,within_state_fd_2015_2024_r,within_state_fd_p,high_imr_regime_r,low_imr_regime_r,abs_regime_shift_lo_minus_hi,fisher_z_regime_shift,fisher_p_regime_shift,n_high_obs,n_low_obs
-Demographic Dividend Index (Schooling / TFR),Mosley-Chen Composite,-0.816,0.0,-0.782,-0.191,0.3937,-0.518,-0.742,0.224,2.78,0.0054,116,104
-Maternal Autonomy Index (Schooling x Non-Child-Marriage),Mosley-Chen Composite,-0.732,0.0,-0.682,0.149,0.5087,-0.397,-0.727,0.33,3.67,0.0002,116,104
-Continuum of Maternal Care (ANC4 x Inst x PNC2d)^(1/3),Mosley-Chen Composite,-0.649,0.0,-0.618,-0.262,0.2382,-0.26,-0.562,0.301,2.69,0.0071,116,104
-ANC: 4+ visits (%),Maternal Care,-0.659,0.0,-0.642,-0.203,0.3638,-0.277,-0.534,0.256,2.27,0.0234,116,104
-ANC visit in first trimester (%),Maternal Care,-0.558,0.0,-0.502,-0.302,0.1722,-0.341,-0.416,0.075,0.64,0.5213,116,104
-Institutional births (%),Maternal Care,-0.588,0.0,-0.589,-0.244,0.2742,-0.208,-0.464,0.255,2.12,0.0339,116,104
-Mother took IFA 100+ days (%),Maternal Care,-0.628,0.0,-0.492,-0.069,0.7594,-0.252,-0.577,0.325,2.93,0.0034,116,104
-PNC for mother within 2 days (%),Maternal Care,-0.555,0.0,-0.5,-0.234,0.2951,-0.23,-0.369,0.139,1.11,0.2649,116,104
-Child received BCG (%),Immunization,-0.45,0.0,-0.2,-0.497,0.0186,-0.374,-0.201,-0.173,-1.38,0.1673,116,104
-Child received measles/MCV 1st dose (%),Immunization,-0.495,0.0,-0.304,-0.469,0.0277,-0.33,-0.154,-0.176,-1.37,0.1714,116,104
-Children under 5 stunted (%),Child Nutrition,0.633,0.0,0.594,0.141,0.5301,0.338,0.528,0.19,1.72,0.0858,116,104
-Children under 5 underweight (%),Child Nutrition,0.572,0.0,0.728,0.356,0.1043,0.224,0.462,0.238,1.98,0.0474,116,104
-Women (15-49) with 10+ years schooling (%),Socio-Demographic,-0.793,0.0,-0.754,0.005,0.9824,-0.534,-0.77,0.236,3.11,0.0019,116,104
-Women 20-24 married before age 18 (%),Socio-Demographic,0.433,0.0,0.316,0.043,0.849,0.014,0.466,0.452,3.58,0.0003,116,104
-Total fertility rate (children per woman),Socio-Demographic,0.555,0.0,0.45,0.325,0.1398,0.218,0.247,0.029,0.23,0.8216,116,104
+indicator,domain,n_unique_state_waves,pooled_wave_r,pooled_r,clustered_beta_1sd,clustered_main_p,cross_sec_2024_r,within_state_fd_2015_2024_r,within_state_fd_perm_p,within_state_fd_p,high_imr_regime_r,low_imr_regime_r,regime_interaction_beta,clustered_interaction_p,wild_cluster_boot_p,n_high_waves,n_low_waves,fd_fdr_q,regime_shift_fdr_q,fd_survives_fdr_05,regime_shift_survives_fdr_05
+Demographic Dividend Index (Schooling / TFR),Mosley-Chen Composite,66,-0.818,-0.818,-7.87,0.0,-0.782,-0.191,0.39,0.39,-0.587,-0.723,1.59,0.3921,0.3986,42,24,0.585,0.9048,False,False
+Maternal Autonomy Index (Schooling x Non-Child-Marriage),Mosley-Chen Composite,66,-0.732,-0.732,-6.9,0.0,-0.682,0.149,0.5109,0.5109,-0.452,-0.756,0.57,0.696,0.6801,42,24,0.6611,0.9048,False,False
+Continuum of Maternal Care (ANC4 x Inst x PNC2d)^(1/3),Mosley-Chen Composite,66,-0.673,-0.673,-6.4,0.00067,-0.618,-0.262,0.2346,0.2346,-0.427,-0.503,-1.05,0.7031,0.7785,42,24,0.5531,0.9048,False,False
+ANC: 4+ visits (%),Maternal Care,66,-0.681,-0.681,-6.34,0.00012,-0.642,-0.203,0.3667,0.3667,-0.443,-0.554,-1.22,0.5465,0.6126,42,24,0.585,0.9048,False,False
+ANC visit in first trimester (%),Maternal Care,66,-0.581,-0.581,-5.22,0.00057,-0.502,-0.302,0.1761,0.1761,-0.444,-0.419,1.09,0.5643,0.6345,42,24,0.5283,0.9048,False,False
+Institutional births (%),Maternal Care,66,-0.614,-0.614,-5.75,0.00059,-0.589,-0.244,0.2721,0.2721,-0.34,-0.349,-0.46,0.8854,0.9048,42,24,0.5531,0.9048,False,False
+Mother took IFA 100+ days (%),Maternal Care,66,-0.628,-0.628,-5.93,0.00068,-0.492,-0.069,0.7624,0.7624,-0.365,-0.514,0.45,0.7715,0.7761,42,24,0.8797,0.9048,False,False
+PNC for mother within 2 days (%),Maternal Care,66,-0.582,-0.582,-5.77,0.00151,-0.5,-0.234,0.295,0.295,-0.369,-0.276,1.2,0.5358,0.5854,42,24,0.5531,0.9048,False,False
+Child received BCG (%),Immunization,66,-0.426,-0.426,-3.62,0.00877,-0.2,-0.497,0.0164,0.0164,-0.471,-0.102,2.53,0.0641,0.2043,42,24,0.198,0.9048,False,False
+Child received measles/MCV 1st dose (%),Immunization,66,-0.509,-0.509,-4.29,0.00306,-0.304,-0.469,0.0264,0.0264,-0.488,-0.069,2.98,0.0369,0.0352,42,24,0.198,0.528,False,False
+Children under 5 stunted (%),Child Nutrition,66,0.647,0.647,6.27,4e-05,0.594,0.141,0.5289,0.5289,0.428,0.487,-0.53,0.7655,0.7913,42,24,0.6611,0.9048,False,False
+Children under 5 underweight (%),Child Nutrition,66,0.576,0.576,5.36,0.00026,0.728,0.356,0.1039,0.1039,0.327,0.435,-0.4,0.8528,0.8657,42,24,0.519,0.9048,False,False
+Women (15-49) with 10+ years schooling (%),Socio-Demographic,66,-0.795,-0.795,-7.64,0.0,-0.754,0.005,0.9812,0.9812,-0.567,-0.795,1.5,0.2539,0.2743,42,24,0.9812,0.9048,False,False
+Women 20-24 married before age 18 (%),Socio-Demographic,66,0.433,0.433,3.67,0.03501,0.316,0.043,0.8523,0.8523,0.098,0.449,2.19,0.2663,0.3043,42,24,0.9132,0.9048,False,False
+Total fertility rate (children per woman),Socio-Demographic,66,0.547,0.547,4.99,0.01903,0.45,0.325,0.1384,0.1384,0.334,-0.029,-1.5,0.59,0.6269,42,24,0.519,0.9048,False,False

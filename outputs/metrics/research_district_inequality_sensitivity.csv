@@ -1,0 +1,4 @@
+convergence_scenario,annual_kappa,year,var_between_pct,var_within_pct,popwt_var_between_pct,theil_t_total,sd_imr
+slow_no_convergence,0.0,2050,79.7,20.3,80.5,0.051,2.52
+empirical_baseline,0.0,2050,79.7,20.3,80.5,0.051,2.52
+fast_convergence,0.02,2050,91.8,8.2,92.1,0.0451,2.35

@@ -1,35 +1,35 @@
 state,is_major_state,srs_2004,actual_2024_imr,pred_2024_from_2004,residual,abs_error
-Madhya Pradesh,True,79.0,36.0,34.04,-1.96,1.96
-Chhattisgarh,True,63.0,36.0,23.72,-12.28,12.28
-Uttar Pradesh,True,72.0,35.0,30.69,-4.31,4.31
-Meghalaya,False,54.0,31.0,21.78,-9.22,9.22
-Assam,True,66.0,29.0,27.0,-2.0,2.0
-Rajasthan,True,67.0,28.0,29.48,1.48,1.48
-Odisha,True,77.0,28.0,33.29,5.29,5.29
-Jharkhand,True,51.0,27.0,22.61,-4.39,4.39
-Haryana,True,61.0,24.0,24.76,0.76,0.76
-Bihar,True,61.0,23.0,25.09,2.09,2.09
-Andhra Pradesh,True,59.0,19.0,23.34,4.34,4.34
-Uttarakhand,True,48.0,19.0,18.34,-0.66,0.66
-Gujarat,True,53.0,19.0,21.42,2.42,2.42
-Arunachal Pradesh,False,38.0,17.0,12.32,-4.68,4.68
-Punjab,True,45.0,16.0,17.85,1.85,1.85
-West Bengal,True,40.0,16.0,16.25,0.25,0.25
-Karnataka,True,49.0,15.0,19.29,4.29,4.29
-Maharashtra,True,36.0,14.0,14.76,0.76,0.76
-Jammu and Kashmir,True,49.0,14.0,17.39,3.39,3.39
-Mizoram,False,19.0,12.0,6.59,-5.41,5.41
-Nagaland,False,17.0,12.0,6.04,-5.96,5.96
-Tripura,False,32.0,12.0,10.82,-1.18,1.18
-Tamil Nadu,True,41.0,11.0,15.81,4.81,4.81
-NCT of Delhi,True,32.0,11.0,11.13,0.13,0.13
-Himachal Pradesh,True,51.0,11.0,19.69,8.69,8.69
-Andaman and Nicobar Islands,False,19.0,9.0,6.63,-2.37,2.37
-Dadra & Nagar Haveli and Daman & Diu,False,42.5,9.0,16.69,7.69,7.69
-Kerala,True,12.0,8.0,4.97,-3.03,3.03
-Puducherry,False,24.0,7.0,8.66,1.66,1.66
-Sikkim,False,32.0,7.0,10.69,3.69,3.69
-Goa,False,17.0,7.0,5.94,-1.06,1.06
-Chandigarh,False,21.0,6.0,6.96,0.96,0.96
-Lakshadweep,False,30.0,3.0,9.93,6.93,6.93
-Manipur,False,14.0,2.0,5.69,3.69,3.69
+Madhya Pradesh,True,79.0,36.0,42.16,6.16,6.16
+Chhattisgarh,True,63.0,36.0,31.66,-4.34,4.34
+Uttar Pradesh,True,72.0,35.0,38.49,3.49,3.49
+Meghalaya,False,54.0,31.0,26.81,-4.19,4.19
+Assam,True,66.0,29.0,34.15,5.15,5.15
+Rajasthan,True,67.0,28.0,37.32,9.32,9.32
+Odisha,True,77.0,28.0,41.93,13.93,13.93
+Jharkhand,True,51.0,27.0,28.17,1.17,1.17
+Haryana,True,61.0,24.0,31.07,7.07,7.07
+Bihar,True,61.0,23.0,31.61,8.61,8.61
+Andhra Pradesh,True,59.0,19.0,30.58,11.58,11.58
+Uttarakhand,True,48.0,19.0,23.3,4.3,4.3
+Gujarat,True,53.0,19.0,27.81,8.81,8.81
+Arunachal Pradesh,False,38.0,17.0,15.8,-1.2,1.2
+Punjab,True,45.0,16.0,22.36,6.36,6.36
+West Bengal,True,40.0,16.0,19.56,3.56,3.56
+Karnataka,True,49.0,15.0,25.14,10.14,10.14
+Maharashtra,True,36.0,14.0,17.39,3.39,3.39
+Jammu and Kashmir,True,49.0,14.0,20.66,6.66,6.66
+Mizoram,False,19.0,12.0,6.83,-5.17,5.17
+Nagaland,False,17.0,12.0,5.78,-6.22,6.22
+Tripura,False,32.0,12.0,14.18,2.18,2.18
+Tamil Nadu,True,41.0,11.0,19.57,8.57,8.57
+NCT of Delhi,True,32.0,11.0,11.77,0.77,0.77
+Himachal Pradesh,True,51.0,11.0,24.12,13.12,13.12
+Andaman and Nicobar Islands,False,19.0,9.0,7.14,-1.86,1.86
+Dadra & Nagar Haveli and Daman & Diu,False,42.5,9.0,21.23,12.23,12.23
+Kerala,True,12.0,8.0,4.95,-3.05,3.05
+Puducherry,False,24.0,7.0,8.55,1.55,1.55
+Sikkim,False,32.0,7.0,15.63,8.63,8.63
+Goa,False,17.0,7.0,7.05,0.05,0.05
+Chandigarh,False,21.0,6.0,8.47,2.47,2.47
+Lakshadweep,False,30.0,3.0,10.43,7.43,7.43
+Manipur,False,14.0,2.0,6.68,4.68,4.68
