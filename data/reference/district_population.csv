@@ -1,0 +1,715 @@
+state,district,census_2011_pop,match_method,est_pop_2024
+Andaman and Nicobar Islands,Nicobar,36842.0,fuzzy,38722.0
+Andaman and Nicobar Islands,North and Middle Andaman,105597.0,exact,110985.0
+Andaman and Nicobar Islands,South Andaman,238142.0,exact,250293.0
+Andhra Pradesh,Anantapur,4081148.0,exact,4412785.0
+Andhra Pradesh,Chittoor,4174064.0,exact,4513251.0
+Andhra Pradesh,East Godavari,5154296.0,exact,5573137.0
+Andhra Pradesh,Guntur,4887813.0,exact,5285000.0
+Andhra Pradesh,Krishna,4517398.0,exact,4884484.0
+Andhra Pradesh,Kurnool,4053463.0,exact,4382850.0
+Andhra Pradesh,Prakasam,3397448.0,exact,3673527.0
+Andhra Pradesh,Sri Potti Sriramulu Nellore,2963557.0,exact,3204377.0
+Andhra Pradesh,Srikakulam,2703114.0,exact,2922771.0
+Andhra Pradesh,Visakhapatnam,4290589.0,exact,4639245.0
+Andhra Pradesh,Vizianagaram,2344474.0,exact,2534987.0
+Andhra Pradesh,West Godavari,3936966.0,exact,4256886.0
+Andhra Pradesh,Y.S.R.,2882469.0,exact,3116700.0
+Arunachal Pradesh,Anjaw,21167.0,exact,15624.0
+Arunachal Pradesh,Changlang,148226.0,exact,109413.0
+Arunachal Pradesh,Dibang Valley,8004.0,exact,5908.0
+Arunachal Pradesh,East Kameng,78690.0,exact,58085.0
+Arunachal Pradesh,East Siang,99214.0,exact,73235.0
+Arunachal Pradesh,Kamle,,state_median_imputed,61966.0
+Arunachal Pradesh,Kra Daadi,,state_median_imputed,61966.0
+Arunachal Pradesh,Kurung Kumey,92076.0,exact,67966.0
+Arunachal Pradesh,Lepa Rada,,state_median_imputed,61966.0
+Arunachal Pradesh,Lohit,145726.0,exact,107568.0
+Arunachal Pradesh,Longding,,state_median_imputed,61966.0
+Arunachal Pradesh,Lower Dibang Valley,54080.0,exact,39919.0
+Arunachal Pradesh,Lower Subansiri,83030.0,exact,61289.0
+Arunachal Pradesh,Lower siang,112274.0,fuzzy,82875.0
+Arunachal Pradesh,Namsai,,state_median_imputed,61966.0
+Arunachal Pradesh,Pakke kessang,,state_median_imputed,61966.0
+Arunachal Pradesh,Papum Pare,176573.0,exact,130338.0
+Arunachal Pradesh,Shi yomi,,state_median_imputed,61966.0
+Arunachal Pradesh,Siang,,state_median_imputed,61966.0
+Arunachal Pradesh,Tawang,49977.0,exact,36891.0
+Arunachal Pradesh,Tirap,111975.0,exact,82655.0
+Arunachal Pradesh,Upper Siang,35320.0,exact,26072.0
+Arunachal Pradesh,Upper Subansiri,83448.0,exact,61597.0
+Arunachal Pradesh,West Kameng,83947.0,exact,61966.0
+Arunachal Pradesh,West Siang,112274.0,exact,82875.0
+Assam,Baksa,950075.0,exact,922361.0
+Assam,Barpeta,1693622.0,exact,1644219.0
+Assam,Biswanath,,state_median_imputed,995256.0
+Assam,Bongaigaon,738804.0,exact,717253.0
+Assam,Cachar,1736617.0,exact,1685960.0
+Assam,Charaideo,,state_median_imputed,995256.0
+Assam,Chirang,482162.0,exact,468097.0
+Assam,Darrang,928500.0,exact,901415.0
+Assam,Dhemaji,686133.0,exact,666118.0
+Assam,Dhubri,1949258.0,exact,1892398.0
+Assam,Dibrugarh,1326335.0,exact,1287646.0
+Assam,Dima Hasao,214102.0,exact,207857.0
+Assam,Goalpara,1008183.0,exact,978774.0
+Assam,Golaghat,1066888.0,exact,1035767.0
+Assam,Hailakandi,659296.0,exact,640064.0
+Assam,Hojai,,state_median_imputed,995256.0
+Assam,Jorhat,1092256.0,exact,1060395.0
+Assam,Kamrup,1517542.0,exact,1473275.0
+Assam,Kamrup Metropolitan,1253938.0,exact,1217360.0
+Assam,Karbi Anglong,956313.0,exact,928417.0
+Assam,Karimganj,1228686.0,exact,1192845.0
+Assam,Kokrajhar,887142.0,exact,861264.0
+Assam,Lakhimpur,1042137.0,exact,1011738.0
+Assam,Majuli,,state_median_imputed,995256.0
+Assam,Marigaon,957423.0,fuzzy,929495.0
+Assam,Nagaon,2823768.0,exact,2741398.0
+Assam,Nalbari,771639.0,exact,749130.0
+Assam,Sivasagar,1151050.0,exact,1117474.0
+Assam,Sonitpur,1924110.0,exact,1867983.0
+Assam,South Salmara Mancachar,,state_median_imputed,995256.0
+Assam,Tinsukia,1327929.0,exact,1289193.0
+Assam,Udalguri,831668.0,exact,807408.0
+Assam,West Karbi Anglong,956313.0,fuzzy,928417.0
+Bihar,Araria,2811569.0,exact,3484095.0
+Bihar,Arwal,700843.0,exact,868484.0
+Bihar,Aurangabad,2540073.0,exact,3147657.0
+Bihar,Banka,2034763.0,exact,2521478.0
+Bihar,Begusarai,2970541.0,exact,3681093.0
+Bihar,Bhagalpur,3037766.0,exact,3764398.0
+Bihar,Bhojpur,2728407.0,exact,3381041.0
+Bihar,Buxar,1706352.0,exact,2114511.0
+Bihar,Darbhanga,3937385.0,exact,4879206.0
+Bihar,Gaya,4391418.0,exact,5441843.0
+Bihar,Gopalganj,2562012.0,exact,3174844.0
+Bihar,Jamui,1760405.0,exact,2181493.0
+Bihar,Jehanabad,1125313.0,exact,1394487.0
+Bihar,Kaimur (Bhabua),1626384.0,exact,2015414.0
+Bihar,Katihar,3071029.0,exact,3805618.0
+Bihar,Khagaria,1666886.0,exact,2065604.0
+Bihar,Kishanganj,1690400.0,exact,2094743.0
+Bihar,Lakhisarai,1000912.0,exact,1240330.0
+Bihar,Madhepura,2001762.0,exact,2480583.0
+Bihar,Madhubani,4487379.0,exact,5560758.0
+Bihar,Munger,1367765.0,exact,1694934.0
+Bihar,Muzaffarpur,4801062.0,exact,5949474.0
+Bihar,Nalanda,2877653.0,exact,3565986.0
+Bihar,Nawada,2219146.0,exact,2749965.0
+Bihar,Pashchim Champaran,3935042.0,exact,4876302.0
+Bihar,Patna,5838465.0,exact,7235024.0
+Bihar,Purbi Champaran,5099371.0,fuzzy,6319139.0
+Bihar,Purnia,3264619.0,exact,4045515.0
+Bihar,Rohtas,2959918.0,exact,3667929.0
+Bihar,Saharsa,1900661.0,exact,2355298.0
+Bihar,Samastipur,4261566.0,exact,5280931.0
+Bihar,Saran,3951862.0,exact,4897146.0
+Bihar,Sheikhpura,636342.0,exact,788555.0
+Bihar,Sheohar,656246.0,exact,813220.0
+Bihar,Sitamarhi,3423574.0,exact,4242492.0
+Bihar,Siwan,3330464.0,exact,4127110.0
+Bihar,Supaul,2229076.0,exact,2762270.0
+Bihar,Vaishali,3495021.0,exact,4331029.0
+Chandigarh,Chandigarh,1055450.0,exact,1250000.0
+Chhattisgarh,Balod,,state_median_imputed,950836.0
+Chhattisgarh,Baloda Bazar,,state_median_imputed,950836.0
+Chhattisgarh,Balrampur,,state_median_imputed,950836.0
+Chhattisgarh,Bastar,1413199.0,exact,1113606.0
+Chhattisgarh,Bemetara,,state_median_imputed,950836.0
+Chhattisgarh,Bijapur,255230.0,exact,201122.0
+Chhattisgarh,Bilaspur,2663629.0,exact,2098949.0
+Chhattisgarh,Dantewada,,state_median_imputed,950836.0
+Chhattisgarh,Dhamtari,799781.0,exact,630230.0
+Chhattisgarh,Durg,3343872.0,exact,2634982.0
+Chhattisgarh,Gariyaband,,state_median_imputed,950836.0
+Chhattisgarh,Gaurela-pendra-marwahi,,state_median_imputed,950836.0
+Chhattisgarh,Janjgir-Champa,1619707.0,exact,1276335.0
+Chhattisgarh,Jashpur,851669.0,exact,671118.0
+Chhattisgarh,Kabeerdham,822526.0,exact,648153.0
+Chhattisgarh,Kondagaon,,state_median_imputed,950836.0
+Chhattisgarh,Korba,1206640.0,exact,950836.0
+Chhattisgarh,Korea,1206640.0,fuzzy,950836.0
+Chhattisgarh,Mahasamund,1032754.0,exact,813814.0
+Chhattisgarh,Mungeli,,state_median_imputed,950836.0
+Chhattisgarh,Narayanpur,139820.0,exact,110179.0
+Chhattisgarh,Raigarh,1493984.0,exact,1177264.0
+Chhattisgarh,Raipur,4063872.0,exact,3202345.0
+Chhattisgarh,Rajnandgaon,1537133.0,exact,1211266.0
+Chhattisgarh,Sukma,,state_median_imputed,950836.0
+Chhattisgarh,Surajpur,,state_median_imputed,950836.0
+Chhattisgarh,Surguja,2359886.0,exact,1859598.0
+Chhattisgarh,Uttar Bastar Kanker,748941.0,exact,590168.0
+Dadra & Nagar Haveli and Daman & Diu,Dadra & Nagar Haveli and Daman & Diu (District 1),343709.0,fuzzy,450000.0
+Dadra & Nagar Haveli and Daman & Diu,Dadra & Nagar Haveli and Daman & Diu (District 2),343709.0,fuzzy,450000.0
+Dadra & Nagar Haveli and Daman & Diu,Dadra & Nagar Haveli and Daman & Diu (District 3),343709.0,fuzzy,450000.0
+Goa,North Goa,818008.0,exact,897341.0
+Goa,South Goa,640537.0,exact,702659.0
+Gujarat,Ahmedabad,7214225.0,fuzzy,6988183.0
+Gujarat,Amreli,1514190.0,exact,1466746.0
+Gujarat,Anand,2092745.0,exact,2027173.0
+Gujarat,Aravali,,state_median_imputed,2026811.0
+Gujarat,Banas Kantha,3120506.0,exact,3022732.0
+Gujarat,Bharuch,1551019.0,exact,1502421.0
+Gujarat,Bhavnagar,2880365.0,exact,2790115.0
+Gujarat,Botad,,state_median_imputed,2026811.0
+Gujarat,Chhota Udaipur,,state_median_imputed,2026811.0
+Gujarat,Dahod,,state_median_imputed,2026811.0
+Gujarat,Devbhumi Dwarka,,state_median_imputed,2026811.0
+Gujarat,Gandhinagar,1391753.0,exact,1348146.0
+Gujarat,Gir Somnath,,state_median_imputed,2026811.0
+Gujarat,Jamnagar,2160119.0,exact,2092436.0
+Gujarat,Junagadh,2743082.0,exact,2657134.0
+Gujarat,Kachchh,2092371.0,exact,2026811.0
+Gujarat,Kheda,2299885.0,exact,2227823.0
+Gujarat,Mahesana,2035064.0,exact,1971300.0
+Gujarat,Mahisagar,,state_median_imputed,2026811.0
+Gujarat,Morbi,,state_median_imputed,2026811.0
+Gujarat,Narmada,590297.0,exact,571801.0
+Gujarat,Navsari,1329672.0,exact,1288010.0
+Gujarat,Panch Mahals,2390776.0,exact,2315866.0
+Gujarat,Patan,1343734.0,exact,1301631.0
+Gujarat,Porbandar,585449.0,exact,567105.0
+Gujarat,Rajkot,3804558.0,exact,3685351.0
+Gujarat,Sabar Kantha,2428589.0,exact,2352495.0
+Gujarat,Surat,6081322.0,exact,5890777.0
+Gujarat,Surendranagar,1756268.0,exact,1701239.0
+Gujarat,Tapi,807022.0,exact,781736.0
+Gujarat,The Dangs,228291.0,exact,221138.0
+Gujarat,Vadodara,4165626.0,exact,4035105.0
+Gujarat,Valsad,1705678.0,exact,1652234.0
+Haryana,Ambala,1128350.0,exact,1321232.0
+Haryana,Bhiwani,1634445.0,exact,1913839.0
+Haryana,Charkhi Dadri,,state_median_imputed,1321232.0
+Haryana,Faridabad,1809733.0,exact,2119091.0
+Haryana,Fatehabad,942011.0,exact,1103040.0
+Haryana,Gurugram,,state_median_imputed,1321232.0
+Haryana,Hisar,1743931.0,exact,2042041.0
+Haryana,Jhajjar,958405.0,exact,1122236.0
+Haryana,Jind,1334152.0,exact,1562214.0
+Haryana,Kaithal,1074304.0,exact,1257947.0
+Haryana,Karnal,1505324.0,exact,1762646.0
+Haryana,Kurukshetra,964655.0,exact,1129555.0
+Haryana,Mahendragarh,922088.0,exact,1079711.0
+Haryana,Nuh,,state_median_imputed,1321232.0
+Haryana,Palwal,1042708.0,exact,1220950.0
+Haryana,Panchkula,561293.0,exact,657241.0
+Haryana,Panipat,1205437.0,exact,1411496.0
+Haryana,Rewari,900332.0,exact,1054236.0
+Haryana,Rohtak,1061204.0,exact,1242608.0
+Haryana,Sirsa,1295189.0,exact,1516591.0
+Haryana,Sonipat,1450001.0,exact,1697866.0
+Haryana,Yamunanagar,1214205.0,exact,1421763.0
+Himachal Pradesh,Bilaspur,381956.0,exact,417310.0
+Himachal Pradesh,Chamba,519080.0,exact,567127.0
+Himachal Pradesh,Hamirpur,454768.0,exact,496862.0
+Himachal Pradesh,Kangra,1510075.0,exact,1649850.0
+Himachal Pradesh,Kinnaur,84121.0,exact,91907.0
+Himachal Pradesh,Kullu,437903.0,exact,478436.0
+Himachal Pradesh,Lahul and Spiti,31564.0,exact,34486.0
+Himachal Pradesh,Mandi,999777.0,exact,1092318.0
+Himachal Pradesh,Shimla,814010.0,exact,889356.0
+Himachal Pradesh,Sirmaur,529855.0,exact,578899.0
+Himachal Pradesh,Solan,580320.0,exact,634035.0
+Himachal Pradesh,Una,521173.0,exact,569414.0
+Jammu and Kashmir,Anantnag,1078692.0,exact,1204701.0
+Jammu and Kashmir,Bandipora,392232.0,fuzzy,438051.0
+Jammu and Kashmir,Baramulla,1008039.0,fuzzy,1125794.0
+Jammu and Kashmir,Budgam,753745.0,fuzzy,841795.0
+Jammu and Kashmir,Doda,409936.0,exact,457823.0
+Jammu and Kashmir,Ganderbal,297446.0,exact,332193.0
+Jammu and Kashmir,Jammu,1529958.0,exact,1708682.0
+Jammu and Kashmir,Kathua,616435.0,exact,688445.0
+Jammu and Kashmir,Kishtwar,230696.0,exact,257645.0
+Jammu and Kashmir,Kulgam,424483.0,exact,474070.0
+Jammu and Kashmir,Kupwara,870354.0,exact,972026.0
+Jammu and Kashmir,Poonch,476835.0,fuzzy,532537.0
+Jammu and Kashmir,Pulwama,560440.0,exact,625909.0
+Jammu and Kashmir,Rajouri,642415.0,exact,717460.0
+Jammu and Kashmir,Ramban,283713.0,exact,316855.0
+Jammu and Kashmir,Reasi,314667.0,exact,351425.0
+Jammu and Kashmir,Samba,318898.0,exact,356150.0
+Jammu and Kashmir,Shopian,266215.0,fuzzy,297313.0
+Jammu and Kashmir,Srinagar,1236829.0,exact,1381311.0
+Jammu and Kashmir,Udhampur,554985.0,exact,619816.0
+Jharkhand,Bokaro,2062330.0,exact,2506945.0
+Jharkhand,Chatra,1042886.0,exact,1267720.0
+Jharkhand,Deoghar,1492073.0,exact,1813747.0
+Jharkhand,Dhanbad,2684487.0,exact,3263232.0
+Jharkhand,Dumka,1321442.0,exact,1606330.0
+Jharkhand,Garhwa,1322784.0,exact,1607961.0
+Jharkhand,Giridih,2445474.0,exact,2972690.0
+Jharkhand,Godda,1313551.0,exact,1596738.0
+Jharkhand,Gumla,1025213.0,exact,1246237.0
+Jharkhand,Hazaribagh,1734495.0,exact,2108432.0
+Jharkhand,Jamtara,791042.0,exact,961582.0
+Jharkhand,Khunti,531885.0,exact,646553.0
+Jharkhand,Koderma,716259.0,fuzzy,870676.0
+Jharkhand,Latehar,726978.0,exact,883706.0
+Jharkhand,Lohardaga,461790.0,exact,561347.0
+Jharkhand,Pakur,900422.0,exact,1094543.0
+Jharkhand,Palamu,1939869.0,exact,2358083.0
+Jharkhand,Pashchimi Singhbhum,1502338.0,exact,1826225.0
+Jharkhand,Purbi Singhbum,2293919.0,fuzzy,2788462.0
+Jharkhand,Ramgarh,949443.0,exact,1154132.0
+Jharkhand,Ranchi,2914253.0,exact,3542533.0
+Jharkhand,Sahibganj,1150567.0,exact,1398616.0
+Jharkhand,Saraikela-Kharsawan,1065056.0,exact,1294670.0
+Jharkhand,Simdega,599578.0,exact,728840.0
+Karnataka,Bagalkote,1889752.0,fuzzy,2760389.0
+Karnataka,Ballari,,state_median_imputed,2333738.0
+Karnataka,Belagavi,,state_median_imputed,2333738.0
+Karnataka,Bengaluru Rural,,state_median_imputed,2333738.0
+Karnataka,Bengaluru Urban,,state_median_imputed,2333738.0
+Karnataka,Bidar,1703300.0,exact,2488036.0
+Karnataka,Chamarajanagar,1020791.0,exact,1491085.0
+Karnataka,Chikkaballapura,1255104.0,exact,1833349.0
+Karnataka,Chikkamagaluru,1137961.0,fuzzy,1662237.0
+Karnataka,Chitradurga,1659456.0,exact,2423993.0
+Karnataka,Dakshina Kannada,2089649.0,exact,3052382.0
+Karnataka,Davanagere,1945497.0,exact,2841817.0
+Karnataka,Dharwad,1847023.0,exact,2697974.0
+Karnataka,Gadag,1064570.0,exact,1555034.0
+Karnataka,Hassan,1776421.0,exact,2594845.0
+Karnataka,Haveri,1597668.0,exact,2333738.0
+Karnataka,Kalaburagi,,state_median_imputed,2333738.0
+Karnataka,Kodagu,554519.0,exact,809994.0
+Karnataka,Kolar,1536401.0,exact,2244244.0
+Karnataka,Koppal,1389920.0,exact,2030277.0
+Karnataka,Mandya,1805769.0,exact,2637714.0
+Karnataka,Mysuru,,state_median_imputed,2333738.0
+Karnataka,Raichur,1928812.0,exact,2817445.0
+Karnataka,Ramanagara,1082636.0,exact,1581423.0
+Karnataka,Shivamogga,1752753.0,fuzzy,2560273.0
+Karnataka,Tumakuru,2678980.0,fuzzy,3913227.0
+Karnataka,Udupi,1177361.0,exact,1719789.0
+Karnataka,Uttara Kannada,1437169.0,exact,2099295.0
+Karnataka,Vijayapura,,state_median_imputed,2333738.0
+Karnataka,Yadgir,1174271.0,exact,1715275.0
+Kerala,Alappuzha,2127789.0,exact,2286640.0
+Kerala,Ernakulam,3282388.0,exact,3527436.0
+Kerala,Idukki,1108974.0,exact,1191765.0
+Kerala,Kannur,2523003.0,exact,2711359.0
+Kerala,Kasaragod,1307375.0,exact,1404977.0
+Kerala,Kollam,2635375.0,exact,2832120.0
+Kerala,Kottayam,1974551.0,exact,2121962.0
+Kerala,Kozhikode,3086293.0,exact,3316701.0
+Kerala,Malappuram,4112920.0,exact,4419971.0
+Kerala,Palakkad,2809934.0,exact,3019710.0
+Kerala,Pathanamthitta,1197412.0,exact,1286805.0
+Kerala,Thiruvananthapuram,3301427.0,exact,3547896.0
+Kerala,Thrissur,3121200.0,exact,3354214.0
+Kerala,Wayanad,817420.0,exact,878445.0
+Ladakh,Kargil,140802.0,exact,150000.0
+Ladakh,Leh Ladakh,,state_median_imputed,150000.0
+Lakshadweep,Lakshadweep,64473.0,exact,70000.0
+Madhya Pradesh,Agar Malwa,,state_median_imputed,1611805.0
+Madhya Pradesh,Alirajpur,728999.0,exact,864119.0
+Madhya Pradesh,Anuppur,749237.0,exact,888108.0
+Madhya Pradesh,Ashoknagar,845071.0,exact,1001705.0
+Madhya Pradesh,Balaghat,1701698.0,exact,2017108.0
+Madhya Pradesh,Barwani,1385881.0,exact,1642754.0
+Madhya Pradesh,Betul,1575362.0,exact,1867356.0
+Madhya Pradesh,Bhind,1703005.0,exact,2018657.0
+Madhya Pradesh,Bhopal,2371061.0,exact,2810537.0
+Madhya Pradesh,Burhanpur,757847.0,exact,898314.0
+Madhya Pradesh,Chhatarpur,1762375.0,exact,2089031.0
+Madhya Pradesh,Chhindwara,2090922.0,exact,2478475.0
+Madhya Pradesh,Damoh,1264219.0,exact,1498542.0
+Madhya Pradesh,Datia,786754.0,exact,932579.0
+Madhya Pradesh,Dewas,1563715.0,exact,1853550.0
+Madhya Pradesh,Dhar,2185793.0,exact,2590930.0
+Madhya Pradesh,Dindori,704524.0,exact,835108.0
+Madhya Pradesh,Guna,1241519.0,exact,1471635.0
+Madhya Pradesh,Gwalior,2032036.0,exact,2408674.0
+Madhya Pradesh,Harda,570465.0,exact,676201.0
+Madhya Pradesh,Hoshangabad,1241350.0,exact,1471434.0
+Madhya Pradesh,Indore,3276697.0,exact,3884033.0
+Madhya Pradesh,Jabalpur,2463289.0,exact,2919860.0
+Madhya Pradesh,Jhabua,1025048.0,exact,1215041.0
+Madhya Pradesh,Katni,1292042.0,exact,1531522.0
+Madhya Pradesh,Khandwa (East Nimar),1310061.0,exact,1552881.0
+Madhya Pradesh,Khargone (West Nimar),1873046.0,exact,2220215.0
+Madhya Pradesh,Mandla,1054905.0,exact,1250432.0
+Madhya Pradesh,Mandsaur,1340411.0,exact,1588856.0
+Madhya Pradesh,Morena,1965970.0,exact,2330363.0
+Madhya Pradesh,Narsimhapur,1091854.0,exact,1294229.0
+Madhya Pradesh,Neemuch,826067.0,exact,979179.0
+Madhya Pradesh,Panna,1016520.0,exact,1204932.0
+Madhya Pradesh,Raisen,1331597.0,exact,1578409.0
+Madhya Pradesh,Rajgarh,1545814.0,exact,1832331.0
+Madhya Pradesh,Ratlam,1455069.0,exact,1724766.0
+Madhya Pradesh,Rewa,2365106.0,exact,2803479.0
+Madhya Pradesh,Sagar,2378458.0,exact,2819305.0
+Madhya Pradesh,Satna,2228935.0,exact,2642068.0
+Madhya Pradesh,Sehore,1311332.0,exact,1554388.0
+Madhya Pradesh,Seoni,1379131.0,exact,1634753.0
+Madhya Pradesh,Shahdol,1066063.0,exact,1263658.0
+Madhya Pradesh,Shajapur,1512681.0,exact,1793057.0
+Madhya Pradesh,Sheopur,687861.0,exact,815356.0
+Madhya Pradesh,Shivpuri,1726050.0,exact,2045974.0
+Madhya Pradesh,Sidhi,1127033.0,exact,1335929.0
+Madhya Pradesh,Singrauli,1178273.0,exact,1396666.0
+Madhya Pradesh,Tikamgarh,1445166.0,exact,1713028.0
+Madhya Pradesh,Ujjain,1986864.0,exact,2355129.0
+Madhya Pradesh,Umaria,644758.0,exact,764264.0
+Madhya Pradesh,Vidisha,1458875.0,exact,1729278.0
+Maharashtra,Ahmednagar,4543159.0,fuzzy,5036554.0
+Maharashtra,Akola,1813906.0,exact,2010899.0
+Maharashtra,Amravati,2888445.0,exact,3202135.0
+Maharashtra,Aurangabad,3701282.0,exact,4103248.0
+Maharashtra,Beed,,state_median_imputed,2893704.0
+Maharashtra,Bhandara,1200334.0,exact,1330692.0
+Maharashtra,Buldhana,2586258.0,fuzzy,2867130.0
+Maharashtra,Chandrapur,2204307.0,exact,2443699.0
+Maharashtra,Dhule,2050862.0,exact,2273589.0
+Maharashtra,Gadchiroli,1072942.0,exact,1189465.0
+Maharashtra,Gondia,1322507.0,fuzzy,1466134.0
+Maharashtra,Hingoli,1177345.0,exact,1305207.0
+Maharashtra,Jalgaon,4229917.0,exact,4689293.0
+Maharashtra,Jalna,1959046.0,exact,2171802.0
+Maharashtra,Kolhapur,3876001.0,exact,4296941.0
+Maharashtra,Latur,2454196.0,exact,2720726.0
+Maharashtra,Mumbai,3085411.0,exact,3420492.0
+Maharashtra,Mumbai Suburban,9356962.0,exact,10373144.0
+Maharashtra,Nagpur,4653570.0,exact,5158956.0
+Maharashtra,Nanded,3361292.0,exact,3726334.0
+Maharashtra,Nandurbar,1648295.0,exact,1827303.0
+Maharashtra,Nashik,6107187.0,exact,6770438.0
+Maharashtra,Osmanabad,1657576.0,exact,1837592.0
+Maharashtra,Palghar,,state_median_imputed,2893704.0
+Maharashtra,Parbhani,1836086.0,exact,2035488.0
+Maharashtra,Pune,9429408.0,exact,10453458.0
+Maharashtra,Raigad,2634200.0,fuzzy,2920279.0
+Maharashtra,Ratnagiri,1615069.0,exact,1790468.0
+Maharashtra,Sangli,2822143.0,exact,3128633.0
+Maharashtra,Satara,3003741.0,exact,3329952.0
+Maharashtra,Sindhudurg,849651.0,exact,941925.0
+Maharashtra,Solapur,4317756.0,exact,4786672.0
+Maharashtra,Thane,11060148.0,exact,12261299.0
+Maharashtra,Wardha,1300774.0,exact,1442040.0
+Maharashtra,Washim,1197160.0,exact,1327174.0
+Maharashtra,Yavatmal,2772348.0,exact,3073430.0
+Meghalaya,East Garo Hills,317917.0,exact,268208.0
+Meghalaya,East Jaintia Hills,395124.0,fuzzy,333343.0
+Meghalaya,East Khasi Hills,825922.0,exact,696783.0
+Meghalaya,North Garo Hills,142334.0,fuzzy,120079.0
+Meghalaya,Ribhoi,258840.0,exact,218368.0
+Meghalaya,South Garo Hills,142334.0,exact,120079.0
+Meghalaya,South West Garo Hills,142334.0,fuzzy,120079.0
+Meghalaya,South West Khasi Hills,383461.0,fuzzy,323504.0
+Meghalaya,West Garo Hills,643291.0,exact,542708.0
+Meghalaya,West Jaintia Hills,395124.0,fuzzy,333343.0
+Meghalaya,West Khasi Hills,383461.0,exact,323504.0
+Mizoram,Aizawl,400309.0,exact,474297.0
+Mizoram,Champhai,125745.0,exact,148986.0
+Mizoram,Kolasib,83955.0,exact,99472.0
+Mizoram,Lawngtlai,117894.0,exact,139684.0
+Mizoram,Lunglei,161428.0,exact,191264.0
+Mizoram,Mamit,86364.0,exact,102326.0
+Mizoram,Saiha,56574.0,exact,67030.0
+Mizoram,Serchhip,64937.0,exact,76939.0
+NCT of Delhi,Central,582320.0,exact,594644.0
+NCT of Delhi,East,1709346.0,exact,1745522.0
+NCT of Delhi,New Delhi,142004.0,exact,145009.0
+NCT of Delhi,North,887978.0,exact,906771.0
+NCT of Delhi,North East,2241624.0,exact,2289065.0
+NCT of Delhi,North West,3656539.0,exact,3733925.0
+NCT of Delhi,Shahdara,,state_median_imputed,2315276.0
+NCT of Delhi,South,2731929.0,exact,2789747.0
+NCT of Delhi,South East,2292958.0,fuzzy,2341486.0
+NCT of Delhi,South West,2292958.0,exact,2341486.0
+NCT of Delhi,West,2543243.0,exact,2597068.0
+Nagaland,Dimapur,378811.0,exact,440366.0
+Nagaland,Kiphire,74004.0,exact,86029.0
+Nagaland,Kohima,267988.0,exact,311535.0
+Nagaland,Longleng,50484.0,exact,58687.0
+Nagaland,Mokokchung,194622.0,exact,226247.0
+Nagaland,Mon,250260.0,exact,290926.0
+Nagaland,Peren,95219.0,exact,110692.0
+Nagaland,Phek,163418.0,exact,189973.0
+Nagaland,Tuensang,196596.0,exact,228542.0
+Nagaland,Wokha,166343.0,exact,193373.0
+Nagaland,Zunheboto,140757.0,exact,163629.0
+Odisha,Anugul,1273821.0,exact,1391725.0
+Odisha,Balangir,1648997.0,exact,1801627.0
+Odisha,Baleshwar,2320529.0,exact,2535315.0
+Odisha,Bargarh,1481255.0,exact,1618359.0
+Odisha,Bhadrak,1506337.0,exact,1645762.0
+Odisha,Boudh,441162.0,fuzzy,481996.0
+Odisha,Cuttack,2624470.0,exact,2867389.0
+Odisha,Deogarh,312520.0,fuzzy,341447.0
+Odisha,Dhenkanal,1192811.0,exact,1303217.0
+Odisha,Gajapati,577817.0,exact,631299.0
+Odisha,Ganjam,3529031.0,exact,3855675.0
+Odisha,Jagatsinghapur,1136971.0,exact,1242208.0
+Odisha,Jajapur,1827192.0,exact,1996315.0
+Odisha,Jharsuguda,579505.0,exact,633143.0
+Odisha,Kalahandi,1576869.0,exact,1722823.0
+Odisha,Kandhamal,733110.0,exact,800966.0
+Odisha,Kendrapara,1440361.0,exact,1573680.0
+Odisha,Kendujhar,1801733.0,exact,1968500.0
+Odisha,Khordha,2251673.0,exact,2460086.0
+Odisha,Koraput,1379647.0,exact,1507346.0
+Odisha,Malkangiri,613192.0,exact,669949.0
+Odisha,Mayurbhanj,2519738.0,exact,2752963.0
+Odisha,Nabarangpur,1220946.0,fuzzy,1333956.0
+Odisha,Nayagarh,962789.0,exact,1051904.0
+Odisha,Nuapada,610382.0,exact,666878.0
+Odisha,Puri,1698730.0,exact,1855963.0
+Odisha,Rayagada,967911.0,exact,1057500.0
+Odisha,Sambalpur,1041099.0,exact,1137462.0
+Odisha,Sonepur,,state_median_imputed,1507346.0
+Odisha,Sundargarh,2093437.0,exact,2287204.0
+Puducherry,Karaikal,200222.0,exact,1143495.0
+Puducherry,Mahe,41816.0,exact,238817.0
+Puducherry,Yanam,55626.0,exact,317688.0
+Punjab,Amritsar,2490656.0,exact,2556606.0
+Punjab,Barnala,595527.0,exact,611296.0
+Punjab,Bathinda,1388525.0,exact,1425292.0
+Punjab,Faridkot,617508.0,exact,633859.0
+Punjab,Fatehgarh Sahib,600163.0,exact,616055.0
+Punjab,Fazilka,,state_median_imputed,1149274.0
+Punjab,Firozpur,2029074.0,exact,2082802.0
+Punjab,Gurdaspur,2298323.0,exact,2359180.0
+Punjab,Hoshiarpur,1586625.0,exact,1628637.0
+Punjab,Jalandhar,2193590.0,exact,2251674.0
+Punjab,Kapurthala,815168.0,exact,836753.0
+Punjab,Ludhiana,3498739.0,exact,3591382.0
+Punjab,Mansa,769751.0,exact,790133.0
+Punjab,Moga,995746.0,exact,1022112.0
+Punjab,Pathankot,,state_median_imputed,1149274.0
+Punjab,Patiala,1895686.0,exact,1945882.0
+Punjab,Rupnagar,684627.0,exact,702755.0
+Punjab,Sahibzada Ajit Singh Nagar,994628.0,exact,1020965.0
+Punjab,Sangrur,1655169.0,exact,1698996.0
+Punjab,Shahid Bhagat Singh Nagar,612310.0,exact,628523.0
+Punjab,Sri Muktsar Sahib,,state_median_imputed,1149274.0
+Punjab,Tarn Taran,1119627.0,exact,1149274.0
+Rajasthan,Ajmer,2583052.0,exact,3089936.0
+Rajasthan,Alwar,3674179.0,exact,4395179.0
+Rajasthan,Banswara,1797485.0,exact,2150213.0
+Rajasthan,Baran,1222755.0,exact,1462702.0
+Rajasthan,Barmer,2603751.0,exact,3114697.0
+Rajasthan,Bharatpur,2548462.0,exact,3048558.0
+Rajasthan,Bhilwara,2408523.0,exact,2881158.0
+Rajasthan,Bikaner,2363937.0,exact,2827823.0
+Rajasthan,Bundi,1110906.0,exact,1328904.0
+Rajasthan,Chittorgarh,1544338.0,fuzzy,1847390.0
+Rajasthan,Churu,2039547.0,exact,2439776.0
+Rajasthan,Dausa,1634409.0,exact,1955136.0
+Rajasthan,Dholpur,1206516.0,fuzzy,1443276.0
+Rajasthan,Dungarpur,1388552.0,exact,1661034.0
+Rajasthan,Ganganagar,1969168.0,exact,2355587.0
+Rajasthan,Hanumangarh,1774692.0,exact,2122948.0
+Rajasthan,Jaipur,6626178.0,exact,7926462.0
+Rajasthan,Jaisalmer,669919.0,exact,801380.0
+Rajasthan,Jalore,1828730.0,fuzzy,2187590.0
+Rajasthan,Jhalawar,1411129.0,exact,1688041.0
+Rajasthan,Jhunjhunu,2137045.0,fuzzy,2556407.0
+Rajasthan,Jodhpur,3687165.0,exact,4410714.0
+Rajasthan,Karauli,1458248.0,exact,1744406.0
+Rajasthan,Kota,1951014.0,exact,2333870.0
+Rajasthan,Nagaur,3307743.0,exact,3956836.0
+Rajasthan,Pali,2037573.0,exact,2437415.0
+Rajasthan,Pratapgarh,867848.0,exact,1038150.0
+Rajasthan,Rajsamand,1156597.0,exact,1383561.0
+Rajasthan,Sawai Madhopur,1335551.0,exact,1597632.0
+Rajasthan,Sikar,2677333.0,exact,3202718.0
+Rajasthan,Sirohi,1036346.0,exact,1239713.0
+Rajasthan,Tonk,1421326.0,exact,1700239.0
+Rajasthan,Udaipur,3068420.0,exact,3670550.0
+Sikkim,East District,283583.0,exact,325116.0
+Sikkim,North District,43709.0,exact,50110.0
+Sikkim,South District,146850.0,exact,168357.0
+Sikkim,West District,136435.0,exact,156417.0
+Tamil Nadu,Ariyalur,754894.0,exact,682211.0
+Tamil Nadu,Chengalpattu,,state_median_imputed,1951826.0
+Tamil Nadu,Chennai,4646732.0,exact,4199331.0
+Tamil Nadu,Coimbatore,3458045.0,exact,3125095.0
+Tamil Nadu,Cuddalore,2605914.0,exact,2355009.0
+Tamil Nadu,Dharmapuri,1506843.0,exact,1361760.0
+Tamil Nadu,Dindigul,2159775.0,exact,1951826.0
+Tamil Nadu,Erode,2251744.0,exact,2034940.0
+Tamil Nadu,Kallakurichi,,state_median_imputed,1951826.0
+Tamil Nadu,Kanchipuram,3998252.0,fuzzy,3613289.0
+Tamil Nadu,Kanniyakumari,1870374.0,exact,1690289.0
+Tamil Nadu,Karur,1064493.0,exact,962001.0
+Tamil Nadu,Krishnagiri,1879809.0,exact,1698816.0
+Tamil Nadu,Madurai,3038252.0,exact,2745720.0
+Tamil Nadu,Mayiladuthurai,,state_median_imputed,1951826.0
+Tamil Nadu,Nagapattinam,1616450.0,exact,1460814.0
+Tamil Nadu,Namakkal,1726601.0,exact,1560359.0
+Tamil Nadu,Perambalur,565223.0,exact,510802.0
+Tamil Nadu,Pudukkottai,1618345.0,exact,1462526.0
+Tamil Nadu,Ramanathapuram,1353445.0,exact,1223131.0
+Tamil Nadu,Ranipet,,state_median_imputed,1951826.0
+Tamil Nadu,Salem,3482056.0,exact,3146794.0
+Tamil Nadu,Sivaganga,1339101.0,exact,1210169.0
+Tamil Nadu,Tenkasi,,state_median_imputed,1951826.0
+Tamil Nadu,Thanjavur,2405890.0,exact,2174244.0
+Tamil Nadu,The Nilgiris,735394.0,exact,664588.0
+Tamil Nadu,Theni,1245899.0,exact,1125940.0
+Tamil Nadu,Thiruvallur,3728104.0,exact,3369152.0
+Tamil Nadu,Thiruvarur,1264277.0,exact,1142549.0
+Tamil Nadu,Thoothukkudi,1750176.0,exact,1581664.0
+Tamil Nadu,Tiruchirappalli,2722290.0,exact,2460180.0
+Tamil Nadu,Tirunelveli,3077233.0,exact,2780948.0
+Tamil Nadu,Tirupathur,2479052.0,fuzzy,2240362.0
+Tamil Nadu,Tiruppur,2479052.0,exact,2240362.0
+Tamil Nadu,Tiruvannamalai,2464875.0,exact,2227550.0
+Tamil Nadu,Vellore,3936331.0,exact,3557330.0
+Tamil Nadu,Villupuram,3458873.0,fuzzy,3125843.0
+Tamil Nadu,Virudhunagar,1942288.0,exact,1755279.0
+Telangana,Adilabad,2741239.0,exact,825194.0
+Telangana,Bhadradri Kothagudem,,state_median_imputed,1161912.0
+Telangana,Hanumakonda,,state_median_imputed,1161912.0
+Telangana,Hyderabad,3943323.0,exact,1187056.0
+Telangana,Jagitial,,state_median_imputed,1161912.0
+Telangana,Jangoan,,state_median_imputed,1161912.0
+Telangana,Jayashankar Bhupalapally,,state_median_imputed,1161912.0
+Telangana,Jogulamba Gadwal,,state_median_imputed,1161912.0
+Telangana,Kamareddy,5296741.0,fuzzy,1594475.0
+Telangana,Karimnagar,3776269.0,exact,1136768.0
+Telangana,Khammam,2797370.0,exact,842091.0
+Telangana,Kumuram Bheem Asifabad,,state_median_imputed,1161912.0
+Telangana,Mahabubabad,4053028.0,fuzzy,1220081.0
+Telangana,Mahabubnagar,4053028.0,fuzzy,1220081.0
+Telangana,Mancherial,,state_median_imputed,1161912.0
+Telangana,Medak,3033288.0,exact,913109.0
+Telangana,Medchal Malkajgiri,,state_median_imputed,1161912.0
+Telangana,Mulugu,,state_median_imputed,1161912.0
+Telangana,Nagarkurnool,4053463.0,fuzzy,1220212.0
+Telangana,Nalgonda,3488809.0,exact,1050234.0
+Telangana,Narayanpet,,state_median_imputed,1161912.0
+Telangana,Nirmal,,state_median_imputed,1161912.0
+Telangana,Nizamabad,2551335.0,exact,768027.0
+Telangana,Peddapalli,,state_median_imputed,1161912.0
+Telangana,Rajanna Sircilla,,state_median_imputed,1161912.0
+Telangana,Ranga Reddy,5296741.0,exact,1594475.0
+Telangana,Sangareddy,5296741.0,fuzzy,1594475.0
+Telangana,Siddipet,,state_median_imputed,1161912.0
+Telangana,Suryapet,,state_median_imputed,1161912.0
+Telangana,Vikarabad,,state_median_imputed,1161912.0
+Telangana,Wanaparthy,,state_median_imputed,1161912.0
+Telangana,Warangal Rural,3512576.0,exact,1057389.0
+Telangana,Yadadri Bhuvanagiri,,state_median_imputed,1161912.0
+Tripura,Dhalai,378230.0,exact,233139.0
+Tripura,Gomati,,state_median_imputed,483854.0
+Tripura,Khowai,,state_median_imputed,483854.0
+Tripura,North Tripura,693947.0,exact,427745.0
+Tripura,Sepahijala,,state_median_imputed,483854.0
+Tripura,South Tripura,876001.0,exact,539963.0
+Tripura,Unakoti,,state_median_imputed,483854.0
+Tripura,West Tripura,1725739.0,exact,1063737.0
+Uttar Pradesh,Agra,4418797.0,exact,4969120.0
+Uttar Pradesh,Aligarh,3673889.0,exact,4131440.0
+Uttar Pradesh,Ambedkar Nagar,2397888.0,exact,2696524.0
+Uttar Pradesh,Amethi,,state_median_imputed,3019059.0
+Uttar Pradesh,Amroha,,state_median_imputed,3019059.0
+Uttar Pradesh,Auraiya,1379545.0,exact,1551355.0
+Uttar Pradesh,Ayodhya,,state_median_imputed,3019059.0
+Uttar Pradesh,Azamgarh,4613913.0,exact,5188536.0
+Uttar Pradesh,Baghpat,1303048.0,exact,1465331.0
+Uttar Pradesh,Bahraich,3487731.0,exact,3922098.0
+Uttar Pradesh,Ballia,3239774.0,exact,3643260.0
+Uttar Pradesh,Balrampur,2148665.0,exact,2416263.0
+Uttar Pradesh,Banda,1799410.0,exact,2023511.0
+Uttar Pradesh,Barabanki,3260699.0,exact,3666791.0
+Uttar Pradesh,Bareilly,4448359.0,exact,5002363.0
+Uttar Pradesh,Basti,2464464.0,exact,2771392.0
+Uttar Pradesh,Bhadohi,4092845.0,fuzzy,4602573.0
+Uttar Pradesh,Bijnor,3682713.0,exact,4141363.0
+Uttar Pradesh,Budaun,3681896.0,exact,4140444.0
+Uttar Pradesh,Bulandshahr,3499171.0,exact,3934962.0
+Uttar Pradesh,Chandauli,1952756.0,exact,2195955.0
+Uttar Pradesh,Chitrakoot,991730.0,exact,1115241.0
+Uttar Pradesh,Deoria,3100946.0,exact,3487142.0
+Uttar Pradesh,Etah,1774480.0,exact,1995476.0
+Uttar Pradesh,Etawah,1581810.0,exact,1778811.0
+Uttar Pradesh,Farrukhabad,1885204.0,exact,2119990.0
+Uttar Pradesh,Fatehpur,2632733.0,exact,2960617.0
+Uttar Pradesh,Firozabad,2498156.0,exact,2809280.0
+Uttar Pradesh,Gautam Buddha Nagar,1648115.0,exact,1853373.0
+Uttar Pradesh,Ghaziabad,4681645.0,exact,5264703.0
+Uttar Pradesh,Ghazipur,3620268.0,exact,4071141.0
+Uttar Pradesh,Gonda,3433919.0,exact,3861584.0
+Uttar Pradesh,Gorakhpur,4440895.0,exact,4993970.0
+Uttar Pradesh,Hamirpur,1104285.0,exact,1241814.0
+Uttar Pradesh,Hapur,1104285.0,fuzzy,1241814.0
+Uttar Pradesh,Hardoi,4092845.0,exact,4602573.0
+Uttar Pradesh,Hathras,,state_median_imputed,3019059.0
+Uttar Pradesh,Jalaun,1689974.0,exact,1900446.0
+Uttar Pradesh,Jaunpur,4494204.0,exact,5053918.0
+Uttar Pradesh,Jhansi,1998603.0,exact,2247512.0
+Uttar Pradesh,Kannauj,1656616.0,exact,1862933.0
+Uttar Pradesh,Kanpur Dehat,1796184.0,exact,2019883.0
+Uttar Pradesh,Kanpur Nagar,4581268.0,exact,5151825.0
+Uttar Pradesh,Kasganj,,state_median_imputed,3019059.0
+Uttar Pradesh,Kaushambi,1599596.0,exact,1798812.0
+Uttar Pradesh,Kheri,4021243.0,exact,4522054.0
+Uttar Pradesh,Kushinagar,3564544.0,exact,4008477.0
+Uttar Pradesh,Lalitpur,1221592.0,exact,1373731.0
+Uttar Pradesh,Lucknow,4589838.0,exact,5161462.0
+Uttar Pradesh,Maharajganj,2684703.0,fuzzy,3019059.0
+Uttar Pradesh,Mahoba,875958.0,exact,985051.0
+Uttar Pradesh,Mainpuri,1868529.0,exact,2101238.0
+Uttar Pradesh,Mathura,2547184.0,exact,2864414.0
+Uttar Pradesh,Mau,2205968.0,exact,2480702.0
+Uttar Pradesh,Meerut,3443689.0,exact,3872571.0
+Uttar Pradesh,Mirzapur,2496970.0,exact,2807946.0
+Uttar Pradesh,Moradabad,4772006.0,exact,5366318.0
+Uttar Pradesh,Muzaffarnagar,4143512.0,exact,4659550.0
+Uttar Pradesh,Pilibhit,2031007.0,exact,2283951.0
+Uttar Pradesh,Pratapgarh,3209141.0,exact,3608812.0
+Uttar Pradesh,Prayagraj,,state_median_imputed,3019059.0
+Uttar Pradesh,Rae Bareli,3405559.0,exact,3829692.0
+Uttar Pradesh,Rampur,2335819.0,exact,2626725.0
+Uttar Pradesh,Saharanpur,3466382.0,exact,3898090.0
+Uttar Pradesh,Sambhal,,state_median_imputed,3019059.0
+Uttar Pradesh,Sant Kabir Nagar,1715183.0,exact,1928794.0
+Uttar Pradesh,Shahjahanpur,3006538.0,exact,3380976.0
+Uttar Pradesh,Shamli,,state_median_imputed,3019059.0
+Uttar Pradesh,Shrawasti,1117361.0,exact,1256519.0
+Uttar Pradesh,Siddharth Nagar,2559297.0,exact,2878035.0
+Uttar Pradesh,Sitapur,4483992.0,exact,5042434.0
+Uttar Pradesh,Sonbhadra,1862559.0,exact,2094525.0
+Uttar Pradesh,Sultanpur,3797117.0,exact,4270015.0
+Uttar Pradesh,Unnao,3108367.0,exact,3495487.0
+Uttar Pradesh,Varanasi,3676841.0,exact,4134760.0
+Uttarakhand,Almora,622506.0,exact,733241.0
+Uttarakhand,Bageshwar,259898.0,exact,306130.0
+Uttarakhand,Chamoli,391605.0,exact,461266.0
+Uttarakhand,Champawat,259648.0,exact,305836.0
+Uttarakhand,Dehradun,1696694.0,exact,1998511.0
+Uttarakhand,Haridwar,1890422.0,fuzzy,2226701.0
+Uttarakhand,Nainital,954605.0,exact,1124415.0
+Uttarakhand,Pauri Garhwal,618931.0,fuzzy,729030.0
+Uttarakhand,Pithoragarh,483439.0,exact,569436.0
+Uttarakhand,Rudra Prayag,242285.0,exact,285384.0
+Uttarakhand,Tehri Garhwal,618931.0,exact,729030.0
+Uttarakhand,Udham Singh Nagar,1648902.0,exact,1942218.0
+Uttarakhand,Uttarkashi,330086.0,exact,388803.0
+West Bengal,Alipurduar,,state_median_imputed,3954388.0
+West Bengal,Bankura,3596674.0,exact,3352208.0
+West Bengal,Birbhum,3502404.0,exact,3264345.0
+West Bengal,Cooch Behar,2819086.0,fuzzy,2627472.0
+West Bengal,Dakshin Dinajpur,1676276.0,exact,1562339.0
+West Bengal,Darjeeling,1846823.0,fuzzy,1721294.0
+West Bengal,Hooghly,,state_median_imputed,3954388.0
+West Bengal,Howrah,4850029.0,fuzzy,4520372.0
+West Bengal,Jalpaiguri,3872846.0,exact,3609608.0
+West Bengal,Jhargram,,state_median_imputed,3954388.0
+West Bengal,Kalimpong,,state_median_imputed,3954388.0
+West Bengal,Kolkata,4496694.0,exact,4191053.0
+West Bengal,Maldah,3988845.0,exact,3717723.0
+West Bengal,Murshidabad,7103807.0,exact,6620961.0
+West Bengal,Nadia,5167600.0,exact,4816358.0
+West Bengal,North Twenty Four Parganas,10009781.0,exact,9329415.0
+West Bengal,Paschim Bardhaman,,state_median_imputed,3954388.0
+West Bengal,Paschim Medinipur,5913457.0,exact,5511519.0
+West Bengal,Purba Bardhaman,7717563.0,fuzzy,7192999.0
+West Bengal,Purba Medinipur,5095875.0,exact,4749508.0
+West Bengal,Purulia,2930115.0,fuzzy,2730955.0
+West Bengal,South Twenty Four Parganas,8161961.0,exact,7607192.0
+West Bengal,Uttar Dinajpur,3007134.0,exact,2802739.0

@@ -1,47 +1,92 @@
-"""Configuration, canonical indicator lists, state mappings, and policy lever definitions."""
+"""Configuration, canonical indicator lists, state mappings, SDG 3.2 targets, and policy definitions (v7.0)."""
 
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Any
+
+MODEL_VERSION = "7.0.0"
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DATA_RAW_DIR = PROJECT_ROOT / "data" / "raw"
 DATA_PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
 DATA_REF_DIR = PROJECT_ROOT / "data" / "reference"
+DATA_CHECKSUMS_PATH = PROJECT_ROOT / "data" / "checksums.sha256"
 OUTPUTS_DIR = PROJECT_ROOT / "outputs"
 MODELS_DIR = OUTPUTS_DIR / "models"
 PREDICTIONS_DIR = OUTPUTS_DIR / "predictions"
 METRICS_DIR = OUTPUTS_DIR / "metrics"
 FIGURES_DIR = OUTPUTS_DIR / "figures"
+PAPER_DIR = PROJECT_ROOT / "paper"
 
 RAW_STATE_CSV = DATA_RAW_DIR / "nfhs_full.csv"
 RAW_DISTRICT_CSV = DATA_RAW_DIR / "all_india_nfhs6_district.csv"
 RAW_GEOJSON = DATA_RAW_DIR / "india_states.geojson"
+RAW_DISTRICT_GEOJSON = DATA_RAW_DIR / "india_districts.geojson"
+
 SRS_REFERENCE_CSV = DATA_REF_DIR / "srs_imr_reference.csv"
 SRS_PANEL_CSV = DATA_REF_DIR / "srs_panel_2015_2024.csv"
 SRS_HISTORICAL_CSV = DATA_REF_DIR / "srs_historical_1971_2024.csv"
+SRS_CBR_REFERENCE_CSV = DATA_REF_DIR / "srs_cbr_reference.csv"
 OWID_IGME_CSV = DATA_REF_DIR / "owid_un_igme_imr.csv"
+OWID_NMR_CSV = DATA_REF_DIR / "owid_un_igme_nmr.csv"
+OWID_U5MR_CSV = DATA_REF_DIR / "owid_un_igme_u5mr.csv"
+AHS_DISTRICT_RAW_CSV = DATA_REF_DIR / "ahs_2012_13_district_raw.csv"
+AHS_DISTRICT_BENCHMARK_CSV = DATA_REF_DIR / "ahs_2012_13_district_benchmark.csv"
+CENSUS_2011_DISTRICTS_CSV = DATA_REF_DIR / "census_2011_districts.csv"
+DISTRICT_POPULATION_CSV = DATA_REF_DIR / "district_population.csv"
 
 PROCESSED_STATE_CSV = DATA_PROCESSED_DIR / "state_panel_nfhs3_to_6.csv"
 PROCESSED_STATE_PARQUET = DATA_PROCESSED_DIR / "state_panel_nfhs3_to_6.parquet"
 PROCESSED_DISTRICT_NFHS6_CSV = DATA_PROCESSED_DIR / "district_nfhs6_wide.csv"
 PROCESSED_DISTRICT_NFHS5_CSV = DATA_PROCESSED_DIR / "district_nfhs5_wide.csv"
-PROCESSED_FUSION_CSV = DATA_PROCESSED_DIR / "multisource_fusion_panel_2018_2025.csv"
 PROCESSED_UNIFIED_PANEL_CSV = DATA_PROCESSED_DIR / "unified_canonical_panel_2015_2050.csv"
-UNIFIED_MODEL_PATH = MODELS_DIR / "unified_imr_model.joblib"
+
+# Decoupled versioned v7.0 model artifact bundle (replaces monolithic pickle)
+UNIFIED_BUNDLE_DIR = MODELS_DIR / "unified_v7"
+UNIFIED_MODEL_PATH = UNIFIED_BUNDLE_DIR
 
 MIN_SUPPORTED_YEAR = 1971
 NFHS4_START_YEAR = 2015
-MAX_SUPPORTED_YEAR = 2050  # Full 80-year historical (1971-2024) + forecast (2025-2050) horizon
+MAX_SUPPORTED_YEAR = 2050
 
+TARGET_NMR = "Neonatal mortality rate (per 1000)"
 TARGET_IMR = "Infant mortality rate (per 1000)"
 TARGET_U5MR = "Under-five mortality rate (per 1000)"
 
+# Survey fieldwork midpoint years (for historical alignment & panel wave matching)
 ROUND_YEAR_MAP: dict[str, float] = {
-    "NFHS-3": 2005.5,
-    "NFHS-4": 2015.5,
+    "NFHS-3": 2006.0,
+    "NFHS-4": 2016.0,
     "NFHS-5": 2020.0,
-    "NFHS-6": 2023.5,
+    "NFHS-6": 2024.0,
+}
+
+# Strict public availability years for zero-look-ahead forecasting:
+# NFHS-3 (2005-06 -> 2007), NFHS-4 (2015-16 -> 2017), NFHS-5 (2019-21 -> 2021), NFHS-6 (2023-24 -> 2025).
+NFHS_ROUND_RELEASE_YEAR: dict[str, int] = {
+    "NFHS-3": 2007,
+    "NFHS-4": 2017,
+    "NFHS-5": 2021,
+    "NFHS-6": 2025,
+}
+
+# Distal socioeconomic & environmental control indicators available in NFHS-3/4/5
+DISTAL_CONTROL_FEATURES: list[str] = [
+    "Households using improved sanitation facility (%)",
+    "Households using clean fuel for cooking (%)",
+    "Children under 5 birth registered (%)",
+]
+
+# Noisy/confounded proxies pruned from explainability surfaces and causal feature sets
+CONFOUNDED_PROXY_FEATURES: set[str] = {
+    "Men overweight/obese (%)",
+    "Women overweight/obese (%)",
+    "Mother received MCP card (%)",
+    "FP: Female sterilization (%)",
+    "FP: Male sterilization (%)",
+    "adult_overweight_index",
+    "nutrition_gradient_index",
 }
 
 # 56 shift-free harmonized non-mortality indicators across NFHS-4, NFHS-5, and NFHS-6
@@ -119,10 +164,13 @@ ENGINEERED_FEATURES: list[str] = [
 
 STRATA_FEATURES: list[str] = ["is_rural", "is_urban"]
 
-STATE_MODEL_FEATURES: list[str] = STATE_BASE_FEATURES + ENGINEERED_FEATURES + STRATA_FEATURES
+# Clean structural features pruning confounded proxies for transparent modeling & explainability
+STATE_CLEAN_BASE_FEATURES: list[str] = [f for f in STATE_BASE_FEATURES if f not in CONFOUNDED_PROXY_FEATURES]
+STATE_CLEAN_ENGINEERED_FEATURES: list[str] = [f for f in ENGINEERED_FEATURES if f not in CONFOUNDED_PROXY_FEATURES]
+STATE_MODEL_FEATURES: list[str] = STATE_CLEAN_BASE_FEATURES + STATE_CLEAN_ENGINEERED_FEATURES + STRATA_FEATURES
+STATE_ALL_FEATURES: list[str] = STATE_BASE_FEATURES + ENGINEERED_FEATURES + STRATA_FEATURES
 
 # Prefix-based matching from normalized district indicator text -> canonical state feature name.
-# Using normalized prefixes avoids indicator_no shifts seen in single-district UT factsheets.
 DISTRICT_INDICATOR_PREFIXES: list[tuple[str, str]] = [
     ("population below age 15 years", "Population below age 15 years (%)"),
     ("population living in households with electricity", "Households with electricity (%)"),
@@ -195,25 +243,70 @@ DISTRICT_INDICATOR_PREFIXES: list[tuple[str, str]] = [
     ("men age 15 years and above who use any kind of tobacco", "Men who use any tobacco (%)"),
 ]
 
-# District factsheets omit TFR and several state-only adult modules; keep strictly matched district indicators.
 DISTRICT_BASE_FEATURES: list[str] = [canonical for _, canonical in DISTRICT_INDICATOR_PREFIXES]
-DISTRICT_MODEL_FEATURES: list[str] = DISTRICT_BASE_FEATURES + ENGINEERED_FEATURES + STRATA_FEATURES
+DISTRICT_CLEAN_BASE_FEATURES: list[str] = [f for f in DISTRICT_BASE_FEATURES if f not in CONFOUNDED_PROXY_FEATURES]
+DISTRICT_MODEL_FEATURES: list[str] = DISTRICT_CLEAN_BASE_FEATURES + STATE_CLEAN_ENGINEERED_FEATURES + STRATA_FEATURES
 
-# Map external/district state variants -> canonical nfhs_full.csv state names
+# Map external/district/GeoJSON/Census state variants -> canonical nfhs_full.csv state names
 STATE_NAME_CANONICAL: dict[str, str] = {
+    "A & N Islands": "Andaman and Nicobar Islands",
+    "ANDAMAN AND NICOBAR ISLANDS": "Andaman and Nicobar Islands",
     "Andaman And Nicobar Islands": "Andaman and Nicobar Islands",
     "Andaman & Nicobar Islands": "Andaman and Nicobar Islands",
+    "ANDHRA PRADESH": "Andhra Pradesh",
+    "ARUNACHAL PRADESH": "Arunachal Pradesh",
+    "ASSAM": "Assam",
+    "BIHAR": "Bihar",
+    "CHANDIGARH": "Chandigarh",
+    "CHHATTISGARH": "Chhattisgarh",
+    "DNHDD": "Dadra & Nagar Haveli and Daman & Diu",
+    "DADRA AND NAGAR HAVELI": "Dadra & Nagar Haveli and Daman & Diu",
+    "DAMAN AND DIU": "Dadra & Nagar Haveli and Daman & Diu",
     "Dadra & Nagar Haveli And Daman & Diu": "Dadra & Nagar Haveli and Daman & Diu",
     "Dadra & Nagar Haveli and Daman & Diu": "Dadra & Nagar Haveli and Daman & Diu",
+    "GOA": "Goa",
+    "GUJARAT": "Gujarat",
+    "HARYANA": "Haryana",
+    "HIMACHAL PRADESH": "Himachal Pradesh",
+    "JAMMU AND KASHMIR": "Jammu and Kashmir",
     "Jammu And Kashmir": "Jammu and Kashmir",
     "Jammu & Kashmir": "Jammu and Kashmir",
+    "JHARKHAND": "Jharkhand",
+    "KARNATAKA": "Karnataka",
+    "KERALA": "Kerala",
+    "LADAKH": "Ladakh",
+    "LAKSHADWEEP": "Lakshadweep",
+    "MADHYA PRADESH": "Madhya Pradesh",
+    "MAHARASHTRA": "Maharashtra",
+    "MANIPUR": "Manipur",
+    "MEGHALAYA": "Meghalaya",
+    "MIZORAM": "Mizoram",
+    "NAGALAND": "Nagaland",
+    "NCT OF DELHI": "NCT of Delhi",
     "Nct Of Delhi": "NCT of Delhi",
     "Delhi": "NCT of Delhi",
+    "DELHI": "NCT of Delhi",
     "NCT of Delhi": "NCT of Delhi",
+    "ODISHA": "Odisha",
+    "ORISSA": "Odisha",
+    "Orissa": "Odisha",
+    "PUDUCHERRY": "Puducherry",
+    "PONDICHERRY": "Puducherry",
+    "Pondicherry": "Puducherry",
+    "PUNJAB": "Punjab",
+    "RAJASTHAN": "Rajasthan",
+    "SIKKIM": "Sikkim",
+    "TAMIL NADU": "Tamil Nadu",
+    "TELANGANA": "Telangana",
+    "TRIPURA": "Tripura",
+    "UTTAR PRADESH": "Uttar Pradesh",
+    "UTTARAKHAND": "Uttarakhand",
+    "UTTARANCHAL": "Uttarakhand",
+    "WEST BENGAL": "West Bengal",
 }
 
 # Interactive policy levers for the What-If Simulator
-POLICY_LEVERS: list[dict[str, object]] = [
+POLICY_LEVERS: list[dict[str, Any]] = [
     {
         "feature": "ANC: 4+ visits (%)",
         "label": "4+ Antenatal Care (ANC) Visits",
@@ -222,6 +315,7 @@ POLICY_LEVERS: list[dict[str, object]] = [
         "max": 100.0,
         "step": 1.0,
         "domain": "Maternal Care",
+        "unit_cost_inr_per_birth_10pp": 320.0,
     },
     {
         "feature": "ANC visit in first trimester (%)",
@@ -231,6 +325,7 @@ POLICY_LEVERS: list[dict[str, object]] = [
         "max": 100.0,
         "step": 1.0,
         "domain": "Maternal Care",
+        "unit_cost_inr_per_birth_10pp": 180.0,
     },
     {
         "feature": "Institutional births (%)",
@@ -240,6 +335,7 @@ POLICY_LEVERS: list[dict[str, object]] = [
         "max": 100.0,
         "step": 1.0,
         "domain": "Maternal Care",
+        "unit_cost_inr_per_birth_10pp": 850.0,
     },
     {
         "feature": "Mother took IFA 100+ days (%)",
@@ -249,6 +345,7 @@ POLICY_LEVERS: list[dict[str, object]] = [
         "max": 100.0,
         "step": 1.0,
         "domain": "Maternal Care",
+        "unit_cost_inr_per_birth_10pp": 140.0,
     },
     {
         "feature": "PNC for mother within 2 days (%)",
@@ -258,6 +355,7 @@ POLICY_LEVERS: list[dict[str, object]] = [
         "max": 100.0,
         "step": 1.0,
         "domain": "Maternal Care",
+        "unit_cost_inr_per_birth_10pp": 240.0,
     },
     {
         "feature": "Child received BCG (%)",
@@ -267,6 +365,7 @@ POLICY_LEVERS: list[dict[str, object]] = [
         "max": 100.0,
         "step": 1.0,
         "domain": "Immunization",
+        "unit_cost_inr_per_birth_10pp": 110.0,
     },
     {
         "feature": "Child received measles/MCV 1st dose (%)",
@@ -276,6 +375,7 @@ POLICY_LEVERS: list[dict[str, object]] = [
         "max": 100.0,
         "step": 1.0,
         "domain": "Immunization",
+        "unit_cost_inr_per_birth_10pp": 130.0,
     },
     {
         "feature": "Children under 5 stunted (%)",
@@ -285,6 +385,7 @@ POLICY_LEVERS: list[dict[str, object]] = [
         "max": 60.0,
         "step": 1.0,
         "domain": "Child Nutrition",
+        "unit_cost_inr_per_birth_10pp": 780.0,
     },
     {
         "feature": "Children under 5 underweight (%)",
@@ -294,6 +395,7 @@ POLICY_LEVERS: list[dict[str, object]] = [
         "max": 60.0,
         "step": 1.0,
         "domain": "Child Nutrition",
+        "unit_cost_inr_per_birth_10pp": 680.0,
     },
     {
         "feature": "Women (15-49) with 10+ years schooling (%)",
@@ -303,6 +405,7 @@ POLICY_LEVERS: list[dict[str, object]] = [
         "max": 100.0,
         "step": 1.0,
         "domain": "Socio-Demographic",
+        "unit_cost_inr_per_birth_10pp": 1650.0,
     },
     {
         "feature": "Women 20-24 married before age 18 (%)",
@@ -312,6 +415,7 @@ POLICY_LEVERS: list[dict[str, object]] = [
         "max": 60.0,
         "step": 1.0,
         "domain": "Socio-Demographic",
+        "unit_cost_inr_per_birth_10pp": 490.0,
     },
     {
         "feature": "Total fertility rate (children per woman)",
@@ -321,6 +425,7 @@ POLICY_LEVERS: list[dict[str, object]] = [
         "max": 4.5,
         "step": 0.1,
         "domain": "Socio-Demographic",
+        "unit_cost_inr_per_birth_10pp": 420.0,
     },
 ]
 
@@ -342,48 +447,150 @@ def assign_risk_tier(imr: float) -> str:
 def canonicalize_state_name(name: str) -> str:
     """Normalize state/UT name to match nfhs_full.csv and india_states.geojson."""
     cleaned = str(name).strip()
-    return STATE_NAME_CANONICAL.get(cleaned, cleaned)
+    if cleaned in STATE_NAME_CANONICAL:
+        return STATE_NAME_CANONICAL[cleaned]
+    upper = cleaned.upper()
+    if upper in STATE_NAME_CANONICAL:
+        return STATE_NAME_CANONICAL[upper]
+    return cleaned
 
 
-# Approximate mid-period state population (millions) for birth-weighted / pop-weighted estimation
+# Mid-2024 state population (millions), aligned with MoHFW National Commission on Population projections
 STATE_POP_MILLIONS: dict[str, float] = {
-    "Uttar Pradesh": 231.0,
-    "Bihar": 124.0,
-    "Maharashtra": 124.0,
-    "West Bengal": 98.0,
-    "Madhya Pradesh": 85.0,
-    "Rajasthan": 79.0,
-    "Tamil Nadu": 76.0,
-    "Gujarat": 70.0,
-    "Karnataka": 67.0,
-    "Andhra Pradesh": 53.0,
-    "Odisha": 46.0,
-    "Jharkhand": 39.0,
-    "Telangana": 38.0,
-    "Assam": 35.0,
-    "Kerala": 35.0,
-    "Chhattisgarh": 30.0,
-    "Punjab": 30.0,
-    "Haryana": 29.0,
-    "NCT of Delhi": 20.0,
-    "Jammu and Kashmir": 13.0,
-    "Uttarakhand": 11.0,
-    "Himachal Pradesh": 7.4,
-    "Tripura": 4.1,
-    "Meghalaya": 3.3,
-    "Manipur": 3.2,
-    "Nagaland": 2.2,
+    "Uttar Pradesh": 238.0,
+    "Bihar": 129.0,
+    "Maharashtra": 127.5,
+    "West Bengal": 99.7,
+    "Madhya Pradesh": 87.7,
+    "Rajasthan": 82.0,
+    "Tamil Nadu": 77.2,
+    "Gujarat": 72.7,
+    "Karnataka": 68.2,
+    "Andhra Pradesh": 53.4,
+    "Odisha": 46.7,
+    "Jharkhand": 40.1,
+    "Telangana": 38.3,
+    "Assam": 36.2,
+    "Kerala": 35.9,
+    "Chhattisgarh": 30.6,
+    "Punjab": 31.0,
+    "Haryana": 30.6,
+    "NCT of Delhi": 21.8,
+    "Jammu and Kashmir": 13.7,
+    "Uttarakhand": 11.8,
+    "Himachal Pradesh": 7.5,
+    "Tripura": 4.2,
+    "Meghalaya": 3.4,
+    "Manipur": 3.3,
+    "Nagaland": 2.3,
     "Goa": 1.6,
-    "Puducherry": 1.6,
-    "Arunachal Pradesh": 1.5,
-    "Mizoram": 1.2,
-    "Chandigarh": 1.2,
-    "Dadra & Nagar Haveli and Daman & Diu": 1.1,
-    "Sikkim": 0.68,
-    "Andaman and Nicobar Islands": 0.4,
-    "Ladakh": 0.3,
+    "Puducherry": 1.7,
+    "Arunachal Pradesh": 1.6,
+    "Mizoram": 1.3,
+    "Chandigarh": 1.25,
+    "Dadra & Nagar Haveli and Daman & Diu": 1.35,
+    "Sikkim": 0.70,
+    "Andaman and Nicobar Islands": 0.40,
+    "Ladakh": 0.30,
     "Lakshadweep": 0.07,
 }
+
+# Official RGI SRS 2023 Crude Birth Rate (live births per 1,000 population) anchored to All-India 18.4
+STATE_SRS_CBR_2023: dict[str, float] = {
+    "Bihar": 25.8,
+    "Uttar Pradesh": 23.6,
+    "Rajasthan": 22.9,
+    "Madhya Pradesh": 22.5,
+    "Chhattisgarh": 22.3,
+    "Meghalaya": 21.8,
+    "Jharkhand": 21.2,
+    "Assam": 19.6,
+    "Haryana": 18.4,
+    "Gujarat": 18.3,
+    "Odisha": 17.3,
+    "Uttarakhand": 16.0,
+    "Karnataka": 15.5,
+    "Telangana": 15.4,
+    "Arunachal Pradesh": 15.4,
+    "Jammu and Kashmir": 14.6,
+    "Andhra Pradesh": 14.6,
+    "NCT of Delhi": 14.2,
+    "West Bengal": 14.2,
+    "Maharashtra": 14.0,
+    "Himachal Pradesh": 14.0,
+    "Punjab": 13.8,
+    "Mizoram": 13.6,
+    "Manipur": 13.0,
+    "Puducherry": 12.8,
+    "Chandigarh": 12.6,
+    "Dadra & Nagar Haveli and Daman & Diu": 18.2,
+    "Ladakh": 13.5,
+    "Kerala": 12.3,
+    "Nagaland": 12.2,
+    "Tamil Nadu": 12.0,
+    "Tripura": 12.1,
+    "Goa": 11.4,
+    "Sikkim": 12.6,
+    "Lakshadweep": 12.8,
+    "Andaman and Nicobar Islands": 10.6,
+}
+
+# Approximate annual demographic growth rate near 2024 (tapers toward 0 by 2050 per NCP/UN projections)
+STATE_POP_GROWTH_2024: dict[str, float] = {
+    "Bihar": 0.0155,
+    "Uttar Pradesh": 0.0120,
+    "Meghalaya": 0.0145,
+    "Rajasthan": 0.0115,
+    "Madhya Pradesh": 0.0110,
+    "Jharkhand": 0.0115,
+    "Chhattisgarh": 0.0105,
+    "Gujarat": 0.0100,
+    "Haryana": 0.0105,
+    "NCT of Delhi": 0.0140,
+    "Assam": 0.0095,
+    "Uttarakhand": 0.0090,
+    "Jammu and Kashmir": 0.0085,
+    "Maharashtra": 0.0075,
+    "Odisha": 0.0070,
+    "Karnataka": 0.0070,
+    "Telangana": 0.0065,
+    "Punjab": 0.0060,
+    "West Bengal": 0.0045,
+    "Andhra Pradesh": 0.0035,
+    "Himachal Pradesh": 0.0040,
+    "Tamil Nadu": 0.0030,
+    "Kerala": 0.0025,
+}
+
+
+def project_state_population_millions(state: str, year: int) -> float:
+    """Project mid-year state population (millions) dynamically across 1971-2050."""
+    base_pop = float(STATE_POP_MILLIONS.get(state, 1.0))
+    g24 = float(STATE_POP_GROWTH_2024.get(state, 0.0065))
+    dt = float(year - 2024)
+    if dt >= 0:
+        # Logistic demographic deceleration: growth rate decays smoothly (~4%/yr) toward stabilization by 2050
+        eff_cum_growth = g24 * (1.0 - float(2.718281828459045 ** (-0.04 * dt))) / 0.04
+        return float(base_pop * (2.718281828459045 ** eff_cum_growth))
+    # Historical backward scaling (mildly faster historical growth pre-2024)
+    g_hist = min(g24 * 1.25, 0.020)
+    return float(max(base_pop * (2.718281828459045 ** (g_hist * dt)), base_pop * 0.35))
+
+
+def project_state_annual_births_thousands(state: str, year: int) -> float:
+    """Project annual live births (thousands) using official SRS 2023 CBR and dynamic state population."""
+    if state == "India":
+        return float(sum(project_state_annual_births_thousands(st, year) for st in ALL_INDIA_STATES_36))
+    pop_m = project_state_population_millions(state, year)
+    cbr23 = float(STATE_SRS_CBR_2023.get(state, 17.0))
+    dt = float(year - 2023)
+    # Empirical Indian CBR secular decline (~1.4%/yr forward toward floor 9.5, ~1.5%/yr steeper backward)
+    if dt >= 0:
+        cbr_yr = max(9.5, 9.5 + (cbr23 - 9.5) * float(2.718281828459045 ** (-0.022 * dt)))
+    else:
+        cbr_yr = min(40.0, cbr23 * float(2.718281828459045 ** (-0.015 * dt)))
+    return float(pop_m * cbr_yr)
+
 
 FUSION_LAG_FEATURES: list[str] = [
     "imr_lag1",
@@ -426,8 +633,8 @@ FUSION_CORE_FEATURES: list[str] = FUSION_LAG_FEATURES + FUSION_NFHS_FEATURES
 ALL_INDIA_STATES_36: list[str] = sorted(STATE_POP_MILLIONS.keys())
 
 # Epidemiological direction for each policy lever:
-#   -1.0 = protective intervention (higher coverage -> LOWER IMR)
-#   +1.0 = risk factor (higher prevalence -> HIGHER IMR)
+#   -1.0 = protective intervention (higher coverage -> LOWER mortality)
+#   +1.0 = risk factor (higher prevalence -> HIGHER mortality)
 POLICY_LEVER_DIRECTIONS: dict[str, float] = {
     "ANC: 4+ visits (%)": -1.0,
     "ANC visit in first trimester (%)": -1.0,
@@ -443,8 +650,7 @@ POLICY_LEVER_DIRECTIONS: dict[str, float] = {
     "Total fertility rate (children per woman)": +1.0,
 }
 
-# One-click curated Indian public-health intervention packages for the Policy Simulator
-POLICY_PRESETS: dict[str, dict[str, object]] = {
+POLICY_PRESETS: dict[str, dict[str, Any]] = {
     "NHM Maternal Care Boost": {
         "description": "Scale 4+ ANC visits, 1st-trimester checkups, institutional deliveries, IFA 100+ days, and 2-day postnatal care to high-performing NHM targets.",
         "targets": {
@@ -464,7 +670,7 @@ POLICY_PRESETS: dict[str, dict[str, object]] = {
         },
     },
     "Girls' Education & Delayed Marriage": {
-        "description": "Raise women's 10+ years schooling by 15 percentage points, halve underage marriage (<18 yrs), and bring TFR toward replacement (<= 2.0).",
+        "description": "Raise women's 10+ years schooling by 15 percentage points, cut underage marriage (<18 yrs) by 10pp, and bring TFR toward replacement (<= 2.0).",
         "deltas": {
             "Women (15-49) with 10+ years schooling (%)": +15.0,
             "Women 20-24 married before age 18 (%)": -10.0,
@@ -477,17 +683,16 @@ POLICY_PRESETS: dict[str, dict[str, object]] = {
     },
 }
 
-# Long-horizon 2025-2050 scenario trajectory profiles (excess-IMR ARR shifts)
-SCENARIO_PROFILES: dict[str, dict[str, object]] = {
+SCENARIO_PROFILES: dict[str, dict[str, Any]] = {
     "baseline": {
         "label": "Baseline (Current Trajectory)",
         "arr_shift": 0.0,
-        "description": "Continuation of India's empirical UN IGME B3 + NFHS-6 convergence curve.",
+        "description": "Continuation of India's empirical state-space UN IGME B3 + NFHS-6 convergence curve.",
     },
     "accelerated_sdg": {
         "label": "Accelerated SDG 3.2 (Universal Care)",
         "arr_shift": +0.015,
-        "description": "Accelerated +1.5%/yr excess-IMR decline matching top-performing Asian peers via universal ANC, nutrition, and female schooling.",
+        "description": "Accelerated +1.5%/yr excess-mortality decline matching top-performing Asian peers via universal ANC, SNCU neonatal care, nutrition, and female schooling.",
     },
     "conservative": {
         "label": "Conservative (Slower Progress)",
@@ -496,4 +701,10 @@ SCENARIO_PROFILES: dict[str, dict[str, object]] = {
     },
 }
 
-SDG_MILESTONE_THRESHOLDS: tuple[float, ...] = (20.0, 15.0, 12.0)
+# Official UN Sustainable Development Goal 3.2 thresholds (NMR <= 12, U5MR <= 25)
+SDG32_NMR_TARGET: float = 12.0
+SDG32_U5MR_TARGET: float = 25.0
+
+# National IMR convergence benchmarks (distinct from UN SDG 3.2)
+IMR_MILESTONE_THRESHOLDS: tuple[float, ...] = (20.0, 15.0, 12.0)
+SDG_MILESTONE_THRESHOLDS: tuple[float, ...] = IMR_MILESTONE_THRESHOLDS
