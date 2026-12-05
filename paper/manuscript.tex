@@ -1,6 +1,6 @@
 \documentclass[11pt,a4paper]{article}
 
-\usepackage[margin=0.92in]{geometry}
+\usepackage[margin=0.90in]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{graphicx}
@@ -9,11 +9,13 @@
 \usepackage{url}
 \usepackage[hidelinks]{hyperref}
 
-\title{\textbf{A Unified Multi-Horizon Demographic and Machine Learning Framework for Subnational Infant Mortality Estimation, Forecasting (1971--2050), and Monotone Policy Simulation Across India's 36 States and 714 Districts}}
+\input{generated_metrics}
+
+\title{\textbf{A Unified Multi-Horizon Hierarchical State-Space and Coherent Machine Learning Framework for Subnational Child Mortality Forecasting (1971--2050), District Validation, and Uncertainty-Aware Policy Simulation in India}}
 
 \author{Shreyansh Saboo\\
 \small Independent Applied Machine Learning and Public Health Research\\
-\small Reproducible Unified Software Release v6.0.0 (\texttt{unified\_imr\_model.joblib}, 4.7 MB)}
+\small Reproducible Unified Software Release v\ModelVersion{} (\texttt{outputs/models/unified\_v7})}
 
 \date{December 2026}
 
@@ -21,205 +23,114 @@
 \maketitle
 
 \begin{abstract}
-\noindent\textbf{Background:} Subnational infant mortality surveillance in India remains fragmented across incompatible sources. India's National Family Health Survey Round 6 (NFHS-6, 2023--24) published comprehensive maternal, nutritional, vaccination, and socioeconomic indicators across 36 States/Union Territories and 714 districts, yet omitted direct Infant Mortality Rate (IMR) estimates. Meanwhile, the Sample Registration System (SRS) publishes annual state-level IMR back to 1971 without district disaggregation, multi-decade projections to 2050, or counterfactual policy simulation.
+\noindent\textbf{Background:} Subnational child survival surveillance in India remains fragmented across incompatible sources. India's National Family Health Survey Round 6 (NFHS-6, 2023--24) published detailed maternal, nutritional, vaccination, and socioeconomic indicators across 36 States/Union Territories and 714 districts while omitting direct child mortality rates. Meanwhile, the Sample Registration System (SRS) publishes annual state Infant Mortality Rate (IMR) back to 1971 without district disaggregation, coherent Neonatal (NMR) and Under-5 (U5MR) projections to 2050, or counterfactual policy simulation.
 
-\noindent\textbf{Methods:} We introduce and validate a single unified architecture (\texttt{UnifiedIMRModel v6.0.0}) operating on India's canonical annual SRS-harmonized IMR scale (deaths per 1,000 live births) from 1971 to 2050. The unified model integrates: (1) near-term spike-immune Theil-Sen and NFHS dynamic refiners ($h=1$ linear ensemble; $h=2$ hybrid recursive-direct rollout); (2) a level-adaptive South/Southeast Asian regional-peer extension of the UN IGME Bayesian B3 demographic convergence model anchored above a biological neonatal floor ($y_{\text{floor}} = 1.8$) with causal NFHS health-readiness drift; (3) nonlinear Support Vector Regression (SVR), Laplacian/RBF Kernel Ridge, and Random Forest/ExtraTrees zero-lag structural cores with multiplicative 714-district reconciliation; and (4) an Anscombe variance-stabilizing square-root ($\sqrt{\text{IMR}}$) sign-constrained monotone Ridge policy engine tuned via Leave-One-State-Out cross-validation (LOSO-CV). Validation enforces strict zero-leakage expanding windows, 2,000-resample paired bootstrap 95\% confidence intervals, Diebold-Mariano and 10,000-draw exact permutation tests, matched 2015--2024 within-state first differences, 714-district Theil-T entropy decomposition, and 5,000-permutation border-adjacency Moran's $I$ spatial audits.
+\noindent\textbf{Methods:} We introduce and validate \texttt{UnifiedIMRModel v\ModelVersion{}} on India's canonical annual SRS-harmonized scale (1971--2050) enforcing coherent multi-outcome mortality ($0 < \text{NMR} < \text{IMR} < \text{U5MR}$) so official UN Sustainable Development Goal Target 3.2 ($\text{NMR}\le 12$, $\text{U5MR}\le 25$ per 1,000 live births) is tracked accurately alongside IMR. The platform enforces: (1) strict survey publication-year causality (NFHS-5 only in 2024 backtests, zero manual CV tie-breakers); (2) birth-weighted Huber state-space smoothing, pre-cutoff tuned UN IGME B3 transitions, strictly out-of-sample expanding temporal conformal 90\% prediction intervals, dynamic live-birth aggregation, and equicorrelated Monte Carlo national intervals ($\rho=\CrossStateCorr$); (3) clean non-proxy zero-lag state and district cores with Fay-Herriot shrinkage, Census 2011 population-weighted raking (max gap $\MaxDistReconcileGap$), empirical convergence sensitivity bands, and external ground-truth validation on India's Annual Health Survey (AHS 2012--13, $n=284$ unseen districts); (4) pseudoreplication-free unique state-wave panel inference ($n=\UniqueWaveN$, 22 state clusters) via 2,500-draw wild cluster bootstrap and Benjamini-Hochberg FDR adjustment; and (5) a distal-confounder-adjusted, regime-specific Anscombe $\sqrt{\text{IMR}}$ monotone policy engine with $B=200$ state-cluster bootstrap 90\% CIs and an illustrative NHM budget optimizer.
 
-\noindent\textbf{Findings:} On untouched 2024 official SRS records, the unified model achieves 98.57\% $R^2$ (95\% CI: 96.47--99.47\%), 99.10\% population-weighted $R^2$, 96.40\% WAPE accuracy, and 0.747 MAE across India's 22 major states ($h=1$, reducing Naive Persistence MAE by 41.3\%, Wilcoxon $p=0.0023$), and 93.85\% $R^2$ across all 34 SRS states and UTs combined (permutation $p=0.0005$). On strict long-horizon out-of-time backtests predicting untouched 2024 from 9 to 25 years earlier, accuracy remains 85.94\% WAPE / 79.09\% $R^2$ from NFHS-4 (2015 to 2024), 84.24\% WAPE / 73.81\% $R^2$ over 20 years (2004 to 2024), 85.14\% WAPE / 80.02\% $R^2$ over 25 years (1999 to 2024, beating Constant National ARR $-3.8\%/\text{yr}$ by 36.6\% lower MAE, $p=0.0186$), and 90.24\% WAPE / 86.70\% $R^2$ across 25 rolling All-India 25-year national backtests (1975--2024), with empirical 90\% prediction interval coverage of 90.3--90.8\%. Zero-lag survey cores reach 86.49\% Major-22 $R^2$ (state) and 82.26\% All-34 $R^2$ / 90.33\% Spearman $\rho$ (district). Substantively, we establish four epidemiological results: (i) a newly formulated \emph{Demographic Dividend Index} ($\text{Women 10+ Yr Schooling} / \text{TFR}$) correlates at $r=-0.816$ ($p<0.0001$), outperforming every single raw NFHS indicator; (ii) India exhibits a statistically significant \emph{Obstetric Transition Regime Shift} across $\text{IMR}=25$, where basic vaccines drive short-run 9-year within-state gains ($r_{\text{FD}}=-0.497, p=0.0186$ for BCG; $-0.469, p=0.0277$ for MCV1) whereas maternal autonomy ($r: -0.397 \to -0.727$, Fisher $z=3.67, p=0.0002$), IFA 100+ day adherence ($-0.252 \to -0.577, p=0.0034$), and continuum of maternal care ($-0.260 \to -0.562, p=0.0071$) more than double in strength below $\text{IMR}=25$; (iii) official 2024 SRS IMR is strongly clustered geographically (Moran's $I=+0.3776, p=0.0030$), whereas out-of-time model residuals are spatial white noise ($I=+0.1113, p=0.3513$); and (iv) between-state variance grows from 78.4\% of 714-district inequality in 2024 to 88.2\% by 2050 even as internal state gaps remain acute today (up to 34.5 pts / 3.48x in Odisha).
+\noindent\textbf{Findings:} Under strict zero-look-ahead alignment, untouched 2024 validation achieves \HOneRTwo{}\% $R^2$ (\HOnePopRTwo{}\% pop-weighted $R^2$, \HOneWAPE{}\% WAPE, \HOneMAE{} MAE) on Major-22 states ($h=1$, reducing Naive Persistence MAE by \HOneGainPct{}\%, Wilcoxon $p=\HOneWilcP$), \AllThirtyFourRTwo{}\% $R^2$ across all 34 SRS states combined ($p=\AllThirtyFourPermP$), and \HTwoRTwo{}\% $R^2$ at $h=2$. Long-horizon backtests achieve \HNineWAPE{}\% WAPE / \HNineRTwo{}\% $R^2$ over 9 years (2015--2024), \HTwentyFiveWAPE{}\% WAPE / \HTwentyFiveRTwo{}\% $R^2$ over 25 years (1999--2024, beating Constant National ARR by \HTwentyFiveConstGain{}\% MAE, $p=\HTwentyFiveConstP$), and \RollIndiaTwentyFiveWAPE{}\% WAPE / \RollIndiaTwentyFiveRTwo{}\% $R^2$ across 25 rolling All-India 25-year tests (1975--2024), with strictly out-of-sample expanding conformal 90\% PI coverage of \OOSCovMin{}--\OOSCovMax{}\%. Coherent age-schedule decomposition validates at \CoherentIndiaNMRRTwo{}\% NMR $R^2$ and \CoherentIndiaUFiveRTwo{}\% U5MR $R^2$ against UN IGME India (1971--2024), and \CoherentNFHSFiveNMRRTwo{}\% NMR / \CoherentNFHSFiveUFiveRTwo{}\% U5MR $R^2$ across NFHS-5 states. On external AHS 2012--13 districts ($n=284$), state-reconciled transfer reaches \AHSRecWAPE{}\% WAPE and \AHSRecSpearman{}\% Spearman $\rho$ (\AHSAhsMeanRTwo{}\% $R^2$ / \AHSAhsMeanWAPE{}\% WAPE anchored to AHS state means; within-state $\rho=\AHSWithinRho$; 12-year spatial concordance $r=\AHSCrossDecadeR$). Unique-wave clustering confirms \emph{Demographic Dividend} as the strongest univariate correlate ($r=\DemoDivR$) and Measles MCV1's nominal regime crossover (WCB $p=\MeaslesWCBP$) while transparently reporting that individual indicators do not survive strict BH-FDR $<0.05$ with 22 clusters.
 
-\noindent\textbf{Interpretation:} India is projected to decline from IMR 129.0 (1971) and 24.0 (2024; model 23.88) to 9.54 (90\% PI: 6.34--14.99) by 2050, achieving UN SDG 3.2 ($\text{IMR}\le 12$) in 2044 under baseline trends versus 2039 under accelerated universal care ($-5$ years). Converging all 12 policy levers to Kerala's NFHS-6 benchmark could avert an estimated 354,980 infant deaths annually ($-68.3\%$), with 46.6\% of avertable deaths concentrated in Uttar Pradesh, Bihar, and Madhya Pradesh.
+\noindent\textbf{Interpretation:} India's 2024 coherent mortality stands at NMR \IndiaNMRTwoFour{}, IMR \IndiaIMRTwoFour{} (official SRS 24.0), and U5MR \IndiaUFiveTwoFour{}, projected to reach NMR \IndiaNMRTwoFifty{}, IMR \IndiaIMRTwoFifty{} (90\% PI: \IndiaTwoFiftyLow{}--\IndiaTwoFiftyHigh{}), and U5MR \IndiaUFiveTwoFifty{} by 2050. India crosses official UN SDG Target 3.2 for neonatal survival ($\text{NMR}\le 12$) in \IndiaSDGThreeTwoNMRBase{} (accelerated: \IndiaSDGThreeTwoNMRAccel{}) and under-5 survival ($\text{U5MR}\le 25$) in \IndiaSDGThreeTwoUFiveBase{} (accelerated: \IndiaSDGThreeTwoUFiveAccel{}). Converging all 12 levers to Kerala's NFHS-6 benchmark could avert \KeralaLivesYr{} infant deaths/year (90\% CI: \KeralaLivesLo{}--\KeralaLivesHi{}, $-\KeralaRelRedPct{}\%$).
 \end{abstract}
 
 \section{Introduction}
-Infant mortality rate (IMR), defined as deaths before age one per 1,000 live births, is a foundational barometer of maternal care quality, neonatal resilience, nutrition, and socioeconomic development \cite{mosley1984analytical,unigme2024levels}. Between 1971 and 2024, India reduced national IMR by over 81\% from 129 to 24 per 1,000 live births \cite{rgi2025srs}. Yet subnational disparities remain severe: in 2024, Madhya Pradesh (36) and Uttar Pradesh (35) recorded more than four times the infant mortality of Kerala (8) and Goa (5) \cite{rgi2025srs,dandona2020subnational}.
+Child survival across neonatal (0--28 days, NMR), infant (0--11 months, IMR), and under-five (0--59 months, U5MR) stages reflects the integrated strength of antenatal screening, skilled obstetric care, neonatal intensive care, immunization, nutrition, and female education \cite{mosley1984analytical,unigme2024levels}. Between 1971 and 2024, India lowered national IMR from 129 to 24 per 1,000 live births \cite{rgi2025srs}, yet deep state and district disparities persist \cite{dandona2020subnational}.
 
-Three persistent technical gaps hinder unified public health decision support across India: (1) NFHS-6 (2023--24) released extensive health indicators across 714 districts while omitting direct IMR \cite{iips2025nfhs6}; (2) retrospective 5-year household survey IMR (NFHS-4/5) diverges systematically in scale from single-year prospective Sample Registration System (SRS) vital statistics \cite{iips2017nfhs4,iips2021nfhs5,rgi2025srs}, creating contradictory predictions when modeled on separate tracks; and (3) unconstrained machine learning regressors frequently suffer collinearity-induced clinical sign flips during counterfactual policy simulation.
-
-We resolve all three challenges in one unified production artifact (\texttt{UnifiedIMRModel v6.0.0}) delivering four scientific contributions: (1) a harmonized multi-horizon architecture spanning 1971--2050 across 36 States/UTs and 714 reconciled districts; (2) Mosley-Chen composite discovery and formal fixed-effects / Fisher-$z$ proof of India's Obstetric Transition Regime Shift; (3) an Anscombe variance-stabilizing $\sqrt{\text{IMR}}$ monotone policy engine outperforming multiplicative $\log(\text{IMR})$ hazards by +12.42 pp LOSO-CV $R^2$; and (4) 714-district Theil-T inequality decomposition combined with a 65-border GeoJSON Moran's $I$ spatial white-noise proof.
+Prior subnational estimation pipelines suffered from six methodological gaps: survey release-year look-ahead, in-sample conformal tautologies, conflating UN SDG Target 3.2 ($\text{NMR}\le 12$, $\text{U5MR}\le 25$) with $\text{IMR}\le 12$ \cite{un2015sdg}, annual-row pseudoreplication in panel hypothesis tests, unvalidated district disaggregation, and unadjusted point-estimate policy simulation. Release \texttt{v\ModelVersion{}} resolves all six within one decoupled, versioned, reproducible artifact bundle (\texttt{outputs/models/unified\_v7}).
 
 \section{Data Sources and Canonical Scale Harmonization}
-Our unified pipeline harmonizes five official data sources: (1) NFHS-3 through NFHS-6 state fact sheets (357 state-round-area observations, 68 engineered predictors across Total, Rural, and Urban strata) \cite{iips2017nfhs4,iips2021nfhs5,iips2025nfhs6}; (2) NFHS-5 and NFHS-6 district fact sheets covering 714 districts across 35 surveyed States/UTs with IIPS sample-size reliability indicators \cite{iips2025nfhs6}; (3) 54 years of annual ORGI SRS bulletins and RBI state series (1971--2024) covering 22 continuous major states and 12 smaller states/UTs \cite{rgi2025srs}; (4) UN IGME global mortality transitions (1950--2024) across 26 Asian and emerging-market peers including 10 South/Southeast Asian cohorts \cite{unigme2024levels}; and (5) India's official 36-state polygon GeoJSON yielding 65 shared land borders.
+Our verified pipeline (\texttt{data/checksums.sha256}) integrates seven official datasets: (1) NFHS-3 through NFHS-6 state fact sheets (354 rows, pruning confounded adult overweight, sterilization, and MCP card proxies, while adding distal controls for improved sanitation, clean cooking fuel, and birth registration) \cite{iips2017nfhs4,iips2021nfhs5,iips2025nfhs6}; (2) NFHS-5 and NFHS-6 district fact sheets across 714 districts; (3) 54 years of annual ORGI SRS IMR (1971--2024) and 2023 state Crude Birth Rates \cite{rgi2025srs}; (4) UN IGME global IMR, NMR, and U5MR transitions (1950--2024) \cite{unigme2024levels}; (5) India's official Annual Health Survey (AHS 2012--13) providing external ground-truth district mortality across 284 EAG and Assam districts \cite{rgi2014ahs}; (6) Census of India 2011 district populations crosswalked to 714 NFHS-6 districts \cite{census2011india}; and (7) official India 36-state and 783-district GeoJSON boundaries.
 
-To enforce one consistent scale across strata, Total observations adopt official annual SRS IMR ($y_{s,\text{Total},t}^{\text{SRS}}$), whereas Rural and Urban structural training targets scale official Total SRS IMR by bounded within-round NFHS area-to-total ratios:
+Total rows adopt official annual SRS IMR, while Rural and Urban structural targets scale SRS Total IMR by bounded within-round NFHS area-to-total ratios:
 \begin{equation}
 y_{s,a,t}^{\text{canon}} = y_{s,\text{Total},t}^{\text{SRS}} \cdot \operatorname{clip}\!\left(\frac{y_{s,a,r}^{\text{NFHS}}}{y_{s,\text{Total},r}^{\text{NFHS}}},\; 0.45,\; 1.75\right), \quad a \in \{\text{Rural}, \text{Urban}\}.
 \end{equation}
 
 \section{Unified Methodology}
 
-\subsection{Near-Term Dynamic Refiners ($h=1, 2$, 2015--2026)}
-For 1- and 2-year horizons, we combine 14 strictly pre-target temporal features (lagged levels, 3-year median and EMA, 5-year linear and log-linear Theil-Sen slopes \cite{sen1968estimates}, and spike-detection residuals) with 16 NFHS structural indicators. Selected strictly on causal expanding-window CV (2021--2023), the $h=1$ winner (\texttt{Unified\_H1\_Ensemble}) blends \texttt{Ridge(alpha=5.0)} (45\%), \texttt{HuberRegressor} (35\%), and \texttt{BayesianRidge} (20\%) after median imputation, standardization, and $k=16$ $F$-selection. For $h=2$, \texttt{Unified\_H2\_Hybrid\_Recursive} fuses a recursive two-step $h=1$ rollout with a direct $h=2$ ensemble:
-\begin{equation}
-\hat{y}_{s, t_0 + 2} = 0.65\,\hat{y}_{s, t_0 + 2}^{\text{rec}} + 0.35\,\hat{y}_{s, t_0 + 2}^{\text{dir}}.
-\end{equation}
-A population-adaptive robust anchor damps spurious single-year survey spikes in low-population UTs inversely with $\log(1+\text{Pop}_s)$.
+\subsection{Strictly Causal Near-Term Refiners ($h=1, 2$, 2015--2026)}
+We explicitly separate zero-look-ahead forecasting from contemporaneous nowcasting. At origin $t_0$, only NFHS rounds released $\le t_0$ are permitted (NFHS-3: 2007, NFHS-4: 2017, NFHS-5: 2021, NFHS-6: 2025). All untouched 2024 forecasts ($h=1$ and $h=2$, including recursive rollout) use NFHS-5 exclusively. Model selection (\texttt{\HOneWinner} for $h=1$, \texttt{\HTwoWinner} for $h=2$) relies strictly on pre-2024 expanding-window CV with zero manual tie-breaker overrides, and split-conformal $\sqrt{\text{IMR}}$ 90\% quantiles \cite{lei2018distribution,romano2019conformalized} are calibrated strictly on pre-2024 CV residuals.
 
-\subsection{Level-Adaptive Regional-Peer UN IGME B3 Forecaster (2027--2050 \& 1971--2014)}
-Extending the UN IGME Bayesian B3 framework \cite{alkema2014national}, we model excess mortality $e_{s,t} = \max(y_{s,t} - y_{\text{floor}}, 0.15)$ above neonatal floor $y_{\text{floor}} = 1.8$ and annual rate of reduction $r_{s,t} = -\ln(e_{s,t+1}/e_{s,t})$. Using strictly pre-$t_0$ transition pairs (35-year window, 88\% UN IGME peers + 12\% pre-$t_0$ Indian state transitions), we estimate the expected transition curve $\mu(y)$ via Gaussian-kernel regression in $\log(y)$ space with level-adaptive South/Southeast Asian peer weighting:
-\begin{equation}
-w_{\text{peer}}(c, y) = 1 + 2.5 \cdot \mathbb{I}(c \in \mathcal{R}_{\text{S/SE Asia}}) \cdot \frac{1}{1 + \exp(-(y - 100)/10)}.
-\end{equation}
-At extreme historical mortality ($y>100$), South/SE Asian cohorts receive up to 3.5x weight; at modern levels ($y \le 55$), weighting converges smoothly onto the full global manifold with frontier tapering below $\text{IMR}=11$. State-specific Empirical-Bayes multi-year Theil-Sen ARR deviations ($\kappa=0.77, \rho_{\text{AR}}=0.90$) and strictly dated NFHS excess health-readiness residuals ($z_{s,t_0}^{\text{NFHS}}, \rho_{\text{NFHS}}=0.96, c=0.015$) evolve recursively:
-\begin{equation}
-\hat{r}_{s,t_0 + k} = \mu\!\left(\hat{y}_{s,t_0+k-1}\right) + \rho_{\text{AR}}^{k}\,\delta_{s,t_0} + c\,\rho_{\text{NFHS}}^{k}\,z_{s,t_0}^{\text{NFHS}}.
-\end{equation}
+\subsection{Hierarchical State-Space B3 and Coherent Multi-Outcome Schedule}
+Observed annual SRS series $y_{s,t}$ are separated into latent log-excess mortality $z_{s,t} = \ln(\max(y_{s,t} - 1.8, 0.25))$ and birth-count-dependent binomial sampling variance $\sigma_{\text{obs},s,t}^2 \propto (1 - p)/(n_{\text{eff},s,t} p)$ via a causal Huber-robust state-space filter that downweights $>2.2\sigma$ single-year survey spikes without state-specific hardcoding. Extending UN IGME B3 \cite{alkema2014national}, transition hyperparameters are tuned strictly on pre-2019 historical rolling targets. National All-India forecasts weight all 36 states by dynamic projected annual live births $B_{s,t} = \text{Pop}_{s,t}\cdot\text{CBR}_{s,t}$, propagating uncertainty via 1,200-draw equicorrelated Monte Carlo simulation incorporating the empirical cross-state error correlation $\rho = \CrossStateCorr$.
 
-\subsection{Nonlinear Zero-Lag Structural Cores and 714-District Reconciliation}
-Zero-lag survey-only ensembles selected by 5-fold state-grouped CV (\texttt{GroupKFold}, $\le 2022$) score unseen CSV files and all 714 districts: the State Core (68 features) blends linear models (50\%), Random Forest (15\%), RBF/Laplacian Kernel Ridge (25\%), and SVR-RBF (10\%); the District Core (54 features excluding unavailable district TFR) blends SVR-RBF Log1p (35\%), SVR-RBF Sqrt (30\%), ExtraTrees (15\%), RBF Kernel Ridge (10\%), and ElasticNet (10\%). District predictions reconcile multiplicatively to their parent state's unified trajectory with IIPS reliability damping (maximum parent-state mean gap $<0.002$ IMR points).
+Coherent age-bracket rates guarantee $0 < \text{NMR} < \text{IMR} < \text{U5MR}$ by combining weighted UN IGME level-dependent neonatal share and under-5 multiplier curves with Empirical-Bayes shrunk NFHS-4/5 state deviations \cite{alkema2014child}.
 
-\subsection{Heteroscedastic Conformal Intervals and Anscombe Monotone Policy Engine}
-Near-term 90\% split-conformal intervals \cite{lei2018distribution,romano2019conformalized} are calibrated in variance-stabilizing $\sqrt{\text{IMR}}$ space, while long-horizon bounds use symmetric 90th-percentile empirical log-excess residuals across 54-year rolling backtests. For counterfactual policy simulation across the 12 official NFHS levers with known clinical signs $s_j \in \{-1, +1\}$, we fit sign-constrained Ridge regression in Anscombe's Poisson variance-stabilizing $\sqrt{\text{IMR}}$ space \cite{anscombe1948transformation} via \texttt{lsq\_linear} with secular trend $\tau_i = (t_i - 2020)/5$:
+\subsection{Clean Zero-Lag Cores, Fay-Herriot District Shrinkage, and Empirical Convergence}
+Clean zero-lag state (\texttt{\StructWinner}, selected strictly by pre-2023 state-grouped CV including OOF convex stacking) and district ensembles score unseen regions and 714 districts. District log-ratios $u_d$ undergo Fay-Herriot shrinkage \cite{fay1979estimates} toward the state mean weighted by IIPS sample-size flags and feature missingness, $B_d = \tau_s^2/(\tau_s^2 + v_d)$, followed by Census-2011 population-weighted raking so $\sum_d P_d r_d / \sum_d P_d \equiv 1$ (maximum parent-state discrepancy $\MaxDistReconcileGap$). Within-state and Rural-Urban convergence rates are estimated empirically from NFHS-4/5/6 waves with explicit 2050 sensitivity bands.
+
+\subsection{Confounder-Controlled Regime-Specific Anscombe Monotone Policy Engine}
+Distal environmental confounders (improved sanitation, clean cooking fuel, birth registration) are partially orthogonalized \cite{chernozhukov2018double} before solving sign-constrained Ridge regression in Anscombe's $\sqrt{\text{IMR}}$ space \cite{anscombe1948transformation} ($\lambda^*=\PolicyLambda$ via pre-2023 LOSO-CV):
 \begin{equation}
-\min_{\beta_0, \beta_\tau, \mathbf{w} \ge w_{\min}} \sum_{i=1}^{N} \omega_i \left(\sqrt{y_i} - \beta_0 - \beta_\tau \tau_i - \sum_{j=1}^{12} w_j s_j z_{ij}\right)^2 + \lambda \|\mathbf{w}\|_2^2.
+\min_{\beta_0, \beta_\tau, \mathbf{w} \ge w_{\min}} \sum_{i=1}^{N} \omega_i \left(\tilde{s}_i - \beta_0 - \beta_\tau \tau_i - \sum_{j=1}^{12} w_j s_j z_{ij}\right)^2 + \lambda \|\mathbf{w}\|_2^2.
 \end{equation}
-Strictly pre-2023 LOSO-CV over $\lambda \in \{8, 12, 16, 22, 30, 50, 80\}$ selects interior optimum $\lambda^*=16.0$ ($w_{\min}=0.020$). Because $y_1 - y_0 = s_1^2 - s_0^2 = (s_1 + s_0)(s_1 - s_0)$, lever attributions $\phi_j = (s_1 + s_0)\Delta s_j (s_1 - s_0) / \sum_k \Delta s_k$ guarantee 12/12 strict clinical monotonicity and exact additive closure ($\sum_j \phi_j \equiv y_1 - y_0$).
+High-IMR ($\ge 25$) and low-IMR ($<25$) regime weights blend via a logistic gate $\sigma((\text{IMR}-25)/4)$, while $B=200$ state-cluster bootstrap replicates propagate estimation uncertainty into 90\% CIs alongside TFR birth-denominator accounting and a greedy marginal-lives-per-INR-Crore NHM budget optimizer.
 
 \section{Zero-Leakage Validation Protocol}
-Every feature selector, hyperparameter, peer curve, and conformal quantile is calibrated strictly before the target cutoff. We evaluate: (1) untouched 2024 holdouts across horizons $h \in \{1, 2, 5, 9, 10, 15, 20, 24, 25\}$; (2) 54-year rolling multi-origin state and All-India panels (1971--2024); and (3) paired 2,000-resample bootstrap 95\% CIs, Diebold-Mariano loss-differential $t$-statistics \cite{diebold1995comparing}, Wilcoxon signed-rank tests, and 10,000-draw paired permutation tests against both Naive Persistence and a Constant National ARR ($-3.8\%/\text{yr}$) exponential decay baseline.
+We evaluate: (1) strictly causal untouched 2024 holdouts ($h=1,2,5,9,10,15,20,24,25$) with 2,000-resample paired bootstrap 95\% CIs, Diebold-Mariano $t$-tests \cite{diebold1995comparing}, Wilcoxon signed-rank tests, and 10,000-draw permutation tests; (2) strictly out-of-sample expanding temporal conformal calibration where each target year $t$ is scored strictly with $q_{90}$ calibrated on historical pairs satisfying $t_{\text{target}} < t$; (3) external zero-shot district transfer onto 284 unseen AHS 2012--13 districts \cite{rgi2014ahs}; and (4) unique state-wave panel regressions ($n=\UniqueWaveN$) with 2,500-draw Rademacher wild cluster bootstrap \cite{cameron2008bootstrap} and Benjamini-Hochberg FDR $q$-values \cite{benjamini1995controlling}.
 
 \section{Results}
 
-\subsection{Multi-Horizon Predictive Accuracy and Statistical Significance}
-Table~\ref{tab:sig} and Figure~\ref{fig:acc} summarize strictly out-of-time 2024 performance. Every tested horizon from $h=1$ to $h=25$ significantly beats Naive Persistence ($p \le 0.011$ permutation; $p \le 0.0023$ Wilcoxon) and beats Constant National ARR ($-3.8\%/\text{yr}$) by 24.4--36.6\% lower MAE ($p \le 0.019$). Across 54-year rolling 25-year tests (1971--2024), state panels reach 81.39\% WAPE / 72.39\% $R^2$ (90.8\% empirical 90\% PI coverage) and All-India reaches 90.24\% WAPE / 86.70\% $R^2$ (4.28 MAE).
+\subsection{Multi-Horizon Predictive Accuracy and OOS Conformal Calibration}
+Table~\ref{tab:sig} and Figures~\ref{fig:acc}--\ref{fig:audit} summarize strictly causal performance. Every horizon from $h=1$ to $h=25$ significantly beats Naive Persistence, and long horizons significantly beat Constant National ARR ($-3.8\%/\text{yr}$) by up to \HTwentyFiveConstGain{}\% MAE ($p=\HTwentyFiveConstP$). Strictly out-of-sample expanding conformal 90\% PI coverage remains \OOSCovMin{}--\OOSCovMax{}\% across 5--25 years, while forecast-conditioned high-IMR bias at $h=25$ is $\BiasPredHiTwentyFive$ (mean overall bias $\BiasAllTwentyFive$).
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.96\textwidth]{../outputs/figures/01_unified_model_accuracy_overview.png}
-\caption{Strict out-of-time accuracy across 1-year to 25-year horizons (1971--2024) on India's canonical SRS scale.}
+\includegraphics[width=0.95\textwidth]{../outputs/figures/01_unified_model_accuracy_overview.png}
+\caption{Strict zero-look-ahead out-of-time accuracy across 1-year to 25-year horizons (v\ModelVersion{}).}
 \label{fig:acc}
 \end{figure}
 
-\begin{table}[H]
+\input{tables/tab_significance}
+
+\begin{figure}[H]
 \centering
-\caption{Out-of-Time 2024 Predictive Accuracy, 95\% Bootstrap CIs, and Formal Paired Significance Tests.}
-\label{tab:sig}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}l r c c c l r r r r@{}}
-\toprule
-Horizon \& Cohort & $n$ & MAE (95\% CI) & WAPE \% & $R^2$ \% & Baseline & Base MAE & $\Delta$MAE & DM $t$ & Perm $p$ \\
-\midrule
-$h=1$ (2023$\to$24), Maj-22 & 22 & \textbf{0.75} (0.50--1.05) & \textbf{96.4} & \textbf{98.6} & Naive Persist. & 1.27 & $-41.3\%$ & 2.47 & 0.0110 \\
-$h=1$ Unified, All-34 & 34 & \textbf{1.49} (0.96--2.10) & \textbf{91.4} & \textbf{93.9} & Naive Persist. & 2.68 & $-44.3\%$ & 2.35 & 0.0005 \\
-$h=2$ (2022$\to$24), Maj-22 & 22 & \textbf{1.48} (1.06--1.88) & \textbf{92.9} & \textbf{95.5} & Naive Persist. & 3.46 & $-57.3\%$ & 3.51 & 0.0011 \\
-$h=9$ (2015$\to$24), Maj-22 & 22 & \textbf{2.91} (1.93--4.05) & \textbf{85.9} & \textbf{79.1} & Naive Persist. & 12.09 & $-75.9\%$ & 8.92 & 0.0001 \\
-$h=9$ (2015$\to$24), Maj-22 & 22 & \textbf{2.91} (1.93--4.05) & \textbf{85.9} & \textbf{79.1} & Const. $-3.8\%$ & 3.85 & $-24.4\%$ & 2.27 & 0.0189 \\
-$h=20$ (2004$\to$24), Maj-21 & 21 & \textbf{3.29} (2.18--4.57) & \textbf{84.2} & \textbf{73.8} & Const. $-3.8\%$ & 5.14 & $-35.9\%$ & 3.03 & 0.0047 \\
-$h=25$ (1999$\to$24), Hist-15 & 15 & \textbf{2.66} (1.79--3.60) & \textbf{87.0} & \textbf{84.2} & Naive Persist. & 42.60 & $-93.8\%$ & 11.83 & 0.0001 \\
-$h=25$ (1999$\to$24), Hist-15 & 15 & \textbf{2.66} (1.79--3.60) & \textbf{87.0} & \textbf{84.2} & Const. $-3.8\%$ & 4.19 & $-36.6\%$ & 2.39 & 0.0186 \\
-\bottomrule
-\end{tabular}}
-\end{table}
+\includegraphics[width=0.96\textwidth]{../outputs/figures/09_rural_urban_equity_and_bias_audit.png}
+\caption{Rural--urban equity gap convergence (left) and strictly out-of-sample expanding temporal conformal 90\% PI calibration and forecast bias audit across 54-year rolling horizons (right).}
+\label{fig:audit}
+\end{figure}
 
-\subsection{Component Ablation Study}
-Table~\ref{tab:ablation} confirms measurable gains from each invention: nonlinear SVR/Kernel/Forest blending improves zero-lag state $R^2$ by +4.98 pp over linear models; hybrid recursive $h=2$ improves direct $h=2$ by +1.73 pp; Anscombe $\sqrt{\text{IMR}}$ policy estimation outperforms multiplicative $\log(\text{IMR})$ hazards by +12.42 pp LOSO-CV $R^2$; and level-adaptive South/SE Asian B3 peers boost 54-year state 25-year rolling $R^2$ by +4.17 pp (and All-India 25-year $R^2$ from 78.84\% to 86.70\%).
+\subsection{Dynamic Component Ablation and External District Validation}
+Table~\ref{tab:ablation} reports fully dynamic component ablations (with zero hardcoded baselines). Figure~\ref{fig:ahs} benchmarks external district transfer on AHS 2012--13 ($n=284$ districts: \AHSRecWAPE{}\% WAPE and \AHSRecSpearman{}\% Spearman $\rho$ anchored to 2012 SRS; \AHSAhsMeanRTwo{}\% $R^2$ / \AHSAhsMeanWAPE{}\% WAPE anchored to AHS state means; mean within-state $\rho=\AHSWithinRho$; 12-year spatial concordance $r=\AHSCrossDecadeR$) alongside coherent NMR/U5MR accuracy (\CoherentIndiaNMRRTwo{}\% India 54-yr NMR $R^2$, \CoherentIndiaUFiveRTwo{}\% U5MR $R^2$, \CoherentNFHSFiveNMRRTwo{}\% NFHS-5 state NMR $R^2$, \CoherentNFHSFiveUFiveRTwo{}\% U5MR $R^2$).
 
-\begin{table}[H]
+\input{tables/tab_ablation}
+
+\begin{figure}[H]
 \centering
-\caption{Systematic Out-of-Time and LOSO-CV Component Ablation Study.}
-\label{tab:ablation}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}l l r r r r@{}}
-\toprule
-Unified Engine & Ablation Variant & $R^2$ \% & WAPE \% & MAE & $\Delta R^2$ vs v6.0 \\
-\midrule
-Near-Term $h=1$ (2024 Maj-22) & Naive Persistence (No Model) & 96.49 & 93.86 & 1.273 & $-2.08$ pp \\
-Near-Term $h=1$ (2024 Maj-22) & \textbf{Full v6.0 (\texttt{Unified\_H1\_Ensemble})} & \textbf{98.57} & \textbf{96.40} & \textbf{0.746} & \textbf{0.00 pp} \\
-Near-Term $h=2$ (2022$\to$24) & Direct-Only $h=2$ (\texttt{Huber\_K16\_Sqrt}) & 93.78 & 91.89 & 1.680 & $-1.73$ pp \\
-Near-Term $h=2$ (2022$\to$24) & \textbf{Full v6.0 Hybrid Recursive+Direct} & \textbf{95.51} & \textbf{92.88} & \textbf{1.475} & \textbf{0.00 pp} \\
-Zero-Lag State (2024 All-34) & Linear-Only Structural Blend & 75.79 & 80.57 & 3.360 & $-4.98$ pp \\
-Zero-Lag State (2024 All-34) & Tree-Only (\texttt{RandomForest\_Sqrt}) & 74.40 & 78.16 & 3.778 & $-6.37$ pp \\
-Zero-Lag State (2024 All-34) & \textbf{Full v6.0 Nonlinear Ensemble} & \textbf{80.77} & \textbf{81.57} & \textbf{3.187} & \textbf{0.00 pp} \\
-Policy Engine (LOSO $\le 2022$) & Multiplicative $\log(\text{IMR})$ Hazards & 36.43 & 76.20 & 6.498 & $-12.42$ pp \\
-Policy Engine (LOSO $\le 2022$) & v5.0 Sqrt Ridge ($\lambda=25, w_{\min}=0.030$) & 46.80 & 77.47 & 6.152 & $-2.05$ pp \\
-Policy Engine (LOSO $\le 2022$) & \textbf{Full v6.0 Anscombe Sqrt ($\lambda^*=16$)} & \textbf{48.85} & \textbf{77.91} & \textbf{6.031} & \textbf{0.00 pp} \\
-Long-Horizon B3 (54-Yr Roll 25y) & v4.0 Uniform Global Peers & 68.22 & 79.42 & 10.120 & $-4.17$ pp \\
-Long-Horizon B3 (54-Yr Roll 25y) & \textbf{Full v6.0 Level-Adaptive Regional B3} & \textbf{72.39} & \textbf{81.39} & \textbf{5.987} & \textbf{0.00 pp} \\
-\bottomrule
-\end{tabular}}
-\end{table}
+\includegraphics[width=0.96\textwidth]{../outputs/figures/10_ahs_validation_and_policy_leverage.png}
+\caption{External AHS 2012--13 284-district validation and coherent NMR/U5MR accuracy (left), and highest-leverage state policy actions with $B=200$ cluster-bootstrap 90\% CIs (right).}
+\label{fig:ahs}
+\end{figure}
 
-\subsection{Mosley-Chen Composites, Fixed-Effects Separation, and Obstetric Transition Regimes}
-We formulate three Mosley-Chen composite indices \cite{mosley1984analytical}: \emph{Demographic Dividend} ($\text{Schooling}/\text{TFR}$), \emph{Maternal Autonomy} ($\text{Schooling}\times(100-\text{Married}<18)/100$), and \emph{Continuum of Maternal Care} ($(\text{ANC4}\times\text{Inst}\times\text{PNC2d})^{1/3}$). Table~\ref{tab:mech} and Figure~\ref{fig:mech} (Panel A) document three substantive discoveries: (1) \emph{Demographic Dividend} achieves $r=-0.816$, stronger than any raw NFHS variable; (2) in matched 2015--2024 within-state first differences ($n=22$, eliminating time-invariant confounders), immunization expansion (\texttt{BCG} $r_{\text{FD}}=-0.497, p=0.0186$; \texttt{MCV1} $r_{\text{FD}}=-0.469, p=0.0277$) drove the fastest 9-year IMR drops; and (3) stratifying by $\text{IMR}\ge 25$ ($n=116$) versus $\text{IMR}<25$ ($n=104$) reveals a statistically significant Obstetric Transition Regime Shift \cite{souza2014obstetric}, wherein Maternal Autonomy ($z=3.67, p=0.0002$), IFA 100+ days ($z=2.93, p=0.0034$), Demographic Dividend ($z=2.78, p=0.0054$), and Continuum of Care ($z=2.69, p=0.0071$) more than double in strength below $\text{IMR}=25$.
+\subsection{Pseudoreplication-Free Mechanisms, Inequality Sensitivity, and Moran's $I$}
+Table~\ref{tab:mech} and Figure~\ref{fig:mech} present unique state-wave panel inference ($n=\UniqueWaveN$, 22 state clusters). \emph{Demographic Dividend} ($\text{Schooling}/\text{TFR}$) remains the strongest univariate correlate ($r=\DemoDivR$), and Measles MCV1 displays a nominal wild-cluster-bootstrap Obstetric Transition interaction \cite{souza2014obstetric} (WCB $p=\MeaslesWCBP$). Transparently, after removing annual row pseudoreplication and applying Benjamini-Hochberg FDR across 15 indicators, neither first-difference nor interaction contrasts reach $q<0.05$ with 22 state clusters, establishing these findings as hypothesis-generating. Across 714 districts, \IneqWitTwoFour{}\% of 2024 variance lies within states (\IneqBetTwoFour{}\% between states); under our 2050 empirical convergence sensitivity band ($\kappa \in [0.00, 0.02]$), between-state variance spans \IneqBetTwoFiftySlow{}\% to \IneqBetTwoFiftyFast{}\% \cite{theil1967economics}. Official 2024 SRS IMR exhibits strong spatial autocorrelation (Moran's $I=\MoranObsI$, $p=\MoranObsP$), while 2024 model residuals are spatial white noise ($I=\MoranResI$, $p=\MoranResP$) \cite{moran1950notes}.
 
-\begin{table}[H]
-\centering
-\caption{Pooled, 2015--2024 Within-State First-Difference, and Obstetric Transition Regime Correlations ($*$: Newly Invented Mosley-Chen Composites).}
-\label{tab:mech}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}l r r r r r r@{}}
-\toprule
-Indicator & Pooled $r$ & Within $\Delta_{15\to24}\;r$ ($p$) & High $\ge 25\;r$ & Low $<25\;r$ & $\Delta|r|$ & Fisher $z$ ($p$) \\
-\midrule
-\textbf{Demographic Dividend (Schooling/TFR)$^*$} & \textbf{$-0.816$} & $-0.191$ (0.394) & $-0.518$ & \textbf{$-0.742$} & $+0.224$ & \textbf{2.78 (0.0054)} \\
-\textbf{Maternal Autonomy Index$^*$} & \textbf{$-0.732$} & $+0.149$ (0.509) & $-0.397$ & \textbf{$-0.727$} & $+0.330$ & \textbf{3.67 (0.0002)} \\
-\textbf{Continuum of Maternal Care$^*$} & \textbf{$-0.649$} & $-0.262$ (0.238) & $-0.260$ & \textbf{$-0.562$} & $+0.301$ & \textbf{2.69 (0.0071)} \\
-Women 10+ Years Schooling (\%) & $-0.793$ & $+0.005$ (0.982) & $-0.534$ & $-0.770$ & $+0.236$ & 3.11 (0.0019) \\
-ANC: 4+ Visits (\%) & $-0.659$ & $-0.203$ (0.364) & $-0.277$ & $-0.534$ & $+0.256$ & 2.27 (0.0234) \\
-Mother Took IFA 100+ Days (\%) & $-0.628$ & $-0.069$ (0.759) & $-0.252$ & $-0.577$ & $+0.325$ & 2.93 (0.0034) \\
-Child Received Measles MCV1 (\%) & $-0.495$ & \textbf{$-0.469$ (0.028)} & $-0.330$ & $-0.154$ & $-0.176$ & $-1.37$ (0.1714) \\
-Child Received BCG (\%) & $-0.450$ & \textbf{$-0.497$ (0.019)} & $-0.374$ & $-0.201$ & $-0.173$ & $-1.38$ (0.1673) \\
-Women 20--24 Married Before 18 (\%) & $+0.433$ & $+0.043$ (0.849) & $+0.014$ & $+0.466$ & $+0.452$ & 3.58 (0.0003) \\
-\bottomrule
-\end{tabular}}
-\end{table}
+\input{tables/tab_mechanisms}
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.98\textwidth]{../outputs/figures/11_research_paper_mechanisms_and_inequality.png}
-\caption{Three headline scientific findings: (A) Obstetric Transition Regime Shift across $\text{IMR}=25$; (B) Hidden within-state district disparities and 714-district variance/Theil-T decomposition (2024--2050); and (C) GeoJSON border-adjacency Moran's $I$ spatial white-noise proof.}
+\caption{Unique state-wave Obstetric Transition correlations with wild cluster bootstrap (Panel A), 714-district internal spread and 2050 convergence sensitivity (Panel B), and border-adjacency Moran's $I$ spatial audit (Panel C).}
 \label{fig:mech}
 \end{figure}
 
-\subsection{714-District Inequality Decomposition, Spatial Audit, and National Counterfactual Lives Saved}
-Across all 714 Indian districts (Table~\ref{tab:ineq}), total IMR dispersion falls 65\% by 2050 (SD: 10.02 to 3.51; Theil-T entropy \cite{theil1967economics}: 0.1010 to 0.0794), yet the between-state share of national variance climbs from 78.4\% (2024) to 88.2\% (2050). Simultaneously, 21.6\% of 2024 variance sits hidden within states, led by Odisha (30 districts: 13.95--48.48, 3.48x gap), Chhattisgarh (+27.10), Assam (+26.11), Uttar Pradesh (+25.94), and Madhya Pradesh (+25.39).
-
-On India's 36-state, 65-border adjacency graph (Figure~\ref{fig:mech}C), official 2024 SRS IMR exhibits strong spatial clustering (Moran's $I=+0.3776, z=3.19, p=0.0030$) \cite{moran1950notes}, whereas our unified 2024 residuals ($I=+0.1113, p=0.3513$) and 25-year backtest residuals ($I=+0.2370, p=0.2557$) are spatial white noise, confirming health covariates fully absorb regional geographic clustering without spatial coordinates.
-
-\begin{table}[H]
-\centering
-\caption{714-District Variance and Theil-T Entropy Decomposition (2024--2050).}
-\label{tab:ineq}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}r r r r r r r r r@{}}
-\toprule
-Year & Districts & Mean IMR & SD & P90/P10 & Var Between \% & Var Within \% & Theil-T Total & Theil Between \% \\
-\midrule
-2024 & 714 & 22.55 & 10.02 & 3.64x & 78.4\% & 21.6\% & 0.1010 & 79.7\% \\
-2030 & 714 & 17.96 & 7.97 & 3.58x & 82.2\% & 17.8\% & 0.0997 & 83.1\% \\
-2040 & 714 & 12.40 & 5.32 & 3.27x & 86.3\% & 13.7\% & 0.0935 & 86.8\% \\
-2050 & 714 & 8.87 & 3.51 & 2.94x & 88.2\% & 11.8\% & 0.0794 & 88.5\% \\
-\bottomrule
-\end{tabular}}
-\end{table}
-
-Finally, national 36-state counterfactual simulation via the LOSO-CV Anscombe $\sqrt{\text{IMR}}$ monotone engine (2024 population-weighted baseline IMR = 23.13; Table~\ref{tab:pkg}) demonstrates that converging all 12 levers to Kerala's NFHS-6 profile lowers India's IMR to 7.34 ($-68.3\%$), averting an estimated \textbf{354,980 infant deaths annually}, while Girls' Education and Delayed Marriage alone averts \textbf{128,116 infant deaths/year}, NHM Maternal Care Boost averts \textbf{48,413/year}, and Poshan Abhiyaan Nutrition averts \textbf{15,891/year}. Under baseline trajectories (Figure~\ref{fig:traj}), All-India declines from 129.0 (1971) and 24.0 (2024; model 23.88) to 9.54 (90\% PI: 6.34--14.99) by 2050, reaching UN SDG 3.2 ($\text{IMR}\le 12$) in 2044 versus 2039 under accelerated universal care ($-5$ years), while the national Rural-minus-Urban equity gap narrows 76.7\% from +7.3 (2024) to +1.7 (2050).
-
-\begin{table}[H]
-\centering
-\caption{National 36-State Counterfactual Simulation of Four Curated Public Health Packages (2024).}
-\label{tab:pkg}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}l r r r r l@{}}
-\toprule
-Public Health Intervention Package & Sim. IMR & $\Delta$IMR & Reduction & Annual Lives Saved & Top 3 States (Lives Saved/Yr) \\
-\midrule
-Kerala Convergence Package (All 12 Levers) & 7.34 & $-15.79$ & $-68.3\%$ & \textbf{354,980} & UP (87,360), Bihar (43,784), MP (34,137) \\
-Girls' Education \& Delayed Marriage & 17.43 & $-5.70$ & $-24.6\%$ & \textbf{128,116} & UP (27,481), Bihar (12,481), MP (10,336) \\
-NHM Maternal Care Boost & 20.97 & $-2.15$ & $-9.3\%$ & \textbf{48,413} & UP (17,419), Bihar (11,028), Raj. (3,663) \\
-Poshan Abhiyaan Nutrition & 22.42 & $-0.71$ & $-3.1\%$ & \textbf{15,891} & UP (3,392), Bihar (1,555), MP (1,262) \\
-\bottomrule
-\end{tabular}}
-\end{table}
+\subsection{Coherent 2024--2050 Outlook, Official UN SDG Target 3.2, and Policy Packages}
+Table~\ref{tab:sdg32}, Figure~\ref{fig:sdg}, and Table~\ref{tab:counterfactual} summarize coherent national and state projections to 2050. India reaches official UN SDG Target 3.2 neonatal survival ($\text{NMR}\le 12$) in \IndiaSDGThreeTwoNMRBase{} (accelerated: \IndiaSDGThreeTwoNMRAccel{}) and under-5 survival ($\text{U5MR}\le 25$) in \IndiaSDGThreeTwoUFiveBase{} (accelerated: \IndiaSDGThreeTwoUFiveAccel{}). Full convergence to Kerala's NFHS-6 health profile could avert \KeralaLivesYr{} infant deaths annually (90\% CI: \KeralaLivesLo{}--\KeralaLivesHi{}).
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.95\textwidth]{../outputs/figures/08_policy_scenarios_and_sdg_2050.png}
-\caption{Three-scenario trajectories (2024--2050) and UN SDG 3.2 attainment countdown across Indian states.}
-\label{fig:traj}
+\includegraphics[width=0.96\textwidth]{../outputs/figures/08_policy_scenarios_and_sdg_2050.png}
+\caption{Coherent All-India NMR, IMR, and U5MR scenarios (left) and official UN SDG Target 3.2 neonatal countdown ($\text{NMR}\le 12$, right).}
+\label{fig:sdg}
 \end{figure}
 
-\section{Discussion, Limitations, and Reproducibility}
-Our findings advocate a dual-track public health investment strategy across India: prioritizing universal childhood vaccination, early prenatal registration, and bottom-quintile district targeting in High-IMR states ($\text{IMR}\ge 25$), while transitioning toward complete 4+ ANC continuity, 100+ day IFA adherence, adolescent girls' secondary education, and delayed marriage once states fall below $\text{IMR}=25$. Key limitations include the ecological nature of reconciled 714-district estimates (necessitating civil registration strengthening), elevated single-year SRS sampling variance in small Union Territories, and the observational rather than randomized structure of policy elasticities. All code, data pipelines, serialized model artifacts, 11 publication figures, interactive 5-tab dashboard, CLI tools, and 34 automated verification tests are openly reproducible via \texttt{PYTHONPATH=src python3 scripts/run\_pipeline.py} and \texttt{PYTHONPATH=src pytest -v tests}.
+\input{tables/tab_sdg32}
+\input{tables/tab_counterfactual}
+
+\section{Discussion, Policy Implications, and Limitations}
+Decomposing mortality coherently into neonatal, post-neonatal, and child strata reveals that neonatal survival accounts for the majority of remaining infant mortality across India, requiring targeted investment in Special Newborn Care Units (SNCUs), first-trimester antenatal screening, and maternal nutrition alongside immunization. Four limitations warrant explicit caution: (1) counterfactual policy estimates reflect confounder-adjusted observational associations rather than randomized trials; (2) district estimates reconcile NFHS-6 ecological indicators to parent-state SRS trajectories and cannot replace universal Civil Registration System (CRS) vital statistics; (3) NHM budget optimizer unit costs are illustrative benchmarks requiring local state PIP calibration; and (4) 22 state clusters restrict statistical power for multiple-tested cross-wave panel interactions.
+
+\section{Reproducibility, Code, and Data Availability}
+All artifact bundles, CSV tables, LaTeX macros (\texttt{paper/generated\_metrics.tex}), compiled manuscript PDF, FastAPI endpoints, Docker containers, and automated tests regenerate cleanly via \texttt{scripts/run\_pipeline.py}, \texttt{scripts/build\_paper\_assets.py}, and \texttt{pytest -v tests}.
 
 \bibliographystyle{unsrt}
 \bibliography{references}

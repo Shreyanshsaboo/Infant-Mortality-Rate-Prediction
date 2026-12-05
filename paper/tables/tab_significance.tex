@@ -1,0 +1,20 @@
+\begin{table}[H]
+\centering
+\caption{Strict Zero-Look-Ahead Out-of-Time 2024 Predictive Accuracy, 95\% Bootstrap CIs, and Paired Significance Tests.}
+\label{tab:sig}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l r c c c l r r r r@{}}
+\toprule
+Horizon \& Cohort & $n$ & MAE (95\% CI) & WAPE \% & $R^2$ \% & Baseline & Base MAE & $\Delta$MAE & DM $t$ & Perm $p$ \\
+\midrule
+h=1 (2023$\to$2024), Major-22 States & 22 & \textbf{0.83} (0.51--1.18) & \textbf{96.0} & \textbf{98.1} & Naive Persistence (IMR\_t-1) & 1.27 & $-34.5\%$ & 2.74 & 0.0064 \\
+h=1 (Unified 2024), All-34 States \& UTs & 34 & \textbf{1.88} (1.20--2.62) & \textbf{89.2} & \textbf{89.9} & Naive Persistence (Prior SRS) & 2.68 & $-29.9\%$ & 1.91 & 0.0090 \\
+h=2 (2022$\to$2024), Major-22 States & 22 & \textbf{1.72} (1.22--2.24) & \textbf{91.7} & \textbf{93.7} & Naive Persistence (IMR\_2022) & 3.46 & $-50.2\%$ & 3.06 & 0.0027 \\
+h=9 (2015 NFHS-4$\to$2024), Major-22 States & 22 & \textbf{3.08} (2.05--4.24) & \textbf{85.2} & \textbf{77.4} & Naive Persistence (IMR\_2015) & 12.09 & $-74.5\%$ & 9.24 & 0.0001 \\
+h=9 (2015 NFHS-4$\to$2024), Major-22 States & 22 & \textbf{3.08} (2.05--4.24) & \textbf{85.2} & \textbf{77.4} & Constant National ARR (-3.8\%/yr) & 3.85 & $-20.1\%$ & 2.49 & 0.0096 \\
+h=20 (2004$\to$2024), Major-22 States & 21 & \textbf{6.64} (5.22--8.22) & \textbf{68.2} & \textbf{21.2} & Constant National ARR (-3.8\%/yr) & 5.14 & $+29.4\%$ & -2.68 & 0.9930 \\
+h=25 (1999$\to$2024), Major-15 Historical States & 15 & \textbf{4.91} (3.50--6.60) & \textbf{77.1} & \textbf{49.4} & Naive Persistence (IMR\_1999) & 42.60 & $-88.5\%$ & 11.62 & 0.0001 \\
+h=25 (1999$\to$2024), Major-15 Historical States & 15 & \textbf{4.91} (3.50--6.60) & \textbf{77.1} & \textbf{49.4} & Constant National ARR (-3.8\%/yr) & 4.19 & $+17.1\%$ & -2.10 & 0.9720 \\
+\bottomrule
+\end{tabular}}
+\end{table}

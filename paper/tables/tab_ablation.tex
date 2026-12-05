@@ -1,0 +1,27 @@
+\begin{table}[H]
+\centering
+\caption{Dynamic Out-of-Time and LOSO-CV Component Ablation Study (All Variants Re-Run Dynamically).}
+\label{tab:ablation}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l l r r r r@{}}
+\toprule
+Unified Engine & Ablation Variant & $R^2$ \% & WAPE \% & MAE & $\Delta R^2$ vs Full \\
+\midrule
+Near-Term h=1 (Strict Causal 2024 Maj-22) & Naive Persistence (IMR\_2023) & 96.49 & 93.86 & 1.273 & $-1.59$ pp \\
+Near-Term h=1 (Strict Causal 2024 Maj-22) & Lag-Only AR(2) Huber (No NFHS Covariates) & 97.44 & 95.67 & 0.898 & $-0.64$ pp \\
+Near-Term h=1 (Strict Causal 2024 Maj-22) & \textbf{Full v7.0.0 Strict Causal CV Winner (Huber\_K16)} & \textbf{98.08} & \textbf{95.98} & \textbf{0.833} & \textbf{0.00 pp} \\
+Near-Term h=2 (Strict Causal 2022$\to$2024 Maj-22) & Naive 2-Year Persistence (IMR\_2022) & 73.57 & 83.33 & 3.455 & $-20.14$ pp \\
+Near-Term h=2 (Strict Causal 2022$\to$2024 Maj-22) & Direct-Only h=2 (Huber\_K16\_Sqrt) & 93.28 & 91.44 & 1.775 & $-0.43$ pp \\
+Near-Term h=2 (Strict Causal 2022$\to$2024 Maj-22) & \textbf{Full v7.0.0 Strict Causal Winner (Unified\_H2\_Hybrid\_Recursive)} & \textbf{93.71} & \textbf{91.70} & \textbf{1.720} & \textbf{0.00 pp} \\
+Zero-Lag State Core (Clean Features, 2024 All-34) & Linear-Only Structural Blend (Clean Features) & 70.43 & 78.71 & 3.682 & $-4.86$ pp \\
+Zero-Lag State Core (Clean Features, 2024 All-34) & Tree-Only (RandomForest Sqrt, Clean Features) & 72.71 & 77.75 & 3.848 & $-2.58$ pp \\
+Zero-Lag State Core (Clean Features, 2024 All-34) & Full Nonlinear Ensemble (Linear+RF+KRR+SVR) & 78.50 & 80.83 & 3.315 & $+3.21$ pp \\
+Zero-Lag State Core (Clean Features, 2024 All-34) & \textbf{Full v7.0.0 GroupKFold Winner (OOF\_Stacked\_Structural\_Ensemble)} & \textbf{75.29} & \textbf{80.14} & \textbf{3.435} & \textbf{0.00 pp} \\
+Monotone Policy Engine (LOSO <=2022) & Multiplicative log(IMR) Hazards (Unadjusted) & 34.23 & 75.86 & 6.590 & $-13.55$ pp \\
+Monotone Policy Engine (LOSO <=2022) & Unadjusted Anscombe Sqrt (No Distal Controls) & 46.72 & 77.53 & 6.136 & $-1.06$ pp \\
+Monotone Policy Engine (LOSO <=2022) & \textbf{Full v7.0.0 Confounder-Adjusted Anscombe Sqrt (lam=55)} & \textbf{47.78} & \textbf{77.69} & \textbf{6.092} & \textbf{0.00 pp} \\
+Long-Horizon B3 (54-Yr Rolling 25-Yr) & Uniform Global B3 Peers (Dynamic Re-Run, sa\_boost=0) & 64.82 & 78.15 & 7.027 & $-10.69$ pp \\
+Long-Horizon B3 (54-Yr Rolling 25-Yr) & \textbf{Full v7.0.0 Pre-Cutoff Tuned State-Space B3} & \textbf{75.51} & \textbf{81.20} & \textbf{6.047} & \textbf{0.00 pp} \\
+\bottomrule
+\end{tabular}}
+\end{table}
